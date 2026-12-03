@@ -16,7 +16,7 @@ const list = [
   P('whisky', 'Macallan', 'Macallan 15 Năm Double Cask', 4300000, 'whisky', { box: '#8d2332', liquid: '#b86a15' }),
   P('whisky', 'Macallan', 'Macallan Lumina', 3700000, 'whisky', { box: '#2f5a3a', liquid: '#c88a22' }),
   P('whisky', 'Macallan', 'Macallan Concept No 2', 8100000, 'whisky', { box: '#2b2a55', liquid: '#b8741b', accent: '#9aa3ff' }),
-  P('whisky', 'Macallan', 'Macallan 18 Năm Sherry Oak', 18900000, 'whisky', { box: '#1c1416', liquid: '#8f4a10', featured: true }),
+  P('whisky', 'Macallan', 'Macallan 18 Năm Double Cask', 18900000, 'whisky', { box: '#1c1416', liquid: '#8f4a10', featured: true }),
   // Chivas
   P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 780000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
   P('whisky', 'Chivas', 'Chivas Regal 18 Năm', 1850000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),

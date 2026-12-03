@@ -26,15 +26,23 @@ const ASSET_V = Date.now().toString(36);
 const fmtPrice = p => (p ? p.toLocaleString('vi-VN') + ' ₫' : 'Liên hệ');
 const catBySlug = slug => site.categories.find(c => c.slug === slug);
 const byCat = slug => products.filter(p => p.cat === slug);
-const imgFor = p => {
-  // Nếu có ảnh thật tại public/images/products/<slug>.webp thì dùng, ngược lại dùng ảnh SVG minh hoạ.
-  const real = path.join(__dirname, 'public', 'images', 'products', p.slug + '.webp');
-  return fs.existsSync(real) ? `/images/products/${p.slug}.webp` : `/anh/${p.slug}.svg?v=${ASSET_V}`;
+// Ảnh thật: public/images/products/<slug>.webp, <slug>-2.webp, <slug>-3.webp ... (tối đa 6). Không có thì dùng ảnh SVG minh hoạ.
+const imgsFor = p => {
+  const out = [];
+  for (let i = 1; i <= 6; i++) {
+    const name = p.slug + (i === 1 ? '' : '-' + i) + '.webp';
+    try {
+      const mtime = Math.floor(fs.statSync(path.join(__dirname, 'public', 'images', 'products', name)).mtimeMs);
+      out.push(`/images/products/${name}?v=${mtime}`);
+    } catch (e) { if (i > 1) break; }
+  }
+  return out.length ? out : [`/anh/${p.slug}.svg?v=${ASSET_V}`];
 };
+const imgFor = p => imgsFor(p)[0];
 
 app.use((req, res, next) => {
   res.locals = Object.assign(res.locals, {
-    site, fmtPrice, imgFor, products, assetV: ASSET_V, path: req.path,
+    site, fmtPrice, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,
     description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu chính hãng. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình, giao hàng tận nơi.',
     canonical: site.siteUrl + req.path

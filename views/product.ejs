@@ -3,7 +3,14 @@
   <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <a href="/danh-muc/<%= cat.slug %>?sub=<%= encodeURIComponent(p.sub) %>"><%= p.sub %></a></nav>
 </div></section>
 <section class="sec wrap pd">
-  <div class="pd__img"><img src="<%= imgFor(p) %>" alt="<%= p.name %>" width="300" height="360"></div>
+  <div class="pd__gal">
+    <div class="pd__img"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %>" width="1000" height="1000"></div>
+    <% if (imgsFor(p).length > 1) { %>
+    <ul class="pd__thumbs" aria-label="Ảnh sản phẩm">
+      <% imgsFor(p).forEach((src, i) => { %><li><button type="button" data-src="<%= src %>" aria-label="Xem ảnh <%= i + 1 %>" <%= i === 0 ? 'aria-current=true' : '' %>><img src="<%= src %>" alt="" width="96" height="96" loading="lazy"></button></li><% }) %>
+    </ul>
+    <% } %>
+  </div>
   <div class="pd__info">
     <h1><%= p.name %></h1>
     <p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>

@@ -39,6 +39,16 @@
     });
   });
 
+  // Thư viện ảnh sản phẩm
+  var main = document.getElementById('pd-main');
+  if (main) document.querySelectorAll('.pd__thumbs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      main.src = b.dataset.src;
+      document.querySelectorAll('.pd__thumbs button').forEach(function (x) { x.removeAttribute('aria-current'); });
+      b.setAttribute('aria-current', 'true');
+    });
+  });
+
   // Thanh header đổ bóng khi cuộn
   var hdr = document.getElementById('hdr');
   addEventListener('scroll', function () { hdr.classList.toggle('scrolled', scrollY > 8); }, { passive: true });

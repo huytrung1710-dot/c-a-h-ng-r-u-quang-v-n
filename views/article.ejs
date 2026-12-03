@@ -1,0 +1,5 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap wrap--narrow"><nav class="crumbs"><a href="/">Trang chủ</a> / <a href="/tin-tuc">Tin tức</a></nav><h1><%= a.title %></h1><p><time datetime="<%= a.date %>"><%= new Date(a.date).toLocaleDateString('vi-VN') %></time></p></div></section>
+<article class="sec wrap wrap--narrow prose"><% a.body.forEach(par => { %><p><%= par %></p><% }) %>
+<p><a class="btn btn--gold" href="/lien-he">Hỏi tư vấn</a></p></article>
+<%- include('partials/foot') %>

@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<section class="page-hd page-hd--slim"><div class="wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <a href="/danh-muc/<%= cat.slug %>?sub=<%= encodeURIComponent(p.sub) %>"><%= p.sub %></a></nav>
+</div></section>
+<section class="sec wrap pd">
+  <div class="pd__img"><img src="<%= imgFor(p) %>" alt="<%= p.name %>" width="300" height="360"></div>
+  <div class="pd__info">
+    <h1><%= p.name %></h1>
+    <p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>
+    <p class="pd__desc"><%= p.desc || `${p.name} nhập khẩu chính hãng, có tem phụ và chứng từ đầy đủ.` %></p>
+    <table class="spec">
+      <tr><th scope="row">Thương hiệu</th><td><%= p.sub %></td></tr>
+      <tr><th scope="row">Dung tích</th><td><%= p.volume %></td></tr>
+      <tr><th scope="row">Nồng độ</th><td><%= p.abv %></td></tr>
+      <tr><th scope="row">Xuất xứ</th><td><%= p.origin %></td></tr>
+    </table>
+    <div class="pd__cta">
+      <a class="btn btn--gold" href="tel:<%= site.phoneRaw %>">Gọi đặt hàng: <%= site.phone %></a>
+      <a class="btn btn--ghost-dark" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo</a>
+    </div>
+    <p class="pd__note">Giá có thể thay đổi theo thời điểm. Vui lòng liên hệ để xác nhận giá và tình trạng hàng.</p>
+  </div>
+</section>
+<% if (related.length) { %>
+<section class="sec wrap">
+  <h2 class="sec__title"><span>Sản phẩm cùng loại</span></h2>
+  <div class="grid grid--5"><% related.forEach(r => { %><%- include('partials/card', { p: r }) %><% }) %></div>
+</section>
+<% } %>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: p.sub, image: site.siteUrl + imgFor(p), offers: p.price ? { '@type': 'Offer', priceCurrency: 'VND', price: p.price, availability: 'https://schema.org/InStock' } : undefined }).replace(/</g, '\\u003c') %></script>
+<%- include('partials/foot') %>

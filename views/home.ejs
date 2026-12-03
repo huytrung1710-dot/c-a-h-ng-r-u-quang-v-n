@@ -1,0 +1,96 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="hero__kicker">Showroom rượu ngoại nhập khẩu</p>
+      <h1>Rượu ngoại chính hãng, chọn đúng chai cho đúng dịp</h1>
+      <p class="hero__lead">Whisky, cognac, vodka, vang và champagne từ những nhà sản xuất uy tín. Có hóa đơn, có chứng từ nhập khẩu, giao tận nơi.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="/danh-muc/whisky">Xem rượu whisky</a>
+        <a class="btn btn--ghost" href="/lien-he">Nhận tư vấn</a>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <img class="hb hb--l" src="<%= imgFor(products.find(x => x.slug === 'hennessy-xo')) %>" alt="" width="300" height="360">
+      <img class="hb hb--c" src="<%= imgFor(products.find(x => x.slug === 'macallan-18-nam-sherry-oak')) %>" alt="" width="300" height="360" fetchpriority="high">
+      <img class="hb hb--r" src="<%= imgFor(products.find(x => x.slug === 'johnnie-walker-blue-label')) %>" alt="" width="300" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <ul class="wrap">
+    <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Hàng chính hãng</b><span>Có tem phụ, mã lô rõ ràng</span></div></li>
+    <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><div><b>Hóa đơn đầy đủ</b><span>Chứng từ nhập khẩu minh bạch</span></div></li>
+    <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Giao tận nơi</b><span>Đóng gói chống vỡ</span></div></li>
+    <li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-3 0-5-1-5-3s3-3 5 0c2-3 5-2 5 0s-2 3-5 3z"/></svg><div><b>Gói quà tặng</b><span>Hộp, thiệp, in tên theo yêu cầu</span></div></li>
+  </ul>
+</section>
+
+<section class="sec wrap">
+  <div class="tiles">
+    <% tiles.forEach(t => { %>
+    <a class="tile" href="/danh-muc/<%= t.cat %>?sub=<%= encodeURIComponent(t.sub) %>">
+      <img src="<%= imgFor(t.p) %>" alt="" loading="lazy" width="300" height="360">
+      <span><%= t.label %></span>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2 class="sec__title"><span>Dòng rượu được ưa chuộng</span></h2>
+  <div class="tabs" role="tablist" aria-label="Dòng rượu">
+    <% tabs.forEach((t, i) => { %><button role="tab" type="button" id="tab-<%= i %>" aria-controls="panel-<%= i %>" aria-selected="<%= i === 1 %>" tabindex="<%= i === 1 ? 0 : -1 %>"><%= t.sub %></button><% }) %>
+  </div>
+  <% tabs.forEach((t, i) => { %>
+  <div class="grid grid--5" role="tabpanel" id="panel-<%= i %>" aria-labelledby="tab-<%= i %>" <%= i === 1 ? '' : 'hidden' %>>
+    <% t.items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+  </div>
+  <% }) %>
+</section>
+
+<section class="sec wrap">
+  <h2 class="sec__title"><span>Danh mục sản phẩm</span></h2>
+  <div class="cats">
+    <% cats.forEach(c => { %>
+    <a class="cat" href="/danh-muc/<%= c.slug %>">
+      <img src="<%= imgFor(c.p) %>" alt="" loading="lazy" width="300" height="360">
+      <div><h3><%= c.name %></h3><p><%= c.desc %></p><small><%= c.count %> sản phẩm</small></div>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2 class="sec__title"><span>Sản phẩm nổi bật</span></h2>
+  <div class="grid grid--4">
+    <% featured.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap visit__in">
+    <div>
+      <h2>Đến showroom để thử và chọn rượu</h2>
+      <p>Nhân viên tư vấn theo khẩu vị và ngân sách của bạn. Có thể đặt trước để chuẩn bị chai, hộp quà và thiệp.</p>
+      <dl>
+        <div><dt>Địa chỉ</dt><dd><%= site.address %></dd></div>
+        <div><dt>Giờ mở cửa</dt><dd><%= site.hours %></dd></div>
+        <div><dt>Điện thoại</dt><dd><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a></dd></div>
+      </dl>
+      <a class="btn btn--gold" href="/lien-he">Đặt lịch ghé thăm</a>
+    </div>
+    <iframe title="Bản đồ showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.address) %>&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2 class="sec__title"><span>Tin tức</span></h2>
+  <div class="grid grid--3">
+    <% site.news.forEach(n => { %>
+    <article class="post"><time datetime="<%= n.date %>"><%= new Date(n.date).toLocaleDateString('vi-VN') %></time><h3><a href="/tin-tuc/<%= n.slug %>"><%= n.title %></a></h3><p><%= n.excerpt %></p></article>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/foot') %>

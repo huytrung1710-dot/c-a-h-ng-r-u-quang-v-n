@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap"><h1>Kết quả tìm kiếm</h1><p><%= q ? `Từ khóa: “${q}”, ${items.length} sản phẩm` : 'Nhập tên sản phẩm hoặc thương hiệu vào ô tìm kiếm.' %></p></div></section>
+<section class="sec wrap">
+  <% if (items.length) { %><div class="grid grid--4"><% items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+  <% } else { %><p class="empty">Không tìm thấy sản phẩm phù hợp. Hãy thử tên thương hiệu như Macallan, Hennessy hoặc <a href="/lien-he">liên hệ</a> để được tư vấn.</p><% } %>
+</section>
+<%- include('partials/foot') %>

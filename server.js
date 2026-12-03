@@ -1,0 +1,125 @@
+const path = require('path');
+const fs = require('fs');
+const express = require('express');
+const compression = require('compression');
+const site = require('./data/site');
+const products = require('./data/products');
+const { bottleSvg } = require('./lib/bottle');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.disable('x-powered-by');
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.use(compression());
+app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
+
+const ASSET_V = Date.now().toString(36);
+const fmtPrice = p => (p ? p.toLocaleString('vi-VN') + ' ₫' : 'Liên hệ');
+const catBySlug = slug => site.categories.find(c => c.slug === slug);
+const byCat = slug => products.filter(p => p.cat === slug);
+const imgFor = p => {
+  // Nếu có ảnh thật tại public/images/products/<slug>.webp thì dùng, ngược lại dùng ảnh SVG minh hoạ.
+  const real = path.join(__dirname, 'public', 'images', 'products', p.slug + '.webp');
+  return fs.existsSync(real) ? `/images/products/${p.slug}.webp` : `/anh/${p.slug}.svg?v=${ASSET_V}`;
+};
+
+app.use((req, res, next) => {
+  res.locals = Object.assign(res.locals, {
+    site, fmtPrice, imgFor, products, assetV: ASSET_V, path: req.path,
+    title: `${site.name} | ${site.tagline}`,
+    description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu chính hãng. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình, giao hàng tận nơi.',
+    canonical: site.siteUrl + req.path
+  });
+  next();
+});
+
+// Ảnh chai SVG
+app.get('/anh/:slug.svg', (req, res) => {
+  const p = products.find(x => x.slug === req.params.slug);
+  if (!p) return res.status(404).end();
+  res.type('image/svg+xml').set('Cache-Control', 'public, max-age=604800').send(bottleSvg(p));
+});
+
+app.get('/', (req, res) => {
+  const tabs = ['Chivas', 'Macallan', 'Hibiki'].map(sub => ({ sub, items: products.filter(p => p.sub === sub).slice(0, 5) }));
+  res.render('home', {
+    featured: products.filter(p => p.featured).slice(0, 8),
+    tabs,
+    tiles: [
+      ['Chivas', 'whisky', 'Chivas Regal'], ['Macallan', 'whisky', 'Macallan'], ['Hibiki', 'whisky', 'Hibiki'],
+      ['Hennessy', 'brandy', 'Hennessy'], ['Johnnie Walker', 'whisky', 'Johnnie Walker'], ['Moët & Chandon', 'vang-champagne', 'Moët & Chandon']
+    ].map(([sub, cat, label]) => ({ sub, cat, label, p: products.find(x => x.sub === sub) })),
+    cats: site.categories.map(c => ({ ...c, p: byCat(c.slug).find(x => x.featured) || byCat(c.slug)[0], count: byCat(c.slug).length }))
+  });
+});
+
+app.get('/danh-muc/:slug', (req, res, next) => {
+  const cat = catBySlug(req.params.slug);
+  if (!cat) return next();
+  const sub = cat.subs.includes(req.query.sub) ? req.query.sub : null;
+  const sort = ['asc', 'desc'].includes(req.query.sort) ? req.query.sort : '';
+  let items = byCat(cat.slug).filter(p => !sub || p.sub === sub);
+  if (sort) items = [...items].sort((a, b) => (sort === 'asc' ? 1 : -1) * ((a.price || 0) - (b.price || 0)));
+  res.render('category', { cat, sub, sort, items, title: `${cat.name} nhập khẩu | ${site.name}`, description: cat.desc });
+});
+
+app.get('/san-pham/:slug', (req, res, next) => {
+  const p = products.find(x => x.slug === req.params.slug);
+  if (!p) return next();
+  const related = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 5);
+  res.render('product', { p, related, cat: catBySlug(p.cat), title: `${p.name} | ${site.name}`, description: p.desc || `${p.name}, ${p.volume}, ${p.abv}, nhập khẩu chính hãng tại ${site.name}.` });
+});
+
+app.get('/tim-kiem', (req, res) => {
+  const q = String(req.query.q || '').trim().slice(0, 60);
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const items = q ? products.filter(p => norm(p.name + ' ' + p.sub).includes(norm(q))) : [];
+  res.render('search', { q, items, title: `Tìm kiếm: ${q} | ${site.name}` });
+});
+
+app.get('/tin-tuc', (req, res) => res.render('news', { title: `Tin tức | ${site.name}` }));
+app.get('/tin-tuc/:slug', (req, res, next) => {
+  const a = site.news.find(n => n.slug === req.params.slug);
+  if (!a) return next();
+  res.render('article', { a, title: `${a.title} | ${site.name}`, description: a.excerpt });
+});
+
+app.get('/lien-he', (req, res) => res.render('contact', { title: `Liên hệ | ${site.name}`, sent: req.query.sent === '1', error: req.query.error === '1' }));
+const hits = new Map();
+app.post('/lien-he', (req, res) => {
+  const ip = req.ip, now = Date.now();
+  const recent = (hits.get(ip) || []).filter(t => now - t < 3600e3);
+  if (req.body.website || recent.length >= 5) return res.redirect('/lien-he?sent=1'); // honeypot / giới hạn tần suất
+  const clean = s => String(s || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 500);
+  const entry = { at: new Date().toISOString(), name: clean(req.body.name), phone: clean(req.body.phone), message: clean(req.body.message) };
+  if (!entry.name || !/^[0-9+\s.-]{8,16}$/.test(entry.phone)) return res.redirect('/lien-he?error=1');
+  recent.push(now); hits.set(ip, recent);
+  try {
+    fs.mkdirSync(path.join(__dirname, 'storage'), { recursive: true });
+    fs.appendFileSync(path.join(__dirname, 'storage', 'contacts.jsonl'), JSON.stringify(entry) + '\n');
+  } catch (e) { console.error('Không ghi được liên hệ:', e.message); }
+  res.redirect('/lien-he?sent=1');
+});
+
+app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
+app.get('/sitemap.xml', (req, res) => {
+  const urls = ['/', '/lien-he', '/tin-tuc',
+    ...site.categories.map(c => '/danh-muc/' + c.slug),
+    ...products.map(p => '/san-pham/' + p.slug),
+    ...site.news.map(n => '/tin-tuc/' + n.slug)];
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.siteUrl}${u}</loc></url>`).join('')}</urlset>`);
+});
+
+app.use((req, res) => res.status(404).render('404', { title: `Không tìm thấy trang | ${site.name}` }));
+app.use((err, req, res, next) => { console.error(err); res.status(500).send('Đã có lỗi xảy ra. Vui lòng thử lại sau.'); });
+
+app.listen(PORT, () => console.log(`${site.name} đang chạy tại http://localhost:${PORT}`));

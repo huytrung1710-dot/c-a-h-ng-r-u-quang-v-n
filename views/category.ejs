@@ -1,0 +1,30 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <% if (sub) { %><a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <%= sub %><% } else { %><%= cat.name %><% } %></nav>
+  <h1><%= sub || cat.name %></h1>
+  <p><%= cat.desc %></p>
+</div></section>
+<section class="sec wrap">
+  <div class="toolbar">
+    <div class="chips" aria-label="Lọc theo thương hiệu">
+      <a class="chip" href="/danh-muc/<%= cat.slug %>" <%= !sub ? 'aria-current=true' : '' %>>Tất cả</a>
+      <% cat.subs.forEach(s => { %><a class="chip" href="?sub=<%= encodeURIComponent(s) %>" <%= sub === s ? 'aria-current=true' : '' %>><%= s %></a><% }) %>
+    </div>
+    <form method="get" class="sort">
+      <% if (sub) { %><input type="hidden" name="sub" value="<%= sub %>"><% } %>
+      <label for="sort">Sắp xếp</label>
+      <select id="sort" name="sort" onchange="this.form.submit()">
+        <option value="">Mặc định</option>
+        <option value="asc" <%= sort === 'asc' ? 'selected' : '' %>>Giá tăng dần</option>
+        <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Giá giảm dần</option>
+      </select>
+      <noscript><button class="btn btn--small">Áp dụng</button></noscript>
+    </form>
+  </div>
+  <% if (items.length) { %>
+  <div class="grid grid--4"><% items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+  <% } else { %>
+  <p class="empty">Chưa có sản phẩm trong mục này. <a href="/lien-he">Liên hệ</a> để được báo khi có hàng.</p>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

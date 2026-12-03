@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap"><h1>Liên hệ</h1><p>Để lại số điện thoại, nhân viên sẽ gọi lại tư vấn trong giờ mở cửa.</p></div></section>
+<section class="sec wrap contact">
+  <form method="post" action="/lien-he" class="form" novalidate>
+    <% if (sent) { %><p class="notice notice--ok" role="status">Đã nhận yêu cầu. Chúng tôi sẽ gọi lại sớm nhất có thể.</p><% } %>
+    <% if (error) { %><p class="notice notice--err" role="alert">Vui lòng nhập họ tên và số điện thoại hợp lệ.</p><% } %>
+    <label for="name">Họ và tên</label><input id="name" name="name" required autocomplete="name">
+    <label for="phone">Số điện thoại</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel">
+    <label for="message">Bạn cần tư vấn gì?</label><textarea id="message" name="message" rows="5" placeholder="Ví dụ: Cần 2 chai cognac làm quà Tết, ngân sách khoảng 4 triệu"></textarea>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn btn--gold" type="submit">Gửi yêu cầu</button>
+  </form>
+  <aside class="contact__info">
+    <h2>Showroom</h2>
+    <p><%= site.address %></p>
+    <p>Mở cửa: <%= site.hours %></p>
+    <p><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a><br><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+    <iframe title="Bản đồ showroom" loading="lazy" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.address) %>&output=embed"></iframe>
+  </aside>
+</section>
+<%- include('partials/foot') %>

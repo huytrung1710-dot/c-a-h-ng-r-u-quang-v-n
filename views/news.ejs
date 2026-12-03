@@ -1,0 +1,6 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap"><h1>Tin tức</h1><p>Kiến thức thưởng thức rượu và gợi ý chọn quà.</p></div></section>
+<section class="sec wrap"><div class="grid grid--3">
+  <% site.news.forEach(n => { %><article class="post"><time datetime="<%= n.date %>"><%= new Date(n.date).toLocaleDateString('vi-VN') %></time><h3><a href="/tin-tuc/<%= n.slug %>"><%= n.title %></a></h3><p><%= n.excerpt %></p></article><% }) %>
+</div></section>
+<%- include('partials/foot') %>

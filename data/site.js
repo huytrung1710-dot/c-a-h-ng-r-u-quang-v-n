@@ -7,7 +7,7 @@ module.exports = {
   phone2: '083.438.0969',
   phone2Raw: '0834380969',
   zalo: '0396160429',
-  email: '', // để trống nếu chưa có email, website sẽ tự ẩn
+  email: 'ruouquangvan6868@gmail.com',
   address: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình',
   hours: '7:00 – 21:30, tất cả các ngày trong tuần',
   siteUrl: process.env.SITE_URL || 'https://ruouquangvan.com',

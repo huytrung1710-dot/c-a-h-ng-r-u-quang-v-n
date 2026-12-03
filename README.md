@@ -63,3 +63,12 @@ File `storage/contacts.jsonl` có thể mất khi deploy lại. Giải pháp nê
 - Thay giá và ảnh sản phẩm bằng dữ liệu thật.
 - Giá nên cập nhật theo thời điểm. Trang đang ghi chú "Giá có thể thay đổi".
 - Quảng cáo rượu ở Việt Nam có quy định riêng. Cổng xác nhận 18+ đã có sẵn, nhưng bạn nên tự kiểm tra các quy định hiện hành.
+
+## Chạy ổn định 24/7
+
+- Hostinger Node.js Apps tự khởi động lại ứng dụng khi bị lỗi hoặc khi máy chủ khởi động lại, bạn không cần cài PM2.
+- **Trước khi push, luôn chạy `npm test`.** Lệnh này mở server thật và gọi mọi trang (hơn 50 trang). Có trang lỗi thì không push.
+- Địa chỉ `/healthz` trả về `ok` khi website còn sống. Dùng để theo dõi tự động.
+- Khi website báo "Đã có lỗi xảy ra", mở hPanel → Node.js Apps → **Logs** để xem nguyên nhân chi tiết.
+- Nên đăng ký theo dõi miễn phí (UptimeRobot hoặc Better Stack) cho `https://ruouquangvan.com/healthz`: sẽ báo email khi website sập.
+- Đổi tên hoặc xóa sản phẩm trong `data/products.js` thì kiểm tra lại các chỗ nhắc tới slug cũ, rồi chạy `npm test`.

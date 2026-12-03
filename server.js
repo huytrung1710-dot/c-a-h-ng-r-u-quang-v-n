@@ -28,6 +28,7 @@ const catBySlug = slug => site.categories.find(c => c.slug === slug);
 const byCat = slug => products.filter(p => p.cat === slug);
 // Ảnh thật: public/images/products/<slug>.webp, <slug>-2.webp, <slug>-3.webp ... (tối đa 6). Không có thì dùng ảnh SVG minh hoạ.
 const imgsFor = p => {
+  if (!p) return ['/images/logo.svg'];
   const out = [];
   for (let i = 1; i <= 6; i++) {
     const name = p.slug + (i === 1 ? '' : '-' + i) + '.webp';
@@ -50,6 +51,8 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get('/healthz', (req, res) => res.type('text/plain').send('ok'));
+
 // Ảnh chai SVG
 app.get('/anh/:slug.svg', (req, res) => {
   const p = products.find(x => x.slug === req.params.slug);
@@ -59,7 +62,9 @@ app.get('/anh/:slug.svg', (req, res) => {
 
 app.get('/', (req, res) => {
   const tabs = ['Chivas', 'Macallan', 'Hibiki'].map(sub => ({ sub, items: products.filter(p => p.sub === sub).slice(0, 5) }));
+  const pick = slug => products.find(x => x.slug === slug) || products.find(x => x.featured);
   res.render('home', {
+    hero: ['hennessy-xo', 'macallan-18-nam-double-cask', 'johnnie-walker-blue-label'].map(pick),
     featured: products.filter(p => p.featured).slice(0, 8),
     tabs,
     tiles: [
@@ -128,6 +133,8 @@ app.get('/sitemap.xml', (req, res) => {
 });
 
 app.use((req, res) => res.status(404).render('404', { title: `Không tìm thấy trang | ${site.name}` }));
-app.use((err, req, res, next) => { console.error(err); res.status(500).send('Đã có lỗi xảy ra. Vui lòng thử lại sau.'); });
+process.on('uncaughtException', e => console.error('uncaughtException:', e));
+process.on('unhandledRejection', e => console.error('unhandledRejection:', e));
+app.use((err, req, res, next) => { console.error(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`, err); res.status(500).send('Đã có lỗi xảy ra. Vui lòng thử lại sau.'); });
 
 app.listen(PORT, () => console.log(`${site.name} đang chạy tại http://localhost:${PORT}`));

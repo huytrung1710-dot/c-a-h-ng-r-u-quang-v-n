@@ -3,20 +3,144 @@
 // price: số (VNĐ) hoặc null để hiện "Liên hệ"
 const P = (cat, sub, name, price, shape, o = {}) => ({
   cat, sub, name, price, shape,
-  volume: o.volume || '700ml', abv: o.abv || '40%', origin: o.origin || 'Scotland',
+  volume: o.volume || '700ml', abv: o.abv !== undefined ? o.abv : '40%', origin: o.origin || 'Scotland',
   glass: o.glass || '#3a2412', liquid: o.liquid || '#c98a2b', box: o.box || '#6b1d2f',
   accent: o.accent || '#d8b36a', label: o.label || '#f3ead6',
-  featured: !!o.featured, desc: o.desc || ''
+  featured: !!o.featured, desc: o.desc || '',
+  tag: o.tag || '', colour: o.colour || '', tasting: o.tasting || []
 });
 
 const list = [
   // Whisky - Macallan
-  P('whisky', 'Macallan', 'Macallan 12 Năm Double Cask', 2450000, 'whisky', { box: '#8d2332', liquid: '#c47a1c', origin: 'Scotland', featured: true, desc: 'Ủ trong thùng sồi Tây Ban Nha và sồi Mỹ, cho hương vani, gừng và trái cây khô.' }),
+  P("whisky", "Macallan", "Macallan 12 Năm Double Cask", 2450000, "whisky", {
+    "box": "#8d2332",
+    "liquid": "#c47a1c",
+    "featured": true,
+    "abv": "",
+    "tag": "Fudge, cam chanh, gia vị nhẹ",
+    "desc": "Một single malt hài hòa, kết hợp gỗ sồi châu Âu và sồi Mỹ, đều được ủ rượu sherry tại Jerez de la Frontera, Tây Ban Nha. Vị béo mịn, ngọt dịu, dễ làm quen với người mới và đủ chiều sâu cho người sành.",
+    "colour": "Màu tự nhiên hoàn toàn",
+    "tasting": [
+      [
+        "Hương",
+        "Fudge, cam và chanh ngâm đường, vani, chút gia vị nhẹ."
+      ],
+      [
+        "Vị",
+        "Nho khô phủ sô-cô-la sữa, caramel béo mịn, cân bằng bởi vỏ cam và gia vị dịu."
+      ],
+      [
+        "Hậu vị",
+        "Vừa phải, ngọt dịu của gỗ sồi."
+      ]
+    ]
+  }),
   P('whisky', 'Macallan', 'Macallan 12 Colour Collection', 2250000, 'whisky', { box: '#e8dca8', liquid: '#d99a2b', label: '#fff', accent: '#8a6b2a' }),
-  P('whisky', 'Macallan', 'Macallan 15 Năm Double Cask', 4300000, 'whisky', { box: '#8d2332', liquid: '#b86a15' }),
+  P("whisky", "Macallan", "Macallan 15 Năm Double Cask", 4300000, "whisky", {
+    "box": "#8d2332",
+    "liquid": "#b86a15",
+    "abv": "",
+    "tag": "Caramel bơ, táo, gia vị ngọt",
+    "desc": "Single malt cân bằng với tính cách ấm áp, ủ tối thiểu 15 năm. Sồi Mỹ giữ cho vani và những nốt nhẹ nhàng tỏa sáng, sồi châu Âu thêm chiều sâu và độ phức tạp. Một chai Macallan kinh điển, đậm đà mà vẫn mượt.",
+    "colour": "Màu tự nhiên hoàn toàn",
+    "tasting": [
+      [
+        "Hương",
+        "Trái cây khô và caramel bơ, táo nướng, sô-cô-la và gỗ sồi mượt."
+      ],
+      [
+        "Vị",
+        "Nho khô ngọt dần lên cùng quế và nhục đậu khấu, vani béo mịn."
+      ],
+      [
+        "Hậu vị",
+        "Vừa phải, gỗ sồi và gia vị lưu lại lâu."
+      ]
+    ]
+  }),
   P('whisky', 'Macallan', 'Macallan Lumina', 3700000, 'whisky', { box: '#2f5a3a', liquid: '#c88a22' }),
   P('whisky', 'Macallan', 'Macallan Concept No 2', 8100000, 'whisky', { box: '#2b2a55', liquid: '#b8741b', accent: '#9aa3ff' }),
-  P('whisky', 'Macallan', 'Macallan 18 Năm Double Cask', 18900000, 'whisky', { box: '#1c1416', liquid: '#8f4a10', featured: true }),
+  P("whisky", "Macallan", "Macallan 18 Năm Double Cask", 18900000, "whisky", {
+    "box": "#1c1416",
+    "liquid": "#8f4a10",
+    "featured": true,
+    "abv": "",
+    "tag": "Toffee, gừng ngọt, nho sultana",
+    "desc": "Ủ 18 năm trong sự cân bằng giữa sồi Mỹ và sồi châu Âu từng ủ sherry. Phát hành hằng năm, mang vị ngọt đậm hơn các chai trẻ tuổi. Mỗi thùng được chọn đều nằm trọn gần hai thập kỷ trong gỗ sồi sherry.",
+    "colour": "Màu tự nhiên hoàn toàn",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Toffee, gừng ngọt và nho sultana."
+      ]
+    ]
+  }),
+  P("whisky", "Macallan", "Macallan Classic Cut 2024", null, "whisky", {
+    "box": "#b3202c",
+    "liquid": "#d6a33a",
+    "abv": "52,4%",
+    "tag": "Vani, trái cây nhiệt đới, chanh",
+    "desc": "Phiên bản thứ tám của dòng Classic Cut phát hành hằng năm, đóng chai ở nguyên độ mạnh 52,4%. Ủ trong sồi châu Âu và sồi Mỹ từng ủ sherry, cùng những thùng bourbon cũ. Thêm vài giọt nước, hương vị sẽ chuyển dần và mở ra nhiều tầng mới.",
+    "colour": "Vàng bình minh",
+    "tasting": [
+      [
+        "Hương",
+        "Vani đậm, vỏ cam chanh, gỗ sồi ngọt."
+      ],
+      [
+        "Vị",
+        "Sữa trứng nướng, táo xanh ngọt và vani."
+      ],
+      [
+        "Khi thêm nước",
+        "Ở độ cồn 40%, trái cây nhiệt đới và chanh nổi lên rõ hơn."
+      ]
+    ]
+  }),
+  P("whisky", "Macallan", "Macallan Rare Cask 2022", null, "whisky", {
+    "box": "#5a1a22",
+    "liquid": "#9a5a14",
+    "abv": "",
+    "tag": "Nho khô ngọt, mượt như nhung",
+    "desc": "Rare Cask được tạo từ những thùng sồi hiếm, do các chuyên gia pha chế tự tay chọn vì vẻ nổi bật riêng. Nốt nho khô ngọt đậm quyện với độ phức tạp giàu và mượt. Phát hành giới hạn.",
+    "colour": "Nâu đỏ hồng ngọc, hoàn toàn tự nhiên",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Nho khô ngọt đậm, cảm giác mượt như nhung trên vòm miệng."
+      ]
+    ]
+  }),
+  P("whisky", "Macallan", "Macallan Harmony Collection Amber Meadow", null, "whisky", {
+    "box": "#d9b48a",
+    "liquid": "#e0a93a",
+    "abv": "",
+    "accent": "#c26a2a",
+    "tag": "Đồng cỏ ấm, lúa mạch chín",
+    "desc": "Phiên bản thứ ba của Harmony Collection, hợp tác cùng Stella và Mary McCartney để tôn vinh những cánh đồng Scotland. Hương vị gợi đồng cỏ ấm áp và lúa mạch chín, kết thúc thơm cam chanh. Ủ trong sồi từng ủ sherry và thùng bourbon. Hộp và nhãn làm từ cỏ cắt bỏ được tái sử dụng.",
+    "colour": "Chiều hè",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Đồng cỏ ấm, lúa mạch chín, hậu vị cam chanh thơm đậm."
+      ]
+    ]
+  }),
+  P("whisky", "Macallan", "Macallan A Night on Earth The First Light", null, "whisky", {
+    "box": "#b3202c",
+    "liquid": "#d8a040",
+    "abv": "",
+    "featured": true,
+    "tag": "Ấm, nhiều trái cây",
+    "desc": "Bản giới hạn thứ tư trong series A Night on Earth, mừng bình minh đầu tiên của năm mới trên đất New Zealand. Ủ trong sồi châu Âu và sồi Mỹ từng ủ sherry, thêm một lượng nhỏ thùng bourbon cũ. Hương vị ấm, nhiều trái cây, gợi những buổi tụ họp mùa hè bên biển. Vỏ hộp do họa sĩ Bonnie Brown minh họa.",
+    "colour": "Vàng cát đậm",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Ấm áp, nhiều trái cây, như một buổi sum họp mùa hè bên bờ biển."
+      ]
+    ]
+  }),
   // Chivas
   P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 780000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
   P('whisky', 'Chivas', 'Chivas Regal 18 Năm', 1850000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
@@ -27,7 +151,36 @@ const list = [
   P('whisky', 'Hibiki', 'Hibiki 17 Năm', 24500000, 'whisky', { origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#9a5d1c', box: '#2a1a12' }),
   P('whisky', 'Hibiki', 'Hibiki 21 Năm', 39000000, 'whisky', { origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#7a3f12', box: '#0f0f12' }),
   // Johnnie Walker
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Black Label', 650000, 'whisky', { glass: '#14100c', liquid: '#9a5a14', box: '#1a1a1a', label: '#222', accent: '#c9a45c' }),
+  P("whisky", "Johnnie Walker", "Johnnie Walker Black Label", 650000, "whisky", {
+    "glass": "#14100c",
+    "liquid": "#9a5a14",
+    "box": "#1a1a1a",
+    "label": "#222",
+    "accent": "#c9a45c",
+    "abv": "40%",
+    "tag": "Vị ngọt trong làn khói",
+    "desc": "Blended Scotch đậm đà và mượt, chỉ pha từ single malt và grain whisky ủ ít nhất 12 năm, tuyển chọn từ khắp Scotland. Nhiều lớp trái cây ngọt, gia vị và vani, phủ một làn khói nhẹ. Một chai hợp để uống hằng ngày.",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Trái cây ngọt, gia vị, vani, bao bọc bởi làn khói mượt."
+      ]
+    ]
+  }),
+  P("whisky", "Johnnie Walker", "Johnnie Walker Red Label", null, "whisky", {
+    "glass": "#3a2412",
+    "liquid": "#c4601a",
+    "box": "#a8141f",
+    "abv": "40%",
+    "tag": "Quế cay, tiêu đen tươi",
+    "desc": "Pha từ tới 35 loại whisky, trong đó có Cardhu, Caol Ila, Cameronbridge và Teaninich. Đây là dòng bán chạy nhất của hãng, với vị quế cay và tiêu đen tươi, đậm cá tính của những nhà chưng cất Scotland.",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Quế cay, tiêu đen tươi, sống động và đậm cá tính."
+      ]
+    ]
+  }),
   P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 4500000, 'whisky', { glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
   P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1650000, 'whisky', { liquid: '#d7a63a', box: '#7b5a14' }),
   // Ballantine's

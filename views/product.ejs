@@ -13,12 +13,19 @@
   </div>
   <div class="pd__info">
     <h1><%= p.name %></h1>
+    <% if (p.tag) { %><p class="pd__tag"><%= p.tag %></p><% } %>
     <p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>
     <p class="pd__desc"><%= p.desc || `${p.name} nhập khẩu chính hãng, có tem phụ và chứng từ đầy đủ.` %></p>
+    <% if (p.tasting.length) { %>
+    <dl class="notes">
+      <% p.tasting.forEach(t => { %><div><dt><%= t[0] %></dt><dd><%= t[1] %></dd></div><% }) %>
+    </dl>
+    <% } %>
     <table class="spec">
       <tr><th scope="row">Thương hiệu</th><td><%= p.sub %></td></tr>
       <tr><th scope="row">Dung tích</th><td><%= p.volume %></td></tr>
-      <tr><th scope="row">Nồng độ</th><td><%= p.abv %></td></tr>
+      <% if (p.abv) { %><tr><th scope="row">Nồng độ</th><td><%= p.abv %></td></tr><% } %>
+      <% if (p.colour) { %><tr><th scope="row">Màu sắc</th><td><%= p.colour %></td></tr><% } %>
       <tr><th scope="row">Xuất xứ</th><td><%= p.origin %></td></tr>
     </table>
     <div class="pd__cta">

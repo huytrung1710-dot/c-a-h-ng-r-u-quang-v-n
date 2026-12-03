@@ -14,8 +14,9 @@
     <h2>Showroom</h2>
     <p><%= site.address %></p>
     <p>Mở cửa: <%= site.hours %></p>
-    <p><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a><br><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
-    <iframe title="Bản đồ showroom" loading="lazy" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.address) %>&output=embed"></iframe>
+    <p><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> hoặc <a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a><% if (site.email) { %><br><a href="mailto:<%= site.email %>"><%= site.email %></a><% } %></p>
+    <iframe title="Bản đồ showroom" loading="lazy" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.mapQuery) %>&output=embed"></iframe>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(site.mapQuery) %>" target="_blank" rel="noopener">Mở trên Google Maps</a></p>
   </aside>
 </section>
 <%- include('partials/foot') %>

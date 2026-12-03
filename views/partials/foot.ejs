@@ -14,8 +14,8 @@
       <ul>
         <li><%= site.address %></li>
         <li>Mở cửa: <%= site.hours %></li>
-        <li><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a></li>
-        <li><a href="mailto:<%= site.email %>"><%= site.email %></a></li>
+        <li><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> / <a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a></li>
+        <% if (site.email) { %><li><a href="mailto:<%= site.email %>"><%= site.email %></a></li><% } %>
       </ul>
     </div>
     <div>

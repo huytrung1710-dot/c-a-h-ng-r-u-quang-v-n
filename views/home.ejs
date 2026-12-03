@@ -77,11 +77,11 @@
       <dl>
         <div><dt>Địa chỉ</dt><dd><%= site.address %></dd></div>
         <div><dt>Giờ mở cửa</dt><dd><%= site.hours %></dd></div>
-        <div><dt>Điện thoại</dt><dd><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a></dd></div>
+        <div><dt>Điện thoại</dt><dd><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> hoặc <a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a></dd></div>
       </dl>
       <a class="btn btn--gold" href="/lien-he">Đặt lịch ghé thăm</a>
     </div>
-    <iframe title="Bản đồ showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.address) %>&output=embed"></iframe>
+    <iframe title="Bản đồ showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.mapQuery) %>&output=embed"></iframe>
   </div>
 </section>
 

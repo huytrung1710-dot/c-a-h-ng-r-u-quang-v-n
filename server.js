@@ -69,7 +69,7 @@ app.get('/', (req, res) => {
     tabs,
     tiles: [
       ['Chivas', 'whisky', 'Chivas Regal'], ['Macallan', 'whisky', 'Macallan'], ['Hibiki', 'whisky', 'Hibiki'],
-      ['Hennessy', 'brandy', 'Hennessy'], ['Johnnie Walker', 'whisky', 'Johnnie Walker'], ['Moët & Chandon', 'vang-champagne', 'Moët & Chandon']
+      ['Hennessy', 'brandy', 'Hennessy'], ['Johnnie Walker', 'whisky', 'Johnnie Walker'], ['Pháp', 'vang-champagne', 'Vang Pháp']
     ].map(([sub, cat, label]) => ({ sub, cat, label, p: products.find(x => x.sub === sub) })),
     cats: site.categories.map(c => ({ ...c, p: byCat(c.slug).find(x => x.featured) || byCat(c.slug)[0], count: byCat(c.slug).length }))
   });
@@ -82,7 +82,12 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   const sort = ['asc', 'desc'].includes(req.query.sort) ? req.query.sort : '';
   let items = byCat(cat.slug).filter(p => !sub || p.sub === sub);
   if (sort) items = [...items].sort((a, b) => (sort === 'asc' ? 1 : -1) * ((a.price || 0) - (b.price || 0)));
-  res.render('category', { cat, sub, sort, items, title: `${cat.name} nhập khẩu | ${site.name}`, description: cat.desc });
+  const TIERS = [['Phổ thông', 0, 500000], ['Tầm trung', 500000, 1000000], ['Cao cấp', 1000000, 3000000], ['Thượng hạng', 3000000, Infinity]];
+  const groups = cat.slug === 'vang-champagne' ? cat.subs.filter(s => !sub || s === sub).map(s => {
+    const list = items.filter(p => p.sub === s).sort((a, b) => (sort === 'desc' ? -1 : 1) * ((a.price || 0) - (b.price || 0)));
+    return { name: s, id: 'xuat-xu-' + s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/s+/g, '-'), tiers: TIERS.map(([label, lo, hi]) => ({ label, lo, hi, items: list.filter(p => (p.price || 0) >= lo && (p.price || 0) < hi) })).filter(t => t.items.length), count: list.length };
+  }).filter(g => g.count) : null;
+  res.render('category', { cat, sub, sort, items, groups, title: `${cat.name} nhập khẩu | ${site.name}`, description: cat.desc });
 });
 
 app.get('/san-pham/:slug', (req, res, next) => {

@@ -7,8 +7,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   let ok = true;
   try {
-    await sleep(1500);
     const base = `http://localhost:${port}`;
+    for (let i = 0; ; i++) { try { await fetch(base + '/healthz'); break; } catch (e) { if (i > 40) throw new Error('Server không khởi động được'); await sleep(250); } }
     const sm = await (await fetch(base + '/sitemap.xml')).text();
     const urls = [...sm.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map(m => m[1] || '/');
     urls.push('/tim-kiem?q=macallan', '/healthz', '/robots.txt');

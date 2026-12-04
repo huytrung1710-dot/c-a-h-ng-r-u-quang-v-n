@@ -12,7 +12,7 @@ const P = (cat, sub, name, price, shape, o = {}) => ({
 
 const list = [
   // Whisky - Macallan
-  P("whisky", "Macallan", "Macallan 12 Năm Double Cask", 2450000, "whisky", {
+  P("whisky", "Macallan", "Macallan 12 Năm Double Cask", 2200000, "whisky", {
     "box": "#8d2332",
     "liquid": "#c47a1c",
     "featured": true,
@@ -36,7 +36,7 @@ const list = [
     ]
   }),
   P('whisky', 'Macallan', 'Macallan 12 Colour Collection', 2250000, 'whisky', { box: '#e8dca8', liquid: '#d99a2b', label: '#fff', accent: '#8a6b2a' }),
-  P("whisky", "Macallan", "Macallan 15 Năm Double Cask", 4300000, "whisky", {
+  P("whisky", "Macallan", "Macallan 15 Năm Double Cask", 4200000, "whisky", {
     "box": "#8d2332",
     "liquid": "#b86a15",
     "abv": "",
@@ -60,7 +60,7 @@ const list = [
   }),
   P('whisky', 'Macallan', 'Macallan Lumina', 3700000, 'whisky', { box: '#2f5a3a', liquid: '#c88a22' }),
   P('whisky', 'Macallan', 'Macallan Concept No 2', 8100000, 'whisky', { box: '#2b2a55', liquid: '#b8741b', accent: '#9aa3ff' }),
-  P("whisky", "Macallan", "Macallan 18 Năm Double Cask", 18900000, "whisky", {
+  P("whisky", "Macallan", "Macallan 18 Năm Double Cask", 8300000, "whisky", {
     "box": "#1c1416",
     "liquid": "#8f4a10",
     "featured": true,
@@ -75,7 +75,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan Classic Cut 2024", null, "whisky", {
+  P("whisky", "Macallan", "Macallan Classic Cut 2024", 4200000, "whisky", {
     "box": "#b3202c",
     "liquid": "#d6a33a",
     "abv": "52,4%",
@@ -97,7 +97,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan Rare Cask 2022", null, "whisky", {
+  P("whisky", "Macallan", "Macallan Rare Cask 2022", 8000000, "whisky", {
     "box": "#5a1a22",
     "liquid": "#9a5a14",
     "abv": "",
@@ -111,7 +111,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan Harmony Collection Amber Meadow", null, "whisky", {
+  P("whisky", "Macallan", "Macallan Harmony Collection Amber Meadow", 4000000, "whisky", {
     "box": "#d9b48a",
     "liquid": "#e0a93a",
     "abv": "",
@@ -126,7 +126,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan A Night on Earth The First Light", null, "whisky", {
+  P("whisky", "Macallan", "Macallan A Night on Earth The First Light", 4000000, "whisky", {
     "box": "#b3202c",
     "liquid": "#d8a040",
     "abv": "",
@@ -142,9 +142,9 @@ const list = [
     ]
   }),
   // Chivas
-  P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 780000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
-  P('whisky', 'Chivas', 'Chivas Regal 18 Năm', 1850000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
-  P('whisky', 'Chivas', 'Chivas Regal 25 Năm', 6200000, 'whisky', { liquid: '#8f5413', box: '#16120f' }),
+  P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 600000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
+  P('whisky', 'Chivas', 'Chivas Regal 18 Năm', 1350000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
+  P('whisky', 'Chivas', 'Chivas Regal 25 Năm', 6000000, 'whisky', { liquid: '#8f5413', box: '#16120f' }),
   P('whisky', 'Chivas', 'Chivas Extra 13 Năm Oloroso', 1150000, 'whisky', { liquid: '#a8561a', box: '#5a1424' }),
   // Hibiki
   P('whisky', 'Hibiki', 'Hibiki Harmony', 4200000, 'whisky', { origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#cf9a3a', box: '#171717', accent: '#c9a45c', featured: true, desc: 'Blended Nhật Bản với 24 mặt cắt trên chai, tượng trưng cho 24 tiết khí.' }),
@@ -167,7 +167,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Johnnie Walker", "Johnnie Walker Red Label", null, "whisky", {
+  P("whisky", "Johnnie Walker", "Johnnie Walker Red Label", 350000, "whisky", {
     "glass": "#3a2412",
     "liquid": "#c4601a",
     "box": "#a8141f",
@@ -181,11 +181,30 @@ const list = [
       ]
     ]
   }),
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 4500000, 'whisky', { glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1650000, 'whisky', { liquid: '#d7a63a', box: '#7b5a14' }),
+  P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 3800000, 'whisky', { glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
+  P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1100000, 'whisky', { liquid: '#d7a63a', box: '#7b5a14' }),
   // Ballantine's
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 17 Năm', 1750000, 'whisky', { liquid: '#b97a22', box: '#1d2a44' }),
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 21 Năm', 4100000, 'whisky', { liquid: '#a2661a', box: '#2a1a33' }),
+  P('whisky', "Macallan", "Macallan Arabica Intense", 4300000, 'whisky', {"abv":"","box":"#3a2a22","liquid":"#9a5a14"}),
+  P('whisky', "Macallan", "Macallan Smooth Arabica", 5550000, 'whisky', {"abv":"","box":"#4a3328","liquid":"#a8641a"}),
+  P('whisky', "Macallan", "Macallan Oscuro", 26700000, 'whisky', {"abv":"","box":"#14100f","liquid":"#6a300c"}),
+  P('whisky', "Chivas", "Chivas Regal 18 Năm (1000ml)", 1900000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#a96a1a","box":"#1b2340","accent":"#c9a45c"}),
+  P('whisky', "Chivas", "Chivas Regal 21 Năm", 2800000, 'whisky', {"abv":"","liquid":"#965a14","box":"#2a1a2e"}),
+  P('whisky', "Chivas", "Chivas Regal 21 Năm (1000ml)", 3800000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#965a14","box":"#2a1a2e"}),
+  P('whisky', "Chivas", "Chivas Regal 32 Năm", 8500000, 'whisky', {"abv":"","liquid":"#8a4f12","box":"#1a1210"}),
+  P('whisky', "Chivas", "Chivas Regal 38 Năm", 17500000, 'whisky', {"abv":"","liquid":"#7a420f","box":"#120d0a"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label", 950000, 'whisky', {"abv":"","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label (1000ml)", 1050000, 'whisky', {"abv":"","volume":"1000ml","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Gold Label Reserve (1000ml)", 1350000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d7a63a","box":"#7b5a14"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Green Label", 1100000, 'whisky', {"abv":"","glass":"#1d3a22","liquid":"#a8761c","box":"#1d4a2a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet Triple Cask (1000ml)", 1150000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#7a5a1a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet 12 Năm (1000ml)", 1500000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#1d4a2a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet Founder's Reserve", 950000, 'whisky', {"abv":"","liquid":"#d9a33a","box":"#8a6a1a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet 15 Năm", 1700000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#3a1a2a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet 21 Năm", 4500000, 'whisky', {"abv":"","liquid":"#a8641a","box":"#1a1a2e"}),
+  P('whisky', "Singleton", "Singleton 12 Năm", 950000, 'whisky', {"abv":"","liquid":"#d6a03a","box":"#1a3a4a"}),
+  P('whisky', "Singleton", "Singleton 15 Năm", 1550000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#1a2a3a"}),
   // Brandy
   P('brandy', 'Hennessy', 'Hennessy VSOP', 1650000, 'cognac', { origin: 'Pháp', liquid: '#a8561a', box: '#6b3a12', featured: true, desc: 'Cognac cân bằng, hương hoa quả khô, gỗ sồi và vani.' }),
   P('brandy', 'Hennessy', 'Hennessy XO', 4300000, 'cognac', { origin: 'Pháp', liquid: '#8f4510', box: '#1c1210', featured: true }),

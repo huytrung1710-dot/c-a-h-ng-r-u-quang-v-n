@@ -2,6 +2,40 @@
 <section class="page-hd page-hd--slim"><div class="wrap">
   <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <a href="/danh-muc/<%= cat.slug %>?sub=<%= encodeURIComponent(p.sub) %>"><%= p.sub %></a></nav>
 </div></section>
+<% if (p.items && p.items.length) { %>
+<section class="gift">
+  <div class="wrap gift__box" data-viewed='<%- JSON.stringify({ slug: p.slug, name: p.name, price: p.price, img: imgFor(p).split("?")[0] }).replace(/'/g, "&#39;") %>'>
+    <div class="gift__gal">
+      <div class="gift__main"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %>"></div>
+      <% if (imgsFor(p).length > 1) { %>
+      <ul class="pd__thumbs gift__thumbs" aria-label="Ảnh sản phẩm">
+        <% imgsFor(p).forEach((src, i) => { %><li><button type="button" data-src="<%= src %>" aria-label="Xem ảnh <%= i + 1 %>" <%= i === 0 ? 'aria-current=true' : '' %>><img src="<%= src %>" alt="" width="96" height="96" loading="lazy"></button></li><% }) %>
+      </ul>
+      <% } %>
+    </div>
+    <div class="gift__info">
+      <h1><%= p.name %></h1>
+      <% if (p.tag) { %><p class="gift__tag"><%= p.tag %></p><% } %>
+      <p class="gift__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>
+      <div class="gift__cta">
+        <a class="gbtn gbtn--call" href="tel:<%= site.phoneRaw %>" aria-label="Gọi <%= site.phone %>"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><span><%= site.phone %></span></a>
+        <a class="gbtn gbtn--zalo" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">ZALO</a>
+      </div>
+      <h2 class="gift__h">Gồm có</h2>
+      <ul class="gift__list"><% p.items.forEach(it => { %><li><%= it %></li><% }) %></ul>
+      <p class="gift__meta">Danh mục: <a href="/danh-muc/<%= cat.slug %>?sub=<%= encodeURIComponent(p.sub) %>"><%= p.sub %></a></p>
+      <p class="pd__note">Giá có thể thay đổi theo thời điểm. Vui lòng liên hệ để xác nhận giá và tình trạng hàng.</p>
+    </div>
+    <aside class="gift__side">
+      <div class="gift__panel"><h3>Liên hệ tư vấn</h3>
+        <p>Hotline: <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a><br><a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a></p></div>
+      <div class="gift__panel"><h3>Showroom</h3>
+        <p><%= site.address %></p><p>Mở cửa: <%= site.hours %></p></div>
+      <div class="gift__viewed" id="viewed" hidden><h3>Sản phẩm vừa xem</h3><ul></ul></div>
+    </aside>
+  </div>
+</section>
+<% } else { %>
 <section class="sec wrap pd">
   <div class="pd__gal">
     <div class="pd__img"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %>" width="1000" height="1000"></div>
@@ -36,6 +70,7 @@
     <p class="pd__note">Giá có thể thay đổi theo thời điểm. Vui lòng liên hệ để xác nhận giá và tình trạng hàng.</p>
   </div>
 </section>
+<% } %>
 <% if (related.length) { %>
 <section class="sec wrap">
   <h2 class="sec__title"><span>Sản phẩm cùng loại</span></h2>

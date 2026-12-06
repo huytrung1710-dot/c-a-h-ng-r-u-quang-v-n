@@ -3,11 +3,11 @@
 // price: số (VNĐ) hoặc null để hiện "Liên hệ"
 const P = (cat, sub, name, price, shape, o = {}) => ({
   cat, sub, name, price, shape,
-  volume: o.volume || '700ml', abv: o.abv !== undefined ? o.abv : '40%', origin: o.origin || 'Scotland',
+  volume: o.volume !== undefined ? o.volume : '700ml', abv: o.abv !== undefined ? o.abv : '40%', origin: o.origin !== undefined ? o.origin : 'Scotland',
   glass: o.glass || '#3a2412', liquid: o.liquid || '#c98a2b', box: o.box || '#6b1d2f',
   accent: o.accent || '#d8b36a', label: o.label || '#f3ead6',
   featured: !!o.featured, desc: o.desc || '',
-  tag: o.tag || '', colour: o.colour || '', tasting: o.tasting || []
+  tag: o.tag || '', colour: o.colour || '', tasting: o.tasting || [], items: o.items || []
 });
 
 const list = [
@@ -241,7 +241,7 @@ const list = [
   P('vang-champagne', "Pháp", "Grand Sud Sauvignon Blanc", 400000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#2a3a1c","liquid":"#e6d68a","box":"#6b6a3a","colour":"Vang trắng"}),
   P('vang-champagne', "Pháp", "Chateau Pey La Tour Dourthe", 550000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Pháp", "Beau Jardin", 680000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
-  P('vang-champagne', "Pháp", "Chateau Les Martineaux", 280000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
+  P('vang-champagne', "Pháp", "Chateau Les Martineaux", 280000, 'wine', {"volume":"750ml","abv":"13%","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Pháp", "Chateau Grand Madison", 160000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Pháp", "Scarlett Dark", 450000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Pháp", "Dauzac Haut-Medoc", 750000, 'wine', {"volume":"750ml","abv":"","origin":"Pháp","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a","desc":"Vang đỏ vùng Haut-Médoc, Bordeaux, Pháp."}),
@@ -261,13 +261,13 @@ const list = [
   P('vang-champagne', "Ý", "Terre Di Mario", 600000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Allegranza", 650000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Campo Appio", 650000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
-  P('vang-champagne', "Ý", "Viquadra", 680000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
+  P('vang-champagne', "Ý", "Viquadra", 680000, 'wine', {"volume":"750ml","abv":"14%","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Collefrisio B&B", 850000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Monde Dei Cocci", 980000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Tini", 250000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
-  P('vang-champagne', "Ý", "Caravaggio", 400000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
+  P('vang-champagne', "Ý", "Caravaggio", 400000, 'wine', {"volume":"750ml","abv":"14%","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Pazzia IGP", 450000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a","desc":"Primitivo Puglia IGP, vị mận chín và anh đào đen, thân vang đầy đặn."}),
-  P('vang-champagne', "Ý", "Cantina Vierre", 500000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
+  P('vang-champagne', "Ý", "Cantina Vierre", 500000, 'wine', {"volume":"750ml","abv":"14.5%","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Tini Vino Rosso", 500000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Talo Negroamaro", 520000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a","desc":"100% Negroamaro, Salento IGP, của nhà San Marzano (Puglia). Ủ trong thùng sồi, thân vang đầy đặn, mềm và cân bằng."}),
   P('vang-champagne', "Vang ngọt", "Sole D'Italia", 190000, 'wine', {"volume":"750ml","abv":"","origin":"Đang cập nhật","glass":"#3a2a14","liquid":"#e2b85a","box":"#7a4a1a"}),
@@ -278,6 +278,16 @@ const list = [
   P('vang-champagne', "Vang ngọt", "Visciole", 450000, 'wine', {"volume":"750ml","abv":"","origin":"Đang cập nhật","glass":"#3a2a14","liquid":"#e2b85a","box":"#7a4a1a"}),
   P('vang-champagne', "Vang ngọt", "Luna", 550000, 'wine', {"volume":"750ml","abv":"","origin":"Đang cập nhật","glass":"#3a2a14","liquid":"#e2b85a","box":"#7a4a1a"}),
   // Quà tặng
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S01 Vang Sierra Chata", 400000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà đỏ","items":["Vang chát Sierra Chata 750ml 13%","Bánh quy hạnh nhân Ballenor","Táo đỏ sấy Greenhome 120g","Xoài sấy dẻo Greenhome 130g","Nho khô sấy tự nhiên Queen 90g","Kẹo sữa trái cây Bonart 100g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S02 Vang Julio Lopez", 520000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà xanh","items":["Vang Chile Julio Lopez 750ml 13.5%","Bánh quy bơ ca cao Danisa Abbracci 168g","Táo đỏ sấy Greenhome 120g","Hạnh nhân rang bơ Greenhome 120g","Nho khô sấy tự nhiên Queen 90g","Kẹo sữa trái cây Bonart 100g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S03 Vang Corrios", 730000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà trắng mở 2 cánh","items":["Vang Úc Corrios 750ml 13,5%","Bánh quy kem bơ đậu phộng Jacob Jensen 150g","Trà hương trái cây Anh Ahmad 40g","Táo đỏ sấy Greenhome 120g","Bánh xốp kem socola Ý Rossini 208g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S04 Vang Ý 1989", 1050000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà đỏ","items":["Vang Ý 1989 750ml 14%","Hạt điều Maishe tẩm vị Mala 120g","Hạt điều Maishe tẩm vị cốt dừa 120g","Bánh quy kem Pháp St.Georges 300g","Kẹo Anh Walker Toffees hỗn hợp 175g","Trà hoàng gia Nga Richard 34g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S05 Vang Ý 1989 Hộp Công", 1050000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà đỏ 2 cánh công","items":["Vang Ý 1989 750ml 14%","Bánh quy kem Pháp St.Georges 300g","Hạt điều Maishe tẩm vị tỏi ớt 120g","Hạt điều Maishe tẩm vị BBQ 120g","Kẹo Anh Walker Toffees hỗn hợp 175g","Trà đen bá tước Jimbaz 40g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S06 Vang Chateau Les Martineaux", 1150000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà trắng","items":["Vang Pháp Chateau Les Martineaux 750ml 13%","Kẹo sữa trái cây Nga Kpemka 123g","Bánh mứt dứa Đài Loan Yeou Bin 490g","Hạt điều Maishe tẩm vị tỏi ớt 120g","Socola Bi Truffle 200g","Trà đen bá tước Jimbaz 40g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S07 Vang Caravaggio", 1250000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà trắng","items":["Vang Ý Caravaggio 750ml 14%","Bánh quy bơ Pháp Galettes 130g","Hạt điều Maishe tẩm vị Mala 120g","Hạt điều Maishe tẩm vị tỏi ớt 120g","Socola Bi Truffle 200g","Trà lá đen Cylon KingLeaf 85g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S08 Vang Cantina", 1250000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà đỏ","items":["Vang Ý Cantina 750ml 14.5%","Trà lá đen Ceylon Basilur 50g","Kẹo sữa trái cây Nga Kpemka 123g","Kẹo hạnh nhân phủ socola Nga Kookaht 180g","Socola Jinkeli 12 viên 150g","Hạt điều nguyên vị Saint Luxe 120g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S09 Vang Collefrisio Viquadra", 1470000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà xanh mở 2 cánh","items":["Vang Ý Collefrisio Viquadra 750ml 14%","Kẹo caramel kem mặn Anh Toffees 200g","Hạt điều Maishe tẩm vị cốt dừa 120g","Trà đen bá tước Jimbaz 40g","Bánh quy bơ Danish GPR 340g"]}),
+  P('qua-tang', 'Hộp quà Tết 2027', "Hộp quà Tết S10 Hộp 3 Tầng Đỏ", 2000000, 'gift', {"volume":"","abv":"","origin":"","box":"#8d2332","liquid":"#a96a1a","tag":"Hộp quà 3 tầng đỏ","items":["Tầng 1: Kẹo Anh Walker Toffees hỗn hợp 175g; Bánh xốp kem socola Ý Quadratini 105g; Trà hương trái cây Anh Ahmad 40g","Tầng 2: Socola Ferrero Rocher 375g; Táo đỏ sấy Greenhome 120g; Xoài sấy dẻo Greenhome 130g","Tầng 3: Vang chén thánh Ý Armentino 750ml 14%"]}),
   P('qua-tang', 'Hộp quà', 'Hộp quà Chivas 18 Năm + 2 ly', 2350000, 'gift', { box: '#1b2340', liquid: '#a96a1a' }),
   P('qua-tang', 'Hộp quà', 'Hộp quà Hennessy VSOP', 1950000, 'gift', { box: '#6b3a12', liquid: '#a8561a' }),
   P('qua-tang', 'Hộp quà', 'Hộp quà Macallan 12 Năm', 3100000, 'gift', { box: '#8d2332', liquid: '#c47a1c', featured: true })

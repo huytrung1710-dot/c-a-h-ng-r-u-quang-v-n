@@ -24,7 +24,7 @@ module.exports = {
     { slug: 'vang-champagne', name: 'Vang / Champagne', desc: 'Vang đỏ, vang trắng và champagne nhập khẩu.',
       subs: ['Chile', 'Pháp', 'Ý', 'Úc', 'Vang ngọt'] },
     { slug: 'qua-tang', name: 'Quà tặng', desc: 'Hộp quà rượu sang trọng cho dịp lễ, Tết, đối tác.',
-      subs: ['Hộp quà'] }
+      subs: ['Hộp quà Tết 2027', 'Hộp quà'] }
   ],
   news: [
     { slug: 'cach-thuong-thuc-single-malt', title: 'Cách thưởng thức single malt đúng điệu', date: '2026-11-20',

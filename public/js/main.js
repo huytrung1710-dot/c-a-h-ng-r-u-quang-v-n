@@ -49,6 +49,25 @@
     });
   });
 
+  // Sản phẩm vừa xem (hộp quà)
+  var box = document.querySelector('[data-viewed]');
+  if (box) try {
+    var cur = JSON.parse(box.getAttribute('data-viewed'));
+    var list = JSON.parse(localStorage.getItem('qv-viewed') || '[]').filter(function (x) { return x.slug !== cur.slug; });
+    var wrapEl = document.getElementById('viewed'), ul = wrapEl && wrapEl.querySelector('ul');
+    if (ul && list.length) {
+      list.slice(0, 4).forEach(function (x) {
+        var li = document.createElement('li'), a = document.createElement('a'), im = document.createElement('img'), t = document.createElement('span'), pr = document.createElement('b');
+        a.href = '/san-pham/' + encodeURIComponent(x.slug); im.src = x.img; im.alt = ''; im.width = 56; im.height = 56; im.loading = 'lazy';
+        t.textContent = x.name; pr.textContent = x.price ? x.price.toLocaleString('vi-VN') + ' ₫' : 'Liên hệ';
+        a.appendChild(im); var d = document.createElement('div'); d.appendChild(t); d.appendChild(pr); a.appendChild(d); li.appendChild(a); ul.appendChild(li);
+      });
+      wrapEl.hidden = false;
+    }
+    list.unshift(cur);
+    localStorage.setItem('qv-viewed', JSON.stringify(list.slice(0, 8)));
+  } catch (e) {}
+
   // Thanh header đổ bóng khi cuộn
   var hdr = document.getElementById('hdr');
   addEventListener('scroll', function () { hdr.classList.toggle('scrolled', scrollY > 8); }, { passive: true });

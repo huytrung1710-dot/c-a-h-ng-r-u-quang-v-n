@@ -1,0 +1,252 @@
+{
+ "sibaris-cabernet-sauvignon": {
+  "desc": "D.O. Maule Valley, Cauquenes. Thùng sồi Pháp & Mỹ 12 tháng. Mẫu mới nhãn đen tối giản sang trọng; mẫu cũ nhãn trắng viền hoa văn.",
+  "abv": "13.5%",
+  "std": "Viña Undurraga Sibaris Gran Reserva Cabernet Sauvignon"
+ },
+ "rawen-gran-reserva": {
+  "desc": "Thung lũng Colchagua, Chile. Dòng Gran Reserva ủ 12 tháng gỗ sồi Pháp. Mẫu chai dáng cao thanh lịch, nhãn đồng cổ điển.",
+  "abv": "13.5%",
+  "std": "Rawen Gran Reserva Cabernet Sauvignon"
+ },
+ "ravanal-grand-reserva": {
+  "desc": "Colchagua Valley. Vườn nho Centennial cổ thụ trên 100 năm tuổi. Phiên bản nhãn mới dập nổi huy chương vàng; mẫu cũ nhãn giấy viền vàng.",
+  "abv": "13.5%",
+  "std": "Viña Ravanal Gran Reserva Cabernet Sauvignon"
+ },
+ "caballo-dorcado": {
+  "desc": "Colchagua Valley. Biểu tượng 'Ngựa Vàng' dập nổi kim loại sang trọng. Nồng độ cao 15% đậm đà full-bodied, ủ thùng gỗ sồi Mỹ.",
+  "abv": "15%",
+  "std": "Caballo Dorado Premium Carménère – Syrah"
+ },
+ "cachos-de-oro": {
+  "desc": "Dòng Super Premium nhà Casa Donoso (Maule Valley). 50% Cabernet Sauvignon, 50% Carménère. Ủ 18 tháng sồi. Bản nhãn mới có huy hiệu sừng bò ánh kim.",
+  "abv": "13.5%",
+  "std": "Casa Donoso Palmira Super Premium Cachos de Oro"
+ },
+ "magia-negra": {
+  "desc": "Dòng vang biểu tượng (Icono) đỉnh cao của Casa Donoso. Blend 4 giống nho đỏ: CS 40%, Carménère 30%, Malbec 20%, CF 10%. Ủ 24 tháng sồi Pháp.",
+  "abv": "14%",
+  "std": "Casa Donoso Palmira Icono Magia Negra"
+ },
+ "grand-sud-syrah": {
+  "desc": "Pays d'Oc IGP miền Nam nước Pháp. Dáng chai vuông 1L biểu tượng độc quyền và chai 750ml, nhãn đen dập chỉ số vintage vàng.",
+  "abv": "13%",
+  "std": "Grand Sud Syrah"
+ },
+ "grand-sud-cabernet": {
+  "desc": "Pays d'Oc IGP. 100% Cabernet Sauvignon đậm đà hương lý chua đen và tiêu chuông. Chai vai ngang đặc trưng.",
+  "abv": "13%",
+  "std": "Grand Sud Cabernet Sauvignon"
+ },
+ "grand-sud-merlot": {
+  "desc": "Pays d'Oc IGP. Nho Merlot êm dịu, mượt mà, vị quả mận chín và dâu đen. Mẫu nhãn viền đỏ thẫm tinh tế.",
+  "abv": "13%",
+  "std": "Grand Sud Merlot"
+ },
+ "grand-sud-grenache": {
+  "desc": "Pays d'Oc IGP. Nho Grenache thơm mát hương quả mọng đỏ tươi tắn, tannin mềm mịn dễ thưởng thức.",
+  "abv": "12.5%",
+  "std": "Grand Sud Grenache"
+ },
+ "grand-sud-chardonnay": {
+  "desc": "Vang trắng Pays d'Oc IGP. Nho Chardonnay ngậy hương vani, bơ hạt và quả lê chín. Thân chai thủy tinh trong suốt sang trọng.",
+  "abv": "12.5%",
+  "std": "Grand Sud Chardonnay"
+ },
+ "grand-sud-sauvignon-blanc": {
+  "desc": "Vang trắng Pays d'Oc IGP. Nồng độ thanh nhẹ 11.5%, hương bưởi đào tươi mát, khoáng đạt.",
+  "abv": "11.5%",
+  "std": "Grand Sud Sauvignon Blanc"
+ },
+ "chateau-pey-la-tour-dourthe": {
+  "desc": "AOC Bordeaux, nhà Dourthe (thành lập 1840). 77% Merlot, 11% CS, 7% CF, 2% PV. Nhãn mới tông vàng kem thanh lịch; có bản Réserve du Château cao cấp.",
+  "abv": "13.5%",
+  "std": "Château Pey La Tour – Vignobles Dourthe"
+ },
+ "beau-jardin": {
+  "desc": "Bordeaux AOC từ Maison Géricot (1823). Triết lý vườn nho gia đình, sản lượng chọn lọc 30.000 chai. Tỉ lệ chủ đạo Cabernet Franc & Cabernet Sauvignon.",
+  "abv": "13.5%",
+  "std": "Géricot Beau Jardin Bordeaux AOC"
+ },
+ "chateau-les-martineaux": {
+  "desc": "AOC Bordeaux của nhà Louis Eschenauer (thương hiệu từ 1821). Nhãn chữ thư pháp cổ điển, hương thơm mâm xôi, anh đào và gỗ sồi.",
+  "abv": "13.5%",
+  "std": "Château Les Martineaux Bordeaux"
+ },
+ "chateau-grand-madison": {
+  "desc": "AOC Bordeaux. Pha trộn Cabernet Sauvignon, Merlot và Cabernet Franc. Phân khúc bình dân tiếp cận cao, nhãn in lâu đài cổ Bordeaux.",
+  "abv": "13%",
+  "std": "Château Grand Madison Bordeaux"
+ },
+ "scarlett-dark": {
+  "desc": "Vang Pháp phong cách semi-sweet ngọt dịu. Vỏ chai tối màu huyền bí với nhãn đỏ sẫm ánh kim Scarlett Dark sang trọng.",
+  "abv": "11.5%",
+  "std": "Lamothe Parrot Scarlet Dark"
+ },
+ "dauzac-haut-medoc": {
+  "desc": "Château Dauzac (Margaux Grand Cru Classé 1855). Vinh danh bá tước Jean-Baptiste Lynch. Tồn tại 2 nhãn phân vùng: Haut-Médoc và Margaux AOC.",
+  "abv": "13%",
+  "std": "Comte de Dauzac Haut-Médoc"
+ },
+ "vignobles-vellas": {
+  "desc": "Nhà vang gia đình 4 thế hệ (từ 1929) vùng Languedoc. Thiết kế vỏ chai Signature nghệ thuật độc bản, sáng tạo và cá tính.",
+  "abv": "14%",
+  "std": "Vignobles Vellas"
+ },
+ "f-silver": {
+  "desc": "Chữ 'F' biểu tượng Feudi di San Marzano. Bản tem bạc truyền thống Salento IGP. 100% Negroamaro ủ 12 tháng sồi Pháp và Caucasian.",
+  "abv": "14.5%",
+  "std": "Cantine San Marzano F Negroamaro Salento IGP"
+ },
+ "f-gold-24-karat": {
+  "desc": "Phiên bản giới hạn chữ F mạ vàng 24 Karat dập nổi. Nho Negroamaro từ gốc nho cổ thụ lên tới 120 năm tuổi, nồng độ 15% đậm đà.",
+  "abv": "15%",
+  "std": "Cantine San Marzano F Negroamaro Limited Edition"
+ },
+ "armentino": {
+  "desc": "Salento IGT. 50% Negroamaro & 50% Primitivo từ gốc nho 55 năm tuổi. Trồng theo lối Alberello Pugliese cổ thụ.",
+  "abv": "14%",
+  "std": "Schola Sarmenti Armentino"
+ },
+ "cubardi": {
+  "desc": "100% Primitivo từ gốc nho cổ 65 năm tuổi. Ủ 6 tháng thùng sồi Pháp tonneau và 8 tháng trong chai. Nhãn họa tiết hình học cổ xưa.",
+  "abv": "15%",
+  "std": "Schola Sarmenti Cubardi Primitivo Salento IGT"
+ },
+ "cubardi-limited-edition": {
+  "desc": "Phiên bản đặc biệt giới hạn hộp gỗ cao cấp từ Schola Sarmenti, thời gian ủ sâu hơn, hương vị đậm đà và phức hợp.",
+  "abv": "15%",
+  "std": "Schola Sarmenti Cubardi Limited Edition"
+ },
+ "diciotto": {
+  "desc": "Tuyệt phẩm vang Ý nồng độ 18% tự nhiên. Gốc nho Primitivo 85 năm tuổi. Ủ 14 tháng thùng tonneau Pháp & 12 tháng chai. Thiết kế nhãn kim loại dập nổi.",
+  "abv": "18%",
+  "std": "Schola Sarmenti Diciotto Primitivo Salento IGT"
+ },
+ "primitivo-di-manduria": {
+  "desc": "Khu vực Manduria DOP nổi tiếng nhất của giống nho Primitivo tại miền Nam Ý. Cốt rượu đậm đà, tannin ngọt nhung mượt.",
+  "abv": "14.5%",
+  "std": "Primitivo di Manduria"
+ },
+ "vecchie-vigne-80": {
+  "desc": "Gốc nho cổ 80 năm tuổi tại Manduria, năng suất cực thấp chỉ 800g/gốc. Ủ 12 tháng barrique Pháp. Huy chương vàng Concours Mondial de Bruxelles & Mundus Vini.",
+  "abv": "14.5%",
+  "std": "Cignomoro 80 Vecchie Vigne Primitivo di Manduria DOP"
+ },
+ "pazzia-primitivo": {
+  "desc": "Puglia IGT. Hương thơm ngọt ngào của mận đen, mứt dâu rừng, cam thảo và tiêu thơm. Thiết kế chai đen tuyền bí ẩn.",
+  "abv": "13.5%",
+  "std": "Pazzia Primitivo Puglia IGT"
+ },
+ "conte-igp-2020": {
+  "desc": "Thung lũng Itria, Puglia. 50% Primitivo & 50% Negroamaro. Ủ 18 tháng barrique sồi Pháp và 6 tháng trong chai. Niên vụ xuất sắc 2020.",
+  "abv": "14.5%",
+  "std": "Tenute Girolamo Conte Giangirolamo Puglia IGP"
+ },
+ "conte-gold-2018": {
+  "desc": "Phiên bản vàng giới hạn (Gold Edition), niên vụ 2018. Lên men nguyên thể trong thùng gỗ sồi 24 tháng, đóng hộp gỗ sang trọng.",
+  "abv": "14.5%",
+  "std": "Conte Giangirolamo Gold Edition Puglia IGP"
+ },
+ "argese-primitivo-2022": {
+  "desc": "Vang sấy Withering / Appassimento đẳng cấp 18% cồn tự nhiên. Nho thu hoạch muộn sấy khô 4 tuần, ủ 12 tháng sồi Pháp.",
+  "abv": "18%",
+  "std": "Tenute Girolamo Argese Primitivo IGP Puglia"
+ },
+ "terre-di-mario": {
+  "desc": "Vùng Abruzzo, Ý. Blend các giống nho bản địa đỏ ruby đậm, vị anh đào đen mượt mà, cấu trúc cân bằng dễ uống.",
+  "abv": "13%",
+  "std": "Progetti Agricoli Terre di Mario Vino Rosso"
+ },
+ "allegranza": {
+  "desc": "VDLT Castilla, Tây Ban Nha. 100% Tempranillo tuyển chọn đặc biệt, ủ 4 tháng sồi Pháp. Đạt Grand Gold Gilbert & Gaillard và Berliner Wein Trophy.",
+  "abv": "13%",
+  "std": "Allegranza Tempranillo Vendimia Seleccionada"
+ },
+ "campo-appio": {
+  "desc": "Salento IGT từ nhà Cantine San Pancrazio. Gốc nho cổ 30 - 50 năm tuổi. Đạt huy chương vàng Mundus Vini Gold và Selezione del Sindaco.",
+  "abv": "14%",
+  "std": "Cantine San Pancrazio Campo Appio Negroamaro"
+ },
+ "viquadra": {
+  "desc": "Montepulciano d'Abruzzo DOC nhà Collefrisio. Nhãn chai mang hình tượng bông hoa mai nghệ thuật đại diện cho tài lộc, may mắn.",
+  "abv": "13.5%",
+  "std": "Collefrisio Viquadra Montepulciano d'Abruzzo DOC"
+ },
+ "collefrisio-b-b": {
+  "desc": "Boy & Buffalo' (Mục đồng thổi sáo chăn trâu) - bức tranh truyền thống tri ân thiên thời địa lợi nhân hòa. 60% Montepulciano, 20% Sangiovese, 20% Merlot.",
+  "abv": "14%",
+  "std": "Collefrisio B&B Vino Rosso"
+ },
+ "monde-dei-cocci": {
+  "desc": "Phương pháp nho sấy Appassimento 4 tuần tại hầm. 100% Primitivo ủ 6 tháng sồi Pháp. Hương mứt mận, vỏ cam kẹo, quế và hoa violet.",
+  "abv": "15%",
+  "std": "Tenute Girolamo Monte dei Cocci Primitivo Appassimento IGP"
+ },
+ "tini": {
+  "desc": "Dòng vang đỏ bán chạy của tập đoàn Caviro Ý. 100% nho Sangiovese, lên men malolactic tạo độ tròn mượt, quả lý chua đen.",
+  "abv": "14.5%",
+  "std": "Caviro Tini Vino Rosso d'Italia"
+ },
+ "caravaggio": {
+  "desc": "Vang Ý tôn vinh danh họa Caravaggio. Phong cách nhẹ nhàng 12%, tươi tắn và thơm hương dâu đỏ thanh lịch.",
+  "abv": "12%",
+  "std": "Cantina Caravaggio Rosso Vino d'Italia"
+ },
+ "pazzia-igp": {
+  "desc": "Puglia IGT. Hương thơm hoa quả đen chín mọng, hạt tiêu cay và vị tannin mượt mà.",
+  "abv": "13.5%",
+  "std": "Pazzia Puglia IGP"
+ },
+ "cantina-vierre": {
+  "desc": "Tập đoàn Caviro. Blend các giống nho đỏ Puglia đậm đà, hương mứt mận chín, gia vị quế hồi và đinh hương.",
+  "abv": "14.5%",
+  "std": "Caviro Cantina Vierre Vino Rosso d'Italia"
+ },
+ "tini-vino-rosso": {
+  "desc": "Phiên bản tuyển chọn đặc biệt của dòng Tini Vino Rosso, nồng độ 14.5% đậm đà, tannin mịn và hậu vị kéo dài.",
+  "abv": "14.5%",
+  "std": "Caviro Tini Vino Rosso d'Italia"
+ },
+ "talo-negroamaro": {
+  "desc": "Dòng Talò nổi danh của San Marzano. 100% Negroamaro Salento IGP. Mẫu chai tròn vai dày dặn, nhãn hình bàn tay biểu tượng nghệ nhân làm nho.",
+  "abv": "13.5%",
+  "std": "Cantine San Marzano Talò Negroamaro Salento IGP"
+ },
+ "sole-d-italia": {
+  "desc": "Vang ngọt Ý vùng Puglia, nồng độ nhẹ 10.5%. Có 2 nhãn: nhãn ngọt 10.5% (Dolce) và nhãn chát 14% (Rosso). Vị ngọt mượt mà hương hoa quả chín.",
+  "abv": "10.5%",
+  "std": "Sole d'Italia Vino Rosso Dolce"
+ },
+ "david": {
+  "desc": "Vang ngọt Ý hương vị quả mọng đậm đà, đóng chai 750ml hoặc bịch 3L tiện lợi. Thích hợp khai vị, tiệc gia đình và phái nữ.",
+  "abv": "10.5%",
+  "std": "David Semi Dolce Vino Rosso"
+ },
+ "luciano": {
+  "desc": "Puglia IGT. Thân chai thanh thoát, nhãn trắng hoa văn hoàng gia sang trọng. Có bản tem trắng Semi Dolce và bản tem vàng Semi Dolce Gold.",
+  "abv": "10.5%",
+  "std": "Luciano Rosso Semi Dolce Puglia IGT"
+ },
+ "queen-bee": {
+  "desc": "Casa Vinicola Caldirola (Ý). Biểu tượng chú ong chúa vàng 'Queen Bee', vị ngọt thanh thơm phức mận đào mật ong, 10% nồng độ.",
+  "abv": "10%",
+  "std": "Casa Vinicola Caldirola Queen Bee Sweet Red Wine"
+ },
+ "monteverdi": {
+  "desc": "Được mệnh danh 'Vang Hoàng Đế' lừng danh của nhà Monteverdi. Hương dâu dại (wild strawberry grape) nồng nàn, ngọt lịm khó quên.",
+  "abv": "10%",
+  "std": "Monteverdi Dolce Novella"
+ },
+ "visciole": {
+  "desc": "Nhà Velenosi (Marche, Ý). Độc đáo với 70% vang Lacrima lên men cùng 30% siro quả anh đào dại Visciole. Dung tích chai 500ml dáng bầu quý phái.",
+  "abv": "14.5%",
+  "std": "Velenosi Querciantica Vino e Visciole"
+ },
+ "luna": {
+  "desc": "Vang sủi ngọt Spumante cao cấp. Vỏ chai màu xanh ngọc bích Tiffany quyến rũ, 100% nho Moscato vùng Veneto/Piemonte, 7.5% sảng khoái.",
+  "abv": "7.5%",
+  "std": "Gemma di Luna Moscato Vino Spumante"
+ }
+}

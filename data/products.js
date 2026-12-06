@@ -297,5 +297,10 @@ const slugify = s => s.toLowerCase()
   .replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-module.exports = list.map((p, i) => ({ id: i + 1, slug: slugify(p.name), ...p }));
+// Mô tả & độ cồn các chai vang lấy từ bảng "Danh mục Rượu Vang - Quang Vân"
+const notes = require('./wine-notes.json');
+module.exports = list.map((p, i) => {
+  const slug = slugify(p.name), n = notes[slug];
+  return { id: i + 1, slug, ...p, ...(n ? { desc: n.desc, abv: n.abv || p.abv } : {}) };
+});
 module.exports.slugify = slugify;

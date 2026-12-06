@@ -1,7 +1,7 @@
 // Thông tin cửa hàng: sửa tại đây, toàn bộ website tự cập nhật.
 module.exports = {
   name: 'Rượu Quang Vân',
-  tagline: 'Showroom rượu ngoại nhập khẩu chính hãng',
+  tagline: 'Showroom rượu ngoại nhập khẩu',
   phone: '039.616.0429',
   phoneRaw: '0396160429',
   phone2: '083.438.0969',
@@ -10,6 +10,7 @@ module.exports = {
   email: 'ruouquangvan6868@gmail.com',
   address: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình',
   hours: '7:00 – 21:30, tất cả các ngày trong tuần',
+  bank: { name: 'BIDV', number: '8848705935', holder: 'Trần Huy Trung' },
   siteUrl: process.env.SITE_URL || 'https://ruouquangvan.com',
   mapQuery: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình, Việt Nam',
   categories: [

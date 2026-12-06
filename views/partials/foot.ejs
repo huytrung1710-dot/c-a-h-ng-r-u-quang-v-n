@@ -2,8 +2,8 @@
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div>
-      <a class="brand brand--ftr" href="/"><img src="/images/logo.svg" alt="" width="72" height="72"><span class="brand__txt"><b>Quang Vân</b><small>Wine &amp; Spirits</small></span></a>
-      <p class="ftr__about"><%= site.tagline %>. Mỗi chai đều có nguồn gốc rõ ràng, hóa đơn và chứng từ nhập khẩu đầy đủ.</p>
+      <a class="brand brand--ftr" href="/"><img src="/images/logo.webp" alt="" width="72" height="72"><span class="brand__txt"><b>Quang Vân</b><small>Wine &amp; Spirits</small></span></a>
+      <p class="ftr__about"><%= site.tagline %>.</p>
     </div>
     <div>
       <h3>Danh mục</h3>
@@ -23,12 +23,21 @@
       <ul>
         <li><a href="/tin-tuc/phan-biet-ruou-chinh-hang">Phân biệt rượu chính hãng</a></li>
         <li><a href="/tin-tuc/chon-qua-tang-ruou-tet">Chọn quà tặng rượu</a></li>
+        <li><a href="/thanh-toan">Hướng dẫn thanh toán</a></li>
         <li><a href="/lien-he">Gửi yêu cầu tư vấn</a></li>
       </ul>
     </div>
   </div>
+  <div class="wrap ftr__warn">
+    <h3>Khuyến cáo</h3>
+    <p>Theo Nghị định 105/2017/NĐ-CP của Chính phủ về sản xuất và kinh doanh rượu, <%= site.name %> không bán rượu qua mạng. Website này chỉ dùng để giới thiệu và tư vấn sản phẩm. Quý khách cần mua hàng vui lòng gọi <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> hoặc đến trực tiếp showroom để được tư vấn.</p>
+  </div>
+  <div class="ftr__legal"><div class="wrap">
+    <p><%= site.name %> không phục vụ người dưới 18 tuổi và phụ nữ đang mang thai.</p>
+    <p>Từ 18 tuổi trở lên, hãy THƯỞNG THỨC CÓ TRÁCH NHIỆM. KHÔNG LÁI XE KHI ĐÃ UỐNG RƯỢU BIA.</p>
+  </div></div>
   <div class="wrap ftr__bar">
-    <span>© <%= new Date().getFullYear() %> <%= site.name %>. Uống có trách nhiệm. Không bán cho người dưới 18 tuổi.</span>
+    <span>© <%= new Date().getFullYear() %> <%= site.name %>.</span>
   </div>
 </footer>
 <div class="float">

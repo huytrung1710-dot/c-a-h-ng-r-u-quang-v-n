@@ -1,6 +1,6 @@
 :root{
-  --wine:#4a0f2e; --wine-deep:#2b0719; --wine-mid:#6a1a43;
-  --gold:#b8975a; --gold-lt:#e0c88f; --gold-dk:#8a6d35;
+  --wine:#4a0a1a; --wine-deep:#2e0510; --wine-mid:#6e1428;
+  --gold:#c6a050; --gold-lt:#f0d78f; --gold-dk:#8f6f2c;
   --ivory:#faf6ef; --paper:#fff; --ink:#241a1d; --muted:#6f6166; --red:#8b1a2b; --line:#e7dccb;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -83,7 +83,7 @@ p{margin:0 0 1em}
 
 /* Cam kết */
 .trust{background:var(--paper);border-bottom:1px solid var(--line)}
-.trust ul{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust ul{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .trust li{display:flex;align-items:center;gap:14px;padding:22px 18px;color:var(--wine)}
 .trust li+li{border-left:1px solid var(--line)}
 .trust svg{flex:none;color:var(--gold-dk)}
@@ -117,7 +117,7 @@ p{margin:0 0 1em}
 .grid--4{grid-template-columns:repeat(4,1fr)}
 .grid--3{grid-template-columns:repeat(3,1fr)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px 20px;text-align:center;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s var(--ease),border-color .25s}
-.card:hover{box-shadow:0 14px 34px rgba(74,15,46,.14);transform:translateY(-3px);border-color:var(--gold)}
+.card:hover{box-shadow:0 14px 34px rgba(74,10,26,.14);transform:translateY(-3px);border-color:var(--gold)}
 .card__img{display:block;aspect-ratio:5/6;margin-bottom:10px}
 .card__img img{width:100%;height:100%;object-fit:contain}
 .card__name{font:600 19px/1.25 var(--serif);color:var(--red);margin-bottom:6px;min-height:2.5em}
@@ -129,7 +129,7 @@ p{margin:0 0 1em}
 /* Danh mục */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cat{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px 16px 8px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
-.cat:hover{border-color:var(--gold);box-shadow:0 10px 26px rgba(74,15,46,.1);color:inherit}
+.cat:hover{border-color:var(--gold);box-shadow:0 10px 26px rgba(74,10,26,.1);color:inherit}
 .cat img{width:96px;height:auto;flex:none}
 .cat h3{font-size:24px;color:var(--wine);margin-bottom:4px}
 .cat p{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.45}
@@ -287,3 +287,13 @@ p{margin:0 0 1em}
 .wine-index p{margin:0;font-size:.875rem;color:#6a5d45}
 .wine-group{margin:0 0 40px;scroll-margin-top:90px}.wine-group h2{border-bottom:2px solid #c9a45c;padding-bottom:6px}
 .wine-tier{margin:22px 0 12px;font-size:1.05rem;color:#6b1d2f}.wine-tier small{color:#8a7a5a;font-weight:400;margin-left:8px}
+
+.ftr__warn{padding-block:8px 28px;font-size:14px}.ftr__warn h3{color:#ff6b6b;letter-spacing:.08em}.ftr__warn p{max-width:110ch;margin:0}.ftr__warn a{color:var(--gold-lt)}
+.ftr__legal{background:#a3162b;color:#fff;text-align:center;padding-block:14px;font-weight:500;font-size:14.5px}.ftr__legal p{margin:2px 0}
+.brand img{border-radius:50%}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.pay__card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);padding:28px}
+.pay__card h2{font-size:26px;color:var(--wine);margin-bottom:12px}.pay__card h3{font-size:19px;margin:20px 0 8px;color:var(--wine)}
+.pay__bank{margin:18px 0;display:grid;gap:0}.pay__bank div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pay__bank dt{color:var(--muted);font-size:14px}.pay__bank dd{margin:0;font-weight:600;text-align:right}.pay__num{font-size:22px;letter-spacing:.06em;color:var(--wine)}
+.pay__note{font-size:14px;color:var(--muted);margin:0}

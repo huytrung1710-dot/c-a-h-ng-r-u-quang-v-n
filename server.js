@@ -28,7 +28,7 @@ const catBySlug = slug => site.categories.find(c => c.slug === slug);
 const byCat = slug => products.filter(p => p.cat === slug);
 // Ảnh thật: public/images/products/<slug>.webp, <slug>-2.webp, <slug>-3.webp ... (tối đa 6). Không có thì dùng ảnh SVG minh hoạ.
 const imgsFor = p => {
-  if (!p) return ['/images/logo.svg'];
+  if (!p) return ['/images/logo.webp'];
   const out = [];
   for (let i = 1; i <= 6; i++) {
     const name = p.slug + (i === 1 ? '' : '-' + i) + '.webp';
@@ -45,7 +45,7 @@ app.use((req, res, next) => {
   res.locals = Object.assign(res.locals, {
     site, fmtPrice, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,
-    description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu chính hãng. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình, giao hàng tận nơi.',
+    description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình, giao hàng tận nơi.',
     canonical: site.siteUrl + req.path
   });
   next();
@@ -94,7 +94,7 @@ app.get('/san-pham/:slug', (req, res, next) => {
   const p = products.find(x => x.slug === req.params.slug);
   if (!p) return next();
   const related = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 5);
-  res.render('product', { p, related, cat: catBySlug(p.cat), title: `${p.name} | ${site.name}`, description: p.desc || `${p.name}, ${p.volume}, ${p.abv}, nhập khẩu chính hãng tại ${site.name}.` });
+  res.render('product', { p, related, cat: catBySlug(p.cat), title: `${p.name} | ${site.name}`, description: p.desc || `${p.name}, ${p.volume}, ${p.abv}, nhập khẩu tại ${site.name}.` });
 });
 
 app.get('/tim-kiem', (req, res) => {
@@ -104,6 +104,7 @@ app.get('/tim-kiem', (req, res) => {
   res.render('search', { q, items, title: `Tìm kiếm: ${q} | ${site.name}` });
 });
 
+app.get('/thanh-toan', (req, res) => res.render('payment', { title: `Thanh toán | ${site.name}`, description: 'Hướng dẫn thanh toán: chuyển khoản ngân hàng hoặc thanh toán khi nhận hàng.' }));
 app.get('/tin-tuc', (req, res) => res.render('news', { title: `Tin tức | ${site.name}` }));
 app.get('/tin-tuc/:slug', (req, res, next) => {
   const a = site.news.find(n => n.slug === req.params.slug);
@@ -130,7 +131,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/lien-he', '/tin-tuc',
+  const urls = ['/', '/lien-he', '/thanh-toan', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...products.map(p => '/san-pham/' + p.slug),
     ...site.news.map(n => '/tin-tuc/' + n.slug)];

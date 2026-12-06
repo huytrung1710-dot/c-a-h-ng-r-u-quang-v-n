@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / Thanh toán</nav>
+  <h1>Thanh toán</h1>
+  <p>Hai cách thanh toán: chuyển khoản ngân hàng hoặc trả tiền khi nhận hàng.</p>
+</div></section>
+<section class="sec wrap pay">
+  <div class="pay__card">
+    <h2>Chuyển khoản ngân hàng</h2>
+    <p>Chuyển trực tiếp vào tài khoản ngân hàng của showroom. Đơn hàng được giao đi ngay khi chúng tôi nhận được tiền.</p>
+    <dl class="pay__bank">
+      <div><dt>Ngân hàng</dt><dd><%= site.bank.name %></dd></div>
+      <div><dt>Số tài khoản</dt><dd class="pay__num"><%= site.bank.number %></dd></div>
+      <div><dt>Chủ tài khoản</dt><dd><%= site.bank.holder %></dd></div>
+      <div><dt>Nội dung chuyển khoản</dt><dd>Số điện thoại của bạn (ví dụ: <%= site.phoneRaw %>)</dd></div>
+    </dl>
+    <p class="pay__note">Nhập số điện thoại vào nội dung chuyển khoản để chúng tôi đối chiếu đơn nhanh nhất.</p>
+  </div>
+  <div class="pay__card">
+    <h2>Thanh toán khi nhận hàng</h2>
+    <p>Bạn kiểm tra sản phẩm rồi trả tiền cho nhân viên giao hàng. Áp dụng theo khu vực giao hàng, vui lòng hỏi nhân viên khi đặt.</p>
+    <h3>Đặt hàng như thế nào?</h3>
+    <p>Gọi <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> hoặc <a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a>, nhắn <a href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Zalo</a>, hoặc đến showroom tại <%= site.address %>. Nhân viên sẽ xác nhận sản phẩm, giá và thời gian giao trước khi bạn thanh toán.</p>
+    <a class="btn btn--gold" href="/lien-he">Gửi yêu cầu tư vấn</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

@@ -291,9 +291,3 @@ p{margin:0 0 1em}
 .ftr__warn{padding-block:8px 28px;font-size:14px}.ftr__warn h3{color:#ff6b6b;letter-spacing:.08em}.ftr__warn p{max-width:110ch;margin:0}.ftr__warn a{color:var(--gold-lt)}
 .ftr__legal{background:#a3162b;color:#fff;text-align:center;padding-block:14px;font-weight:500;font-size:14.5px}.ftr__legal p{margin:2px 0}
 .brand img{border-radius:50%}
-.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
-.pay__card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);padding:28px}
-.pay__card h2{font-size:26px;color:var(--wine);margin-bottom:12px}.pay__card h3{font-size:19px;margin:20px 0 8px;color:var(--wine)}
-.pay__bank{margin:18px 0;display:grid;gap:0}.pay__bank div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.pay__bank dt{color:var(--muted);font-size:14px}.pay__bank dd{margin:0;font-weight:600;text-align:right}.pay__num{font-size:22px;letter-spacing:.06em;color:var(--wine)}
-.pay__note{font-size:14px;color:var(--muted);margin:0}

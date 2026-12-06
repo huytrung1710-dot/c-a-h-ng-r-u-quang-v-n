@@ -104,7 +104,6 @@ app.get('/tim-kiem', (req, res) => {
   res.render('search', { q, items, title: `Tìm kiếm: ${q} | ${site.name}` });
 });
 
-app.get('/thanh-toan', (req, res) => res.render('payment', { title: `Thanh toán | ${site.name}`, description: 'Hướng dẫn thanh toán: chuyển khoản ngân hàng hoặc thanh toán khi nhận hàng.' }));
 app.get('/tin-tuc', (req, res) => res.render('news', { title: `Tin tức | ${site.name}` }));
 app.get('/tin-tuc/:slug', (req, res, next) => {
   const a = site.news.find(n => n.slug === req.params.slug);
@@ -131,7 +130,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/lien-he', '/thanh-toan', '/tin-tuc',
+  const urls = ['/', '/lien-he', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...products.map(p => '/san-pham/' + p.slug),
     ...site.news.map(n => '/tin-tuc/' + n.slug)];

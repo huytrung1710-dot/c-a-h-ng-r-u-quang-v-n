@@ -10,7 +10,6 @@ module.exports = {
   email: 'ruouquangvan6868@gmail.com',
   address: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình',
   hours: '7:00 – 21:30, tất cả các ngày trong tuần',
-  bank: { name: 'BIDV', number: '8848705935', holder: 'Trần Huy Trung' },
   siteUrl: process.env.SITE_URL || 'https://ruouquangvan.com',
   mapQuery: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình, Việt Nam',
   categories: [

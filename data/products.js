@@ -297,10 +297,11 @@ const slugify = s => s.toLowerCase()
   .replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Mô tả & độ cồn các chai vang lấy từ bảng "Danh mục Rượu Vang - Quang Vân"
+// Tên chuẩn, độ cồn và ghi chú các chai vang lấy từ bảng "Danh mục Rượu Vang - Quang Vân".
+// slug (đường dẫn + tên file ảnh) luôn tính từ tên gốc trong danh sách trên, nên đổi tên hiển thị không làm hỏng ảnh/đường dẫn.
 const notes = require('./wine-notes.json');
 module.exports = list.map((p, i) => {
   const slug = slugify(p.name), n = notes[slug];
-  return { id: i + 1, slug, ...p, ...(n ? { desc: n.desc, abv: n.abv || p.abv } : {}) };
+  return { id: i + 1, slug, ...p, ...(n ? { name: n.name, abv: n.abv || p.abv, note: n.note, desc: n.note } : {}) };
 });
 module.exports.slugify = slugify;

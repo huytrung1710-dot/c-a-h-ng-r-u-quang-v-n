@@ -87,7 +87,9 @@ app.get('/danh-muc/:slug', (req, res, next) => {
     const list = items.filter(p => p.sub === s).sort((a, b) => (sort === 'desc' ? -1 : 1) * ((a.price || 0) - (b.price || 0)));
     return { name: s, id: 'xuat-xu-' + s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/s+/g, '-'), tiers: TIERS.map(([label, lo, hi]) => ({ label, lo, hi, items: list.filter(p => (p.price || 0) >= lo && (p.price || 0) < hi) })).filter(t => t.items.length), count: list.length };
   }).filter(g => g.count) : null;
-  res.render('category', { cat, sub, sort, items, groups, title: `${cat.name} nhập khẩu | ${site.name}`, description: cat.desc });
+  const all = byCat(cat.slug);
+  const index = cat.subs.map(n => ({ name: n, count: all.filter(p => p.sub === n).length })).filter(g => g.count);
+  res.render('category', { cat, sub, sort, items, groups, index, total: all.length, title: `${cat.name} nhập khẩu | ${site.name}`, description: cat.desc });
 });
 
 app.get('/san-pham/:slug', (req, res, next) => {

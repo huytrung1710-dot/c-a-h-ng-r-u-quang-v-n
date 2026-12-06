@@ -2,5 +2,6 @@
   <a class="card__img" href="/san-pham/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= imgFor(p) %>" alt="" loading="lazy" width="300" height="360"></a>
   <h3 class="card__name"><a href="/san-pham/<%= p.slug %>"><%= p.name %></a></h3>
   <p class="card__meta"><%= [p.volume, p.abv, p.origin].filter(Boolean).join(' · ') %></p>
+  <% if (p.note) { %><p class="card__note"><%= p.note %></p><% } %>
   <p class="card__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>
 </article>

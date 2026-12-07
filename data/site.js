@@ -23,6 +23,8 @@ module.exports = {
       subs: ['Hennessy', 'Rémy Martin', 'Martell'] },
     { slug: 'vodka', name: 'Vodka', desc: 'Vodka cao cấp, trong và êm.',
       subs: ['Absolut', 'Beluga', 'Smirnoff', 'Russian Standard', 'Danzka', 'Alligator', 'Belenkaya', 'Akvadiv', 'X5', 'Ice Kube', 'Grey Goose', 'Belvedere'] },
+    { slug: 'ruou-mo-nhat', name: 'Rượu mơ Nhật', side: 'thương hiệu', desc: 'Umeshu, rượu mơ Nhật Bản ngọt thanh, dễ uống.',
+      subs: ['Choya', 'Hakutsuru', 'Kikkoman'] },
     { slug: 'ruou-pha-che', name: 'Rượu pha chế', desc: 'Liqueur, rum, gin và aperitif cho quầy bar.',
       subs: ['Bacardi', 'Kahlúa', 'Gordon\'s', 'Baileys', 'Jose Cuervo', 'Bombay Sapphire', 'Jägermeister', 'Cointreau', 'Campari'] },
     { slug: 'vang-champagne', name: 'Vang / Champagne', desc: 'Vang đỏ, vang trắng và champagne nhập khẩu.',

@@ -14,7 +14,7 @@ module.exports = {
   mapQuery: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình, Việt Nam',
   categories: [
     { slug: 'whisky', name: 'Whisky', desc: 'Single malt, blended Scotch và whisky Nhật Bản.',
-      subs: ['Macallan', 'Chivas', 'Hibiki', 'Johnnie Walker', 'The Glenlivet', 'Singleton', 'Ballantine\'s'] },
+      subs: ['Macallan', 'Chivas', 'Hibiki', 'Johnnie Walker', 'The Glenlivet', 'Singleton', 'Glenfiddich', 'Ballantine\'s'] },
     { slug: 'brandy', name: 'Brandy', desc: 'Cognac và brandy lâu năm từ vùng Cognac, Pháp.',
       subs: ['Hennessy', 'Rémy Martin', 'Martell'] },
     { slug: 'vodka', name: 'Vodka', desc: 'Vodka cao cấp, trong và êm.',

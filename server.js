@@ -45,7 +45,7 @@ app.use((req, res, next) => {
   res.locals = Object.assign(res.locals, {
     site, fmtPrice, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,
-    description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình, giao hàng tận nơi.',
+    description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình.',
     canonical: site.siteUrl + req.path
   });
   next();
@@ -64,7 +64,7 @@ app.get('/', (req, res) => {
   const tabs = ['Chivas', 'Macallan', 'Hibiki'].map(sub => ({ sub, items: products.filter(p => p.sub === sub).slice(0, 5) }));
   const pick = slug => products.find(x => x.slug === slug) || products.find(x => x.featured);
   res.render('home', {
-    hero: ['hennessy-xo', 'macallan-18-nam-double-cask', 'johnnie-walker-blue-label'].map(pick),
+    hero: ['macallan-12-nam-double-cask', 'macallan-15-nam-double-cask', 'macallan-18-nam-double-cask'].map(pick),
     featured: products.filter(p => p.featured).slice(0, 8),
     tabs,
     tiles: [

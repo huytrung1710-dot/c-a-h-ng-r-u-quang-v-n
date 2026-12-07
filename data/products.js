@@ -222,6 +222,12 @@ const list = [
   P('ruou-pha-che', 'Jägermeister', 'Jägermeister', 520000, 'liqueur', { origin: 'Đức', abv: '35%', glass: '#1d4a2a', liquid: '#2a1a0a', box: '#e07a14', accent: '#e07a14' }),
   P('ruou-pha-che', 'Bacardi', 'Bacardi Carta Blanca', 380000, 'rum', { origin: 'Puerto Rico', glass: '#d7e2ea', liquid: '#f0f4f6', box: '#7a1a1a', abv: '37.5%' }),
   P('ruou-pha-che', 'Campari', 'Campari Bitter', 480000, 'liqueur', { origin: 'Ý', abv: '25%', glass: '#a8141f', liquid: '#b3101c', box: '#8a0f1a', accent: '#f1e4c8' }),
+  // Glenfiddich & Hennessy VS (giá để "Liên hệ", cập nhật khi có giá)
+  P('whisky', 'Glenfiddich', 'Glenfiddich 12 Năm', null, 'whisky', { liquid: '#c98a2b', box: '#1f4a35' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 15 Năm', null, 'whisky', { liquid: '#b36a1c', box: '#5a1a2e' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 18 Năm', null, 'whisky', { liquid: '#a85a14', box: '#1d4a55' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 21 Năm', null, 'whisky', { liquid: '#a8561a', box: '#b8431f' }),
+  P('brandy', 'Hennessy', 'Hennessy VS', null, 'cognac', { origin: 'Pháp', liquid: '#b8641a', box: '#1a1a1a' }),
   // Vang/Champagne
   P('vang-champagne', 'Pháp', 'Moët & Chandon Impérial Brut', 1550000, 'champagne', { origin: 'Pháp', abv: '12%', glass: '#233a24', liquid: '#e8d9a0', box: '#2a2a2a', featured: true, desc: 'Champagne rực rỡ, hương táo xanh và lê, hợp tiệc chúc mừng.' }),
   P('vang-champagne', 'Pháp', 'Veuve Clicquot Brut Yellow Label', 1750000, 'champagne', { origin: 'Pháp', abv: '12%', glass: '#2a3a1c', liquid: '#e8d28a', box: '#e0a014', accent: '#e0a014' }),

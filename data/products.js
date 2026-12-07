@@ -203,6 +203,7 @@ const list = [
   P('whisky', "The Glenlivet", "The Glenlivet 12 Năm (1000ml)", 1500000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#1d4a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet Founder's Reserve", 950000, 'whisky', {"abv":"","liquid":"#d9a33a","box":"#8a6a1a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 15 Năm", 1700000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#3a1a2a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet 15 Năm (1000ml)", 2100000, 'whisky', {"volume":"1000ml","abv":"40%","origin":"Scotland","liquid":"#c4862a","box":"#3a1a2a","lead":"Rượu The Glenlivet 15 Năm 1000ml","bullets":["Xuất xứ: Scotland","Dung tích: 1000ml","Nồng độ: 40% Vol","Single malt Speyside ủ tối thiểu 15 năm trong thùng sồi Pháp","Vị mật ong, trái cây chín, hạnh nhân và gia vị nhẹ"],"desc":"The Glenlivet 15 Năm là single malt êm, đậm đà, ủ trong thùng sồi Pháp, hợp thưởng thức và làm quà biếu.","tags":["the glenlivet","rượu the glenlivet 15 năm 1000ml","rượu ngoại cao cấp","single malt scotch whisky nhập khẩu","chính hãng","scotland"]}),
   P('whisky', "The Glenlivet", "The Glenlivet 21 Năm", 4500000, 'whisky', {"abv":"","liquid":"#a8641a","box":"#1a1a2e"}),
   P('whisky', "Singleton", "Singleton 12 Năm", 950000, 'whisky', {"abv":"","liquid":"#d6a03a","box":"#1a3a4a"}),
   P('whisky', "Singleton", "Singleton 15 Năm", 1550000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#1a2a3a"}),

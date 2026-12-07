@@ -18,7 +18,7 @@ module.exports = {
     { slug: 'brandy', name: 'Brandy', desc: 'Cognac và brandy lâu năm từ vùng Cognac, Pháp.',
       subs: ['Hennessy', 'Rémy Martin', 'Martell'] },
     { slug: 'vodka', name: 'Vodka', desc: 'Vodka cao cấp, trong và êm.',
-      subs: ['Absolut', 'Grey Goose', 'Belvedere'] },
+      subs: ['Absolut', 'Beluga', 'Smirnoff', 'Russian Standard', 'Danzka', 'Alligator', 'Belenkaya', 'Akvadiv', 'X5', 'Ice Kube', 'Grey Goose', 'Belvedere'] },
     { slug: 'ruou-pha-che', name: 'Rượu pha chế', desc: 'Liqueur, rum, gin và aperitif cho quầy bar.',
       subs: ['Jägermeister', 'Bacardi', 'Campari'] },
     { slug: 'vang-champagne', name: 'Vang / Champagne', desc: 'Vang đỏ, vang trắng và champagne nhập khẩu.',

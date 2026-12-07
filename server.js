@@ -102,7 +102,7 @@ app.get('/san-pham/:slug', (req, res, next) => {
 app.get('/tim-kiem', (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 60);
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-  const items = q ? products.filter(p => norm(p.name + ' ' + p.sub).includes(norm(q))) : [];
+  const items = q ? products.filter(p => norm(p.name + ' ' + p.sub + ' ' + (p.tags || []).join(' ')).includes(norm(q))) : [];
   res.render('search', { q, items, title: `Tìm kiếm: ${q} | ${site.name}` });
 });
 

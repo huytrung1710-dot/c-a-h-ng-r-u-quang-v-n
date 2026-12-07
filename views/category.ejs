@@ -1,26 +1,26 @@
 <%- include('partials/head') %>
 <section class="page-hd"><div class="wrap">
   <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <% if (sub) { %><a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <%= sub %><% } else { %><%= cat.name %><% } %></nav>
-  <h1><%= cat.slug === 'vang-champagne' ? (sub ? (sub === 'Vang ngọt' ? sub : 'Vang ' + sub) : 'Rượu vang') : (sub || cat.name) %></h1>
+  <h1><%= wine ? (sub ? (sub === 'Vang ngọt' ? sub : 'Vang ' + sub) : 'Rượu vang') : (sub || cat.name) %></h1>
   <p><%= cat.desc %></p>
 </div></section>
 <% if (groups && groups.length) { %>
 <section class="sec wrap">
   <div class="wine-layout">
-    <aside class="wine-side" aria-label="Mục lục vang theo xuất xứ">
+    <aside class="wine-side" aria-label="Mục lục">
       <details class="wine-side__box" open>
-        <summary>Mục lục vang</summary>
+        <summary><%= wine ? 'Mục lục vang' : 'Mục lục ' + cat.side %></summary>
         <ul>
           <li><a href="/danh-muc/<%= cat.slug %><%= sort ? '?sort=' + sort : '' %>" <%= !sub ? 'aria-current=page' : '' %>>Tất cả <span><%= total %></span></a></li>
-          <% index.forEach(g => { %><li><a href="?sub=<%= encodeURIComponent(g.name) %><%= sort ? '&sort=' + sort : '' %>" <%= sub === g.name ? 'aria-current=page' : '' %>><%= g.name === 'Vang ngọt' ? 'Vang ngọt' : 'Vang ' + g.name %> <span><%= g.count %></span></a></li><% }) %>
+          <% index.forEach(g => { %><li><a href="?sub=<%= encodeURIComponent(g.name) %><%= sort ? '&sort=' + sort : '' %>" <%= sub === g.name ? 'aria-current=page' : '' %>><%= !wine || g.name === 'Vang ngọt' ? g.name : 'Vang ' + g.name %> <span><%= g.count %></span></a></li><% }) %>
         </ul>
-        <p>Xếp theo xuất xứ, rồi theo phân khúc giá từ thấp đến cao.</p>
+        <% if (wine) { %><p>Xếp theo xuất xứ, rồi theo phân khúc giá từ thấp đến cao.</p><% } %>
       </details>
     </aside>
     <script>if (matchMedia('(max-width:860px)').matches) document.querySelector('.wine-side__box').removeAttribute('open');</script>
     <div class="wine-main">
       <div class="toolbar">
-        <p class="toolbar__count"><%= sub ? (sub === 'Vang ngọt' ? 'Vang ngọt' : 'Vang ' + sub) : 'Tất cả rượu vang' %> · <b><%= items.length %></b> chai</p>
+        <p class="toolbar__count"><%= sub ? (!wine || sub === 'Vang ngọt' ? sub : 'Vang ' + sub) : (wine ? 'Tất cả rượu vang' : 'Tất cả ' + cat.name) %> · <b><%= items.length %></b> chai</p>
         <form method="get" class="sort">
           <% if (sub) { %><input type="hidden" name="sub" value="<%= sub %>"><% } %>
           <label for="sort">Sắp xếp</label>
@@ -33,8 +33,8 @@
         </form>
       </div>
       <% groups.forEach(g => { %>
-      <section class="wine-group" id="<%= g.id %>"><h2><%= g.name === 'Vang ngọt' ? 'Vang ngọt' : 'Vang ' + g.name %> <small><%= g.count %> chai</small></h2>
-        <% g.tiers.forEach(t => { %><h3 class="wine-tier"><%= t.label %> <small><%= t.hi === Infinity ? 'từ ' + t.lo.toLocaleString('vi-VN') + ' ₫' : (t.lo ? t.lo.toLocaleString('vi-VN') + ' – ' : 'dưới ') + t.hi.toLocaleString('vi-VN') + ' ₫' %></small></h3>
+      <section class="wine-group" id="<%= g.id %>"><h2><%= !wine || g.name === 'Vang ngọt' ? g.name : 'Vang ' + g.name %> <small><%= g.count %> chai</small></h2>
+        <% g.tiers.forEach(t => { %><% if (t.label) { %><h3 class="wine-tier"><%= t.label %> <small><%= t.hi === Infinity ? 'từ ' + t.lo.toLocaleString('vi-VN') + ' ₫' : (t.lo ? t.lo.toLocaleString('vi-VN') + ' – ' : 'dưới ') + t.hi.toLocaleString('vi-VN') + ' ₫' %></small></h3><% } %>
         <div class="grid grid--3"><% t.items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div><% }) %>
       </section><% }) %>
     </div>

@@ -67,6 +67,7 @@ app.get('/', (req, res) => {
     hero: ['macallan-12-nam-double-cask', 'macallan-15-nam-double-cask', 'macallan-18-nam-double-cask'].map(pick),
     featured: products.filter(p => p.featured).slice(0, 8),
     tabs,
+    allGroups: site.categories.map(c => ({ slug: c.slug, name: c.name, items: byCat(c.slug) })).filter(g => g.items.length),
     tiles: [
       ['Chivas', 'whisky', 'Chivas Regal'], ['Macallan', 'whisky', 'Macallan'], ['Hibiki', 'whisky', 'Hibiki'],
       ['Hennessy', 'brandy', 'Hennessy'], ['Johnnie Walker', 'whisky', 'Johnnie Walker'], ['Pháp', 'vang-champagne', 'Vang Pháp']

@@ -118,6 +118,17 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   res.render('category', { cat, wine, sub, sort, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
 });
 
+app.get('/ruou-ngoai-nam-dinh', (req, res) => {
+  const faq = [
+    ['Mua rượu ngoại ở đâu tại Nam Định?', `${site.name} (${site.gbpName} trên Google Maps) có showroom tại ${site.address}, mở cửa ${site.hours}. Gọi ${site.phone} để được tư vấn.`],
+    ['Shop có bán bia nhập khẩu, rượu vang, whisky không?', 'Có. Showroom có whisky Scotland, Mỹ, Nhật, cognac, vodka, rượu mơ Nhật, sake, rượu vang, champagne và bia nhập khẩu (bia Tiệp, bia Đức, bia Bỉ...), bán lẻ và theo thùng.'],
+    ['Khách ở tỉnh khác có thể đến mua không?', 'Có. Showroom ở trung tâm thành phố Nam Định, đường Quang Trung, thuận tiện cho khách từ Ninh Bình, Hà Nam, Thái Bình và các tỉnh lân cận. Nên gọi trước để giữ hàng.'],
+    ['Làm sao biết rượu là hàng chính hãng?', 'Rượu Quang Vân nhập hàng chính hãng và tư vấn cách phân biệt rượu thật. Khách có thể xem trực tiếp tại showroom.']
+  ];
+  const picks = brands.filter(b => ['Macallan', 'Chivas', 'Hennessy', 'Beluga', 'Paulaner', 'Steiger', 'Choya', 'Budweiser Budvar', 'Johnnie Walker', 'Absolut'].includes(b.name));
+  res.render('local', { faq, picks, title: 'Mua rượu ngoại, bia nhập khẩu tại Nam Định | Rượu Quang Vân', description: 'Rượu Quang Vân: địa chỉ mua rượu ngoại uy tín tại Nam Định (59 Quang Trung). Whisky, cognac, vodka, vang, rượu mơ Nhật, bia nhập khẩu. Giá lẻ, giá thùng, tư vấn tận tình.', schema: [seo.storeLd(), seo.faqLd(faq), seo.crumbs([['Trang chủ', '/'], ['Rượu ngoại Nam Định', '/ruou-ngoai-nam-dinh']])] });
+});
+
 app.get('/thuong-hieu/:slug', (req, res, next) => {
   const b = brandBySlug(req.params.slug);
   if (!b) return next();
@@ -166,7 +177,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/whisky', '/ruou-nhat', '/lien-he', '/tin-tuc',
+  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', '/lien-he', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...brands.map(b => '/thuong-hieu/' + b.slug),
     ...products.map(p => '/san-pham/' + p.slug),

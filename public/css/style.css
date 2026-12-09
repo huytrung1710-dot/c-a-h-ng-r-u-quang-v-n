@@ -394,3 +394,8 @@ p{margin:0 0 1em}
 .card__info b{font:600 15px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
 .card:hover .card__info,.card:focus-within .card__info{opacity:1}
 @media (hover:none){.card__info{display:none}}
+
+.local__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}.local__grid iframe{width:100%;min-height:360px;border:0;border-radius:var(--r)}
+.local h2{font:600 24px/1.2 var(--serif);color:var(--wine);margin:26px 0 10px}.local__info{margin:14px 0}.local__info div{display:flex;gap:12px;margin:4px 0}.local__info dt{min-width:96px;color:var(--muted)}.local__info dd{margin:0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{font-weight:600;cursor:pointer}.faq p{margin:8px 0 0;color:var(--muted)}
+@media (max-width:860px){.local__grid{grid-template-columns:1fr}}

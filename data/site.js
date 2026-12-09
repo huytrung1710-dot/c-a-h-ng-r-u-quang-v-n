@@ -11,6 +11,10 @@ module.exports = {
   address: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình',
   hours: '7:00 – 21:30, tất cả các ngày trong tuần',
   siteUrl: process.env.SITE_URL || 'https://ruouquangvan.com',
+  gbpName: 'Shop Rượu Ngoại Quang Vân',
+  gbpUrl: 'https://maps.app.goo.gl/TeGkyAZ1Dy4xj5EdA',
+  gbpReview: 'https://search.google.com/local/writereview?placeid=ChIJfSLTHE_nNTERjjEpdTdEIQI',
+  geo: [20.4300698, 106.1736112],
   mapQuery: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình, Việt Nam',
   categories: [
     { slug: 'whisky', name: 'Whisky Scotland', group: 'Whisky', groupSlug: 'whisky', short: 'Scotland', side: 'thương hiệu', desc: 'Single malt và blended Scotch từ Scotland.',

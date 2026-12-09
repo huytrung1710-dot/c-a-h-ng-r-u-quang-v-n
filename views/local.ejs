@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / Rượu ngoại Nam Định</nav>
+  <h1>Mua rượu ngoại, bia nhập khẩu tại Nam Định</h1>
+  <p>Showroom Rượu Quang Vân, <%= site.address %>.</p>
+</div></section>
+<section class="sec wrap local">
+  <div class="local__grid">
+    <div>
+      <p><%= site.name %> (trên Google Maps là <a href="<%= site.gbpUrl %>" target="_blank" rel="noopener"><%= site.gbpName %></a>) là địa chỉ bán rượu ngoại nhập khẩu tại thành phố Nam Định. Showroom giới thiệu whisky Scotland, whisky Mỹ, whisky Nhật, cognac, vodka, rượu mơ Nhật, sake, rượu vang, champagne và bia nhập khẩu, có giá lẻ và giá thùng rõ ràng.</p>
+      <dl class="local__info">
+        <div><dt>Địa chỉ</dt><dd><%= site.address %></dd></div>
+        <div><dt>Giờ mở cửa</dt><dd><%= site.hours %></dd></div>
+        <div><dt>Điện thoại</dt><dd><a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> / <a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a></dd></div>
+      </dl>
+      <p><a class="btn btn--gold" href="<%= site.gbpUrl %>" target="_blank" rel="noopener">Xem đường đi trên Google Maps</a> <a class="btn btn--ghost-dark" href="<%= site.gbpReview %>" target="_blank" rel="noopener">Đánh giá trên Google</a></p>
+      <h2>Thương hiệu được quan tâm</h2>
+      <ul class="chips brandlinks"><% picks.forEach(b => { %><li><a class="chip" href="/thuong-hieu/<%= b.slug %>"><%= b.label %></a></li><% }) %></ul>
+      <p>Xem thêm: <a href="/danh-muc/bia-nhap-khau">bia nhập khẩu</a>, <a href="/whisky">whisky</a>, <a href="/danh-muc/vang-champagne">rượu vang</a>, <a href="/ruou-nhat">rượu Nhật</a>, <a href="/danh-muc/qua-tang">hộp quà rượu</a>.</p>
+    </div>
+    <iframe title="Bản đồ showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.mapQuery) %>&output=embed"></iframe>
+  </div>
+  <h2>Câu hỏi thường gặp</h2>
+  <div class="faq"><% faq.forEach(f => { %><details><summary><%= f[0] %></summary><p><%= f[1] %></p></details><% }) %></div>
+</section>
+<%- include('partials/foot') %>

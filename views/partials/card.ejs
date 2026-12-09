@@ -1,5 +1,5 @@
 <article class="card">
-  <a class="card__img" href="/san-pham/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= imgFor(p) %>" alt="" loading="lazy" width="300" height="360"></a>
+  <a class="card__img" href="/san-pham/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= imgFor(p) %>" alt="<%= p.name %> <%= p.volume %>" loading="lazy" width="300" height="360"></a>
   <h3 class="card__name"><a href="/san-pham/<%= p.slug %>"><%= p.name %></a></h3>
   <% if (p.casePrice) { %>
   <p class="card__meta"><%= [p.kind ? p.kind.charAt(0).toUpperCase() + p.kind.slice(1) : '', p.volume, p.abv, p.origin].filter(Boolean).join(' · ') %></p>

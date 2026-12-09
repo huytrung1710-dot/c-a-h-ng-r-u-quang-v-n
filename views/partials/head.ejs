@@ -9,6 +9,14 @@
 <meta property="og:title" content="<%= title %>">
 <meta property="og:description" content="<%= description %>">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Rượu Quang Vân">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= ogImage %>">
+<meta name="twitter:card" content="summary_large_image">
+<% if (robots) { %><meta name="robots" content="<%= robots %>"><% } %>
+<% (schema || []).forEach(o => { %><script type="application/ld+json"><%- JSON.stringify(o).replace(/</g, "\u003c") %></script>
+<% }) %>
 <meta name="theme-color" content="#4a0f2e">
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

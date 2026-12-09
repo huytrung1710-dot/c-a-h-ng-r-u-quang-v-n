@@ -5,6 +5,11 @@ const compression = require('compression');
 const site = require('./data/site');
 const products = require('./data/products');
 const { bottleSvg } = require('./lib/bottle');
+const seo = require('./lib/seo');
+products.forEach(p => { if (!p.tags || !p.tags.length) p.tags = seo.tagsFor(p); p.seoText = seo.seoText(p); });
+const brands = seo.buildBrands(products);
+const brandBySlug = slug => brands.find(b => b.slug === slug);
+const brandOf = p => brands.find(b => b.name === p.sub && b.items.includes(p));
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -49,7 +54,8 @@ app.use((req, res, next) => {
     site, fmtPrice, fmtVnd, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,
     description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình.',
-    canonical: site.siteUrl + req.path
+    canonical: site.siteUrl + req.path,
+    ogImage: site.siteUrl + '/images/logo.webp', robots: '', schema: [], brandOf
   });
   next();
 });
@@ -67,6 +73,10 @@ app.get('/', (req, res) => {
   const tabs = ['Chivas', 'Macallan', 'Hibiki'].map(sub => ({ sub, items: products.filter(p => p.sub === sub).slice(0, 5) }));
   const pick = slug => products.find(x => x.slug === slug) || products.find(x => x.featured);
   res.render('home', {
+    title: 'Rượu Quang Vân | Rượu ngoại, bia nhập khẩu, whisky, vang tại Nam Định',
+    description: 'Showroom Rượu Quang Vân, 59 Quang Trung, Nam Định: whisky, cognac, vodka, rượu mơ Nhật, rượu vang, bia nhập khẩu (bia Tiệp, bia Đức, Steiger...). Giá lẻ, giá thùng, tư vấn tận tình.',
+    schema: [seo.storeLd(), seo.websiteLd()],
+    brandList: brands.filter(b => b.items.length).sort((a, b) => b.items.length - a.items.length),
     hero: ['macallan-12-nam-double-cask', 'macallan-15-nam-double-cask', 'macallan-18-nam-double-cask'].map(pick),
     featured: products.filter(p => p.featured).slice(0, 8),
     tabs,
@@ -102,21 +112,31 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   }).filter(g => g.count) : null;
   const all = byCat(cat.slug);
   const index = cat.subs.map(n => ({ name: n, count: all.filter(p => p.sub === n).length })).filter(g => g.count);
-  res.render('category', { cat, wine, sub, sort, items, groups, index, total: all.length, title: `${cat.name}${/nhập khẩu/i.test(cat.name) ? '' : ' nhập khẩu'} | ${site.name}`, description: cat.desc });
+  const cs = seo.CAT_SEO[cat.slug] || [`${cat.name} nhập khẩu`, cat.desc];
+  const bk = sub && brands.find(b => b.name === sub && b.cat === cat.slug);
+  res.render('category', { cat, wine, sub, sort, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
+});
+
+app.get('/thuong-hieu/:slug', (req, res, next) => {
+  const b = brandBySlug(req.params.slug);
+  if (!b) return next();
+  const others = brands.filter(x => x.cat === b.cat && x.slug !== b.slug).slice(0, 12);
+  res.render('brand', { b, others, cat: catBySlug(b.cat), title: b.title, description: b.description, schema: [seo.crumbs([['Trang chủ', '/'], [catBySlug(b.cat).name, '/danh-muc/' + b.cat], [b.label, '/thuong-hieu/' + b.slug]])] });
 });
 
 app.get('/san-pham/:slug', (req, res, next) => {
   const p = products.find(x => x.slug === req.params.slug);
   if (!p) return next();
   const related = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 5);
-  res.render('product', { p, related, cat: catBySlug(p.cat), title: `${p.name} | ${site.name}`, description: p.desc || `${p.name}, ${p.volume}, ${p.abv}, nhập khẩu tại ${site.name}.` });
+  const ps = seo.productSeo(p), pc = catBySlug(p.cat), pb = brandOf(p);
+  res.render('product', { p, related, cat: pc, brand: pb, title: ps.title, description: ps.description, ogImage: seo.abs(imgFor(p).split('?')[0]), schema: [seo.productLd(p, imgFor(p).split('?')[0], pc), seo.crumbs([['Trang chủ', '/'], [pc.name, '/danh-muc/' + pc.slug], ...(pb ? [[pb.label, '/thuong-hieu/' + pb.slug]] : []), [p.name, '/san-pham/' + p.slug]])] });
 });
 
 app.get('/tim-kiem', (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 60);
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const items = q ? products.filter(p => norm(p.name + ' ' + p.sub + ' ' + (p.tags || []).join(' ')).includes(norm(q))) : [];
-  res.render('search', { q, items, title: `Tìm kiếm: ${q} | ${site.name}` });
+  res.render('search', { q, items, robots: 'noindex,follow', title: `Tìm kiếm: ${q} | ${site.name}` });
 });
 
 app.get('/tin-tuc', (req, res) => res.render('news', { title: `Tin tức | ${site.name}` }));
@@ -143,13 +163,14 @@ app.post('/lien-he', (req, res) => {
   res.redirect('/lien-he?sent=1');
 });
 
-app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
+app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
   const urls = ['/', '/whisky', '/lien-he', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
+    ...brands.map(b => '/thuong-hieu/' + b.slug),
     ...products.map(p => '/san-pham/' + p.slug),
     ...site.news.map(n => '/tin-tuc/' + n.slug)];
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.siteUrl}${u}</loc></url>`).join('')}</urlset>`);
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.siteUrl}${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>`);
 });
 
 app.use((req, res) => res.status(404).render('404', { title: `Không tìm thấy trang | ${site.name}` }));

@@ -1,12 +1,12 @@
 <%- include('partials/head') %>
 <section class="page-hd page-hd--slim"><div class="wrap">
-  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <a href="/danh-muc/<%= cat.slug %>?sub=<%= encodeURIComponent(p.sub) %>"><%= p.sub %></a></nav>
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <% if (brand) { %><a href="/thuong-hieu/<%= brand.slug %>"><%= p.sub %></a><% } else { %><a href="/danh-muc/<%= cat.slug %>?sub=<%= encodeURIComponent(p.sub) %>"><%= p.sub %></a><% } %></nav>
 </div></section>
 <% if (p.items && p.items.length) { %>
 <section class="gift">
   <div class="wrap gift__box" data-viewed='<%- JSON.stringify({ slug: p.slug, name: p.name, price: p.price, img: imgFor(p).split("?")[0] }).replace(/'/g, "&#39;") %>'>
     <div class="gift__gal">
-      <div class="gift__main"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %>"></div>
+      <div class="gift__main"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %> <%= p.volume %>"></div>
       <% if (imgsFor(p).length > 1) { %>
       <ul class="pd__thumbs gift__thumbs" aria-label="Ảnh sản phẩm">
         <% imgsFor(p).forEach((src, i) => { %><li><button type="button" data-src="<%= src %>" aria-label="Xem ảnh <%= i + 1 %>" <%= i === 0 ? 'aria-current=true' : '' %>><img src="<%= src %>" alt="" width="96" height="96" loading="lazy"></button></li><% }) %>
@@ -38,7 +38,7 @@
 <% } else { %>
 <section class="sec wrap pd">
   <div class="pd__gal">
-    <div class="pd__img"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %>" width="1000" height="1000"></div>
+    <div class="pd__img"><img id="pd-main" src="<%= imgsFor(p)[0] %>" alt="<%= p.name %> <%= p.volume %>" width="1000" height="1000"></div>
     <% if (imgsFor(p).length > 1) { %>
     <ul class="pd__thumbs" aria-label="Ảnh sản phẩm">
       <% imgsFor(p).forEach((src, i) => { %><li><button type="button" data-src="<%= src %>" aria-label="Xem ảnh <%= i + 1 %>" <%= i === 0 ? 'aria-current=true' : '' %>><img src="<%= src %>" alt="" width="96" height="96" loading="lazy"></button></li><% }) %>
@@ -51,11 +51,11 @@
     <% if (p.casePrice) { %>
     <dl class="beerprice beerprice--lg"><div><dt>Giá lẻ</dt><dd><%= fmtVnd(p.price) %></dd></div><div><dt>Giá thùng</dt><dd><%= fmtVnd(p.casePrice) %></dd></div></dl>
     <p class="beerqty">Thùng <%= p.qty %> <%= p.kind %></p>
-    <% if (p.note) { %><p class="pd__desc"><%= p.note %></p><% } %>
+    <p class="pd__desc"><%= p.seoText %></p>
     <% } else { %><p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p><% } %>
     <% if (!p.casePrice && p.bullets && p.bullets.length) { %><div class="pd__short"><p class="pd__lead"><%= p.lead %></p><ul><% p.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul><% if (p.desc) { %><p><%= p.desc %></p><% } %></div>
     <% } else if (p.note && !p.casePrice) { %><section class="pd__wnote"><h2>Ghi chú</h2><p><%= p.note %></p></section>
-    <% } else { %><p class="pd__desc"><%= p.desc || `${p.name}, ${p.volume}. Liên hệ showroom để được tư vấn và báo giá.` %></p><% } %>
+    <% } else if (!p.casePrice) { %><p class="pd__desc"><%= p.desc || p.seoText %></p><% } %>
     <% if (p.tasting.length) { %>
     <dl class="notes">
       <% p.tasting.forEach(t => { %><div><dt><%= t[0] %></dt><dd><%= t[1] %></dd></div><% }) %>
@@ -86,5 +86,4 @@
   <div class="grid grid--5"><% related.forEach(r => { %><%- include('partials/card', { p: r }) %><% }) %></div>
 </section>
 <% } %>
-<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: p.sub, image: site.siteUrl + imgFor(p), offers: p.price ? { '@type': 'Offer', priceCurrency: 'VND', price: p.price, availability: 'https://schema.org/InStock' } : undefined }).replace(/</g, '\\u003c') %></script>
 <%- include('partials/foot') %>

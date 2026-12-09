@@ -385,3 +385,6 @@ p{margin:0 0 1em}
 .beerprice div:last-child dd{color:var(--red)}
 .beerqty{font-size:12.5px;color:var(--muted);margin:0 0 4px}
 .beerprice--lg{max-width:340px;margin:14px 0 6px}.beerprice--lg dd{font-size:24px}.beerprice--lg dt{font-size:15px}
+
+.brandlinks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.seo-blurb{max-width:80ch;margin:18px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}

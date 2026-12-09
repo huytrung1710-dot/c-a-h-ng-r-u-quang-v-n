@@ -187,7 +187,7 @@ const list = [
   P('whisky', 'Ballantine\'s', 'Ballantine\'s Finest', null, 'whisky', { liquid: '#b8741c', box: '#1d2a44', desc: 'Blended Scotch của Ballantine\'s, vị êm, dễ uống.' }),
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 17 Năm', 1750000, 'whisky', { liquid: '#b97a22', box: '#1d2a44' }),
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 21 Năm', 4100000, 'whisky', { liquid: '#a2661a', box: '#2a1a33' }),
-  P('whisky', "Macallan", "Macallan Arabica Intense", 4300000, 'whisky', {"abv":"","box":"#3a2a22","liquid":"#9a5a14"}),
+  P('whisky', "Macallan", "Macallan Harmony Collection Intense Arabica", 4300000, 'whisky', {"abv":"","box":"#3a2a22","liquid":"#9a5a14"}),
   P('whisky', "Macallan", "Macallan Smooth Arabica", 5550000, 'whisky', {"abv":"","box":"#4a3328","liquid":"#a8641a"}),
   P('whisky', "Macallan", "Macallan Oscuro", 26700000, 'whisky', {"abv":"","box":"#14100f","liquid":"#6a300c"}),
   P('whisky', "Chivas", "Chivas Regal 18 Năm Gold Signature (1000ml)", 2000000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#a96a1a","box":"#1b2340","accent":"#c9a45c"}),

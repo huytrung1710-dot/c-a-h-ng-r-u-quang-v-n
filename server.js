@@ -55,7 +55,7 @@ app.use((req, res, next) => {
     title: `${site.name} | ${site.tagline}`,
     description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình.',
     canonical: site.siteUrl + req.path,
-    ogImage: site.siteUrl + '/images/logo.webp', robots: '', schema: [], brandOf
+    ogImage: site.siteUrl + '/images/logo.webp', robots: '', schema: [], brandOf, loaiFor: seo.loaiFor
   });
   next();
 });
@@ -89,10 +89,11 @@ app.get('/', (req, res) => {
   });
 });
 
-app.get('/whisky', (req, res) => {
-  const cats = site.categories.filter(c => c.group === 'Whisky').map(c => { const l = byCat(c.slug), real = x => !imgFor(x).startsWith('/anh/'); return { ...c, p: l.find(x => x.featured && real(x)) || l.find(real) || l[0], count: l.length }; });
-  res.render('whisky-hub', { cats, title: `Whisky nhập khẩu | ${site.name}`, description: 'Whisky Scotland, Mỹ và Nhật Bản nhập khẩu chính hãng.' });
-});
+const HUBS = { whisky: ['Whisky', 'Whisky Scotland, Mỹ và Nhật Bản nhập khẩu chính hãng.'], 'ruou-nhat': ['Rượu Nhật', 'Rượu mơ Nhật Choya, Hakutsuru và sake Dassai, Sanran nhập khẩu từ Nhật Bản.'] };
+Object.keys(HUBS).forEach(hs => app.get('/' + hs, (req, res) => {
+  const cats = site.categories.filter(c => c.groupSlug === hs).map(c => { const l = byCat(c.slug), real = x => !imgFor(x).startsWith('/anh/'); return { ...c, p: l.find(x => x.featured && real(x)) || l.find(real) || l[0], count: l.length }; });
+  res.render('whisky-hub', { cats, hubName: HUBS[hs][0], title: `${HUBS[hs][0]} nhập khẩu chính hãng | ${site.name}`, description: HUBS[hs][1], schema: [seo.crumbs([['Trang chủ', '/'], [HUBS[hs][0], '/' + hs]])] });
+}));
 
 app.get('/danh-muc/:slug', (req, res, next) => {
   const cat = catBySlug(req.params.slug);
@@ -165,7 +166,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/whisky', '/lien-he', '/tin-tuc',
+  const urls = ['/', '/whisky', '/ruou-nhat', '/lien-he', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...brands.map(b => '/thuong-hieu/' + b.slug),
     ...products.map(p => '/san-pham/' + p.slug),

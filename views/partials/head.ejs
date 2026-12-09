@@ -57,7 +57,7 @@
       <% const shownGroups = {}; site.categories.forEach(c => { %>
       <% if (c.group) { if (shownGroups[c.group]) return; shownGroups[c.group] = 1; const gc = site.categories.filter(x => x.group === c.group); %>
       <li class="has-sub">
-        <a href="/<%= c.group.toLowerCase() %>" <%= path === '/' + c.group.toLowerCase() ? 'aria-current=page' : '' %>><%= c.group %></a>
+        <a href="/<%= c.groupSlug %>" <%= path === '/' + c.groupSlug ? 'aria-current=page' : '' %>><%= c.group %></a>
         <ul class="sub">
           <% gc.forEach(g => { %><li class="has-sub2"><a href="/danh-muc/<%= g.slug %>"><%= g.short %></a>
             <ul class="sub2"><% g.subs.forEach(s => { %><li><a href="/danh-muc/<%= g.slug %>?sub=<%= encodeURIComponent(s) %>"><%= s %></a></li><% }) %></ul></li><% }) %>

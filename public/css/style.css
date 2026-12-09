@@ -388,3 +388,9 @@ p{margin:0 0 1em}
 
 .brandlinks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .seo-blurb{max-width:80ch;margin:18px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}
+
+.card__img{position:relative;overflow:hidden}
+.card__info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:18px 20px;background:rgba(38,34,36,.84);color:#fff;font:400 14px/1.35 var(--sans);text-align:left;opacity:0;transition:opacity .22s var(--ease);pointer-events:none}
+.card__info b{font:600 15px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+.card:hover .card__info,.card:focus-within .card__info{opacity:1}
+@media (hover:none){.card__info{display:none}}

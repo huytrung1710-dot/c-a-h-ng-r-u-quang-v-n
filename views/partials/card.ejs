@@ -1,5 +1,12 @@
 <article class="card">
-  <a class="card__img" href="/san-pham/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= imgFor(p) %>" alt="<%= p.name %> <%= p.volume %>" loading="lazy" width="300" height="360"></a>
+  <a class="card__img" href="/san-pham/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= imgFor(p) %>" alt="<%= p.name %> <%= p.volume %>" loading="lazy" width="300" height="360">
+    <span class="card__info" aria-hidden="true"><b><%= p.name %></b>
+      <% if (p.volume) { %><span>- Dung tích: <%= p.volume %></span><% } %>
+      <% if (p.abv) { %><span>- Nồng độ: <%= p.abv %></span><% } %>
+      <% if (loaiFor(p)) { %><span>- Phân loại: <%= loaiFor(p) %></span><% } %>
+      <% if (p.origin) { %><span>- Xuất xứ: <%= p.origin %></span><% } %>
+      <% if (p.casePrice) { %><span>- Thùng: <%= p.qty %> <%= p.kind %></span><% } %></span>
+  </a>
   <h3 class="card__name"><a href="/san-pham/<%= p.slug %>"><%= p.name %></a></h3>
   <% if (p.casePrice) { %>
   <p class="card__meta"><%= [p.kind ? p.kind.charAt(0).toUpperCase() + p.kind.slice(1) : '', p.volume, p.abv, p.origin].filter(Boolean).join(' · ') %></p>

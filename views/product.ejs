@@ -48,9 +48,13 @@
   <div class="pd__info">
     <h1><%= p.name %></h1>
     <% if (p.tag) { %><p class="pd__tag"><%= p.tag %></p><% } %>
-    <p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>
-    <% if (p.bullets && p.bullets.length) { %><div class="pd__short"><p class="pd__lead"><%= p.lead %></p><ul><% p.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul><% if (p.desc) { %><p><%= p.desc %></p><% } %></div>
-    <% } else if (p.note) { %><section class="pd__wnote"><h2>Ghi chú</h2><p><%= p.note %></p></section>
+    <% if (p.casePrice) { %>
+    <dl class="beerprice beerprice--lg"><div><dt>Giá lẻ</dt><dd><%= fmtVnd(p.price) %></dd></div><div><dt>Giá thùng</dt><dd><%= fmtVnd(p.casePrice) %></dd></div></dl>
+    <p class="beerqty">Thùng <%= p.qty %> <%= p.kind %></p>
+    <% if (p.note) { %><p class="pd__desc"><%= p.note %></p><% } %>
+    <% } else { %><p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p><% } %>
+    <% if (!p.casePrice && p.bullets && p.bullets.length) { %><div class="pd__short"><p class="pd__lead"><%= p.lead %></p><ul><% p.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul><% if (p.desc) { %><p><%= p.desc %></p><% } %></div>
+    <% } else if (p.note && !p.casePrice) { %><section class="pd__wnote"><h2>Ghi chú</h2><p><%= p.note %></p></section>
     <% } else { %><p class="pd__desc"><%= p.desc || `${p.name}, ${p.volume}. Liên hệ showroom để được tư vấn và báo giá.` %></p><% } %>
     <% if (p.tasting.length) { %>
     <dl class="notes">
@@ -59,10 +63,12 @@
     <% } %>
     <table class="spec">
       <tr><th scope="row">Thương hiệu</th><td><%= p.sub %></td></tr>
+      <% if (p.kind) { %><tr><th scope="row">Loại</th><td><%= p.kind.charAt(0).toUpperCase() + p.kind.slice(1) %></td></tr><% } %>
       <tr><th scope="row">Dung tích</th><td><%= p.volume %></td></tr>
+      <% if (p.casePrice) { %><tr><th scope="row">Quy cách thùng</th><td><%= p.qty %> <%= p.kind %></td></tr><% } %>
       <% if (p.abv) { %><tr><th scope="row">Nồng độ</th><td><%= p.abv %></td></tr><% } %>
       <% if (p.colour) { %><tr><th scope="row">Màu sắc</th><td><%= p.colour %></td></tr><% } %>
-      <tr><th scope="row">Xuất xứ</th><td><%= p.origin %></td></tr>
+      <% if (p.origin) { %><tr><th scope="row">Xuất xứ</th><td><%= p.origin %></td></tr><% } %>
     </table>
     <div class="pd__cta">
       <a class="btn btn--gold" href="tel:<%= site.phoneRaw %>">Gọi đặt hàng: <%= site.phone %></a>

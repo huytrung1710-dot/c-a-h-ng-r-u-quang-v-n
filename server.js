@@ -24,26 +24,29 @@ app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 
 const ASSET_V = Date.now().toString(36);
 const fmtPrice = p => (p ? p.toLocaleString('vi-VN') + ' ₫' : 'Liên hệ');
+const fmtVnd = n => n.toLocaleString('vi-VN') + 'đ';
 const catBySlug = slug => site.categories.find(c => c.slug === slug);
 const byCat = slug => products.filter(p => p.cat === slug);
 // Ảnh thật: public/images/products/<slug>.webp, <slug>-2.webp, <slug>-3.webp ... (tối đa 6). Không có thì dùng ảnh SVG minh hoạ.
 const imgsFor = p => {
   if (!p) return ['/images/logo.webp'];
   const out = [];
+  const key = p.stt ? 'bia-' + String(p.stt).padStart(2, '0') : p.slug; // bia: ảnh đặt tên theo STT, ví dụ bia-07.webp
   for (let i = 1; i <= 6; i++) {
-    const name = p.slug + (i === 1 ? '' : '-' + i) + '.webp';
+    const name = key + (i === 1 ? '' : '-' + i) + '.webp';
     try {
       const mtime = Math.floor(fs.statSync(path.join(__dirname, 'public', 'images', 'products', name)).mtimeMs);
       out.push(`/images/products/${name}?v=${mtime}`);
     } catch (e) { if (i > 1) break; }
   }
+  if (!out.length && p.stt) return ['/images/placeholder-bia.svg'];
   return out.length ? out : [`/anh/${p.slug}.svg?v=${ASSET_V}`];
 };
 const imgFor = p => imgsFor(p)[0];
 
 app.use((req, res, next) => {
   res.locals = Object.assign(res.locals, {
-    site, fmtPrice, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
+    site, fmtPrice, fmtVnd, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,
     description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình.',
     canonical: site.siteUrl + req.path
@@ -99,7 +102,7 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   }).filter(g => g.count) : null;
   const all = byCat(cat.slug);
   const index = cat.subs.map(n => ({ name: n, count: all.filter(p => p.sub === n).length })).filter(g => g.count);
-  res.render('category', { cat, wine, sub, sort, items, groups, index, total: all.length, title: `${cat.name} nhập khẩu | ${site.name}`, description: cat.desc });
+  res.render('category', { cat, wine, sub, sort, items, groups, index, total: all.length, title: `${cat.name}${/nhập khẩu/i.test(cat.name) ? '' : ' nhập khẩu'} | ${site.name}`, description: cat.desc });
 });
 
 app.get('/san-pham/:slug', (req, res, next) => {

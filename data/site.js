@@ -25,6 +25,8 @@ module.exports = {
       subs: ['Absolut', 'Beluga', 'Smirnoff', 'Russian Standard', 'Danzka', 'Alligator', 'Belenkaya', 'Akvadiv', 'X5', 'Ice Kube', 'Grey Goose', 'Belvedere'] },
     { slug: 'ruou-mo-nhat', name: 'Rượu mơ Nhật', side: 'thương hiệu', desc: 'Umeshu, rượu mơ Nhật Bản ngọt thanh, dễ uống.',
       subs: ['Choya', 'Hakutsuru', 'Kikkoman'] },
+    { slug: 'bia-nhap-khau', name: 'Bia nhập khẩu', side: 'thương hiệu', desc: 'Bia chai và bia lon nhập khẩu, bán lẻ và theo thùng.',
+      subs: ['Heineken','Chimay','Corona','Budweiser Budvar','Kristoffel','Pilsner Urquell','Warsteiner','1583','Asahi','Paderborner','Steiger','Royal Dutch','Paulaner','Estrella Galicia','Bear Beer','Oettinger','Merlion'] },
     { slug: 'ruou-pha-che', name: 'Rượu pha chế', desc: 'Liqueur, rum, gin và aperitif cho quầy bar.',
       subs: ['Bacardi', 'Kahlúa', 'Gordon\'s', 'Baileys', 'Jose Cuervo', 'Bombay Sapphire', 'Jägermeister', 'Cointreau', 'Campari'] },
     { slug: 'vang-champagne', name: 'Vang / Champagne', desc: 'Vang đỏ, vang trắng và champagne nhập khẩu.',

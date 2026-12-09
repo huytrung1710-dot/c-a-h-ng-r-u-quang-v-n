@@ -7,7 +7,7 @@ const P = (cat, sub, name, price, shape, o = {}) => ({
   glass: o.glass || '#3a2412', liquid: o.liquid || '#c98a2b', box: o.box || '#6b1d2f',
   accent: o.accent || '#d8b36a', label: o.label || '#f3ead6',
   featured: !!o.featured, desc: o.desc || '',
-  lead: o.lead || '', bullets: o.bullets || [], tags: o.tags || [], tag: o.tag || '', colour: o.colour || '', tasting: o.tasting || [], items: o.items || []
+  lead: o.lead || '', bullets: o.bullets || [], tags: o.tags || [], kind: o.kind || '', qty: o.qty || 0, casePrice: o.casePrice || null, stt: o.stt || 0, tag: o.tag || '', colour: o.colour || '', tasting: o.tasting || [], items: o.items || []
 });
 
 const list = [
@@ -265,6 +265,37 @@ const list = [
   P('ruou-mo-nhat', "Choya", "The Choya Flight", null, 'liqueur', {"volume":"3 chai x 50ml","abv":"","origin":"Nhật Bản","liquid":"#d79a2e","box":"#1d4a9a","lead":"Rượu The Choya Flight 3 chai x 50ml","bullets":["Xuất xứ: Nhật Bản","Dung tích: 3 chai x 50ml","Bộ 3 chai cốc nhỏ: Single Year, Aged 3 Years và Golden Ume","Hộp xanh đẹp, hợp thử nhiều vị hoặc làm quà"],"desc":"The Choya Flight là bộ 3 chai nhỏ để thử các vị rượu mơ Choya, đóng hộp làm quà.","tags":["choya","rượu the choya flight","rượu mơ nhật","umeshu","rượu ngoại cao cấp","nhật bản","chính hãng"]}),
   P('ruou-mo-nhat', "Hakutsuru", "Hakutsuru Umeshu Genshu", null, 'liqueur', {"volume":"720ml","abv":"","origin":"Nhật Bản","liquid":"#c9a23a","box":"#4a7a2a","lead":"Rượu Hakutsuru Umeshu Genshu 720ml","bullets":["Xuất xứ: Nhật Bản","Dung tích: 720ml","Rượu mơ nguyên chất (genshu), vị đậm","Làm từ mơ Nanko-ume chọn lọc"],"desc":"Hakutsuru Umeshu Genshu là rượu mơ nguyên chất, đậm vị mơ và ngọt sâu.","tags":["hakutsuru","rượu hakutsuru umeshu genshu","rượu mơ nhật","umeshu","rượu ngoại cao cấp","nhật bản","chính hãng"]}),
   P('ruou-mo-nhat', "Kikkoman", "Rượu mơ vảy vàng Kikkoman", null, 'liqueur', {"volume":"500ml","abv":"","origin":"Nhật Bản","liquid":"#d9a33a","box":"#c9202a","lead":"Rượu Rượu mơ vảy vàng Kikkoman 500ml","bullets":["Xuất xứ: Nhật Bản","Dung tích: 500ml","Rượu mơ có vảy vàng trong chai","Hợp làm quà biếu"],"desc":"Rượu mơ vảy vàng Kikkoman có vị ngọt dịu, vảy vàng lấp lánh, hợp quà tặng.","tags":["kikkoman","rượu rượu mơ vảy vàng kikkoman","rượu mơ nhật","umeshu","rượu ngoại cao cấp","nhật bản","chính hãng"]}),
+  // Bia nhập khẩu
+  P('bia-nhap-khau', "Heineken", "Heineken chai Pháp", 39000, 'beer', {"volume":"250ml","abv":"","origin":"Pháp","kind":"chai","qty":24,"casePrice":880000,"stt":1,"note":"","desc":""}),
+  P('bia-nhap-khau', "Chimay", "Chimay Bleue (Grande Réserve)", 110000, 'beer', {"volume":"330ml","abv":"9%","origin":"Bỉ","kind":"chai","qty":24,"casePrice":2500000,"stt":2,"note":"Bia Trappist Bỉ","desc":"Bia Trappist Bỉ"}),
+  P('bia-nhap-khau', "Corona", "Corona Extra", 27000, 'beer', {"volume":"355ml","abv":"","origin":"Mexico","kind":"chai","qty":24,"casePrice":620000,"stt":3,"note":"","desc":""}),
+  P('bia-nhap-khau', "Budweiser Budvar", "Budweiser Budvar Original Czech Lager chai 330ml", 55000, 'beer', {"volume":"330ml","abv":"","origin":"Séc","kind":"chai","qty":24,"casePrice":1300000,"stt":4,"note":"","desc":""}),
+  P('bia-nhap-khau', "Kristoffel", "Kristoffel Blond", 42000, 'beer', {"volume":"330ml","abv":"","origin":"Bỉ","kind":"chai","qty":24,"casePrice":980000,"stt":5,"note":"Brouwerij Martens, Bỉ","desc":"Brouwerij Martens, Bỉ"}),
+  P('bia-nhap-khau', "Pilsner Urquell", "Pilsner Urquell", 57000, 'beer', {"volume":"330ml","abv":"","origin":"Séc","kind":"chai","qty":24,"casePrice":1350000,"stt":6,"note":"","desc":""}),
+  P('bia-nhap-khau', "Warsteiner", "Warsteiner Premium", 55000, 'beer', {"volume":"330ml","abv":"","origin":"Đức","kind":"chai","qty":24,"casePrice":1320000,"stt":7,"note":"","desc":""}),
+  P('bia-nhap-khau', "1583", "1583 Diwangyuan", 55000, 'beer', {"volume":"1000ml","abv":"","origin":"","kind":"lon","qty":6,"casePrice":310000,"stt":8,"note":"Thùng 6 lon gồm 3 vị: lúa mì, đen, trắng","desc":"Thùng 6 lon gồm 3 vị: lúa mì, đen, trắng"}),
+  P('bia-nhap-khau', "1583", "1583 Chalimar Craft lon 500ml", 30000, 'beer', {"volume":"500ml","abv":"","origin":"","kind":"lon","qty":24,"casePrice":720000,"stt":9,"note":"","desc":""}),
+  P('bia-nhap-khau', "1583", "1583 Chalimar Craft lon 330ml", 15000, 'beer', {"volume":"330ml","abv":"","origin":"","kind":"lon","qty":24,"casePrice":360000,"stt":10,"note":"","desc":""}),
+  P('bia-nhap-khau', "Asahi", "Asahi Style Free", 29000, 'beer', {"volume":"330ml","abv":"","origin":"Nhật Bản","kind":"lon","qty":24,"casePrice":650000,"stt":11,"note":"","desc":""}),
+  P('bia-nhap-khau', "Paderborner", "Paderborner Export lon 330ml", 28000, 'beer', {"volume":"330ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":640000,"stt":12,"note":"","desc":""}),
+  P('bia-nhap-khau', "Budweiser Budvar", "Budweiser Budvar Original Czech Lager lon 330ml", 46000, 'beer', {"volume":"330ml","abv":"","origin":"Séc","kind":"lon","qty":24,"casePrice":1100000,"stt":13,"note":"","desc":""}),
+  P('bia-nhap-khau', "Steiger", "Steiger Stein vàng", 34000, 'beer', {"volume":"500ml","abv":"","origin":"Slovakia","kind":"lon","qty":24,"casePrice":800000,"stt":14,"note":"","desc":""}),
+  P('bia-nhap-khau', "Steiger", "Steiger Stein đen", 34000, 'beer', {"volume":"500ml","abv":"","origin":"Slovakia","kind":"lon","qty":24,"casePrice":800000,"stt":15,"note":"","desc":""}),
+  P('bia-nhap-khau', "Steiger", "Steiger Stein đỏ", 35000, 'beer', {"volume":"500ml","abv":"","origin":"Slovakia","kind":"lon","qty":24,"casePrice":824000,"stt":16,"note":"","desc":""}),
+  P('bia-nhap-khau', "Steiger", "Steiger Sitnan", 35000, 'beer', {"volume":"500ml","abv":"","origin":"Slovakia","kind":"lon","qty":24,"casePrice":824000,"stt":17,"note":"","desc":""}),
+  P('bia-nhap-khau', "Steiger", "Steiger Palatín", 38000, 'beer', {"volume":"500ml","abv":"","origin":"Slovakia","kind":"lon","qty":24,"casePrice":900000,"stt":18,"note":"","desc":""}),
+  P('bia-nhap-khau', "Budweiser Budvar", "Budweiser Budvar Original Czech Lager lon 500ml", 60000, 'beer', {"volume":"500ml","abv":"","origin":"Séc","kind":"lon","qty":24,"casePrice":1430000,"stt":19,"note":"","desc":""}),
+  P('bia-nhap-khau', "Royal Dutch", "Royal Dutch Premium Strong", 35000, 'beer', {"volume":"500ml","abv":"8,5%","origin":"Hà Lan","kind":"lon","qty":24,"casePrice":840000,"stt":20,"note":"","desc":""}),
+  P('bia-nhap-khau', "Paulaner", "Paulaner Münchner Hell", 62000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":1470000,"stt":21,"note":"","desc":""}),
+  P('bia-nhap-khau', "Estrella Galicia", "Estrella Galicia Especial", 62000, 'beer', {"volume":"500ml","abv":"","origin":"Tây Ban Nha","kind":"lon","qty":24,"casePrice":1470000,"stt":22,"note":"","desc":""}),
+  P('bia-nhap-khau', "Paulaner", "Paulaner Oktoberfest Bier", 62000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":1470000,"stt":23,"note":"","desc":""}),
+  P('bia-nhap-khau', "Paulaner", "Paulaner Hefe-Weissbier", 64000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":1530000,"stt":24,"note":"","desc":""}),
+  P('bia-nhap-khau', "Bear Beer", "Bear Beer Xtra Strong", 39000, 'beer', {"volume":"500ml","abv":"12%","origin":"","kind":"lon","qty":24,"casePrice":930000,"stt":25,"note":"","desc":""}),
+  P('bia-nhap-khau', "Oettinger", "Oettinger Strong Beer", 40000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":950000,"stt":26,"note":"","desc":""}),
+  P('bia-nhap-khau', "Oettinger", "Oettinger Weissbier", 39000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":930000,"stt":27,"note":"","desc":""}),
+  P('bia-nhap-khau', "Paderborner", "Paderborner Pilger", 40000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":950000,"stt":28,"note":"","desc":""}),
+  P('bia-nhap-khau', "Paderborner", "Paderborner Export lon 500ml", 37000, 'beer', {"volume":"500ml","abv":"","origin":"Đức","kind":"lon","qty":24,"casePrice":880000,"stt":29,"note":"","desc":""}),
+  P('bia-nhap-khau', "Merlion", "Merlion", 30000, 'beer', {"volume":"500ml","abv":"","origin":"","kind":"lon","qty":24,"casePrice":700000,"stt":30,"note":"","desc":""}),
   // Pha chế
   P('ruou-pha-che', 'Campari', 'Campari Bitter', 480000, 'liqueur', { origin: 'Ý', abv: '25%', glass: '#a8141f', liquid: '#b3101c', box: '#8a0f1a', accent: '#f1e4c8' }),
   // Glenfiddich & Hennessy VS (giá để "Liên hệ", cập nhật khi có giá)

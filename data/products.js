@@ -143,7 +143,7 @@ const list = [
   }),
   // Chivas
   P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 600000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
-  P('whisky', 'Chivas', 'Chivas Regal 18 Năm Gold Signature', 1350000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
+  P('whisky', 'Chivas', 'Chivas Regal 18 Năm Gold Signature', 1400000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
   P('whisky', 'Chivas', 'Chivas Regal 25 Năm', 6000000, 'whisky', { liquid: '#8f5413', box: '#16120f' }),
   P('whisky', 'Chivas', 'Chivas Extra 13 Năm Oloroso', 1150000, 'whisky', { liquid: '#a8561a', box: '#5a1424' }),
   // Hibiki
@@ -190,7 +190,7 @@ const list = [
   P('whisky', "Macallan", "Macallan Arabica Intense", 4300000, 'whisky', {"abv":"","box":"#3a2a22","liquid":"#9a5a14"}),
   P('whisky', "Macallan", "Macallan Smooth Arabica", 5550000, 'whisky', {"abv":"","box":"#4a3328","liquid":"#a8641a"}),
   P('whisky', "Macallan", "Macallan Oscuro", 26700000, 'whisky', {"abv":"","box":"#14100f","liquid":"#6a300c"}),
-  P('whisky', "Chivas", "Chivas Regal 18 Năm Gold Signature (1000ml)", 1900000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#a96a1a","box":"#1b2340","accent":"#c9a45c"}),
+  P('whisky', "Chivas", "Chivas Regal 18 Năm Gold Signature (1000ml)", 2000000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#a96a1a","box":"#1b2340","accent":"#c9a45c"}),
   P('whisky', "Chivas", "Chivas Regal 21 Năm", 2800000, 'whisky', {"abv":"","liquid":"#965a14","box":"#2a1a2e"}),
   P('whisky', "Chivas", "Chivas Regal 21 Năm (1000ml)", 3800000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#965a14","box":"#2a1a2e"}),
   P('whisky', "Chivas", "Chivas Regal 32 Năm", 8500000, 'whisky', {"abv":"","liquid":"#8a4f12","box":"#1a1210"}),

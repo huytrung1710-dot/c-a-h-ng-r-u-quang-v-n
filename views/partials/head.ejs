@@ -46,7 +46,16 @@
   <nav class="nav" id="nav" aria-label="Danh mục chính">
     <ul class="wrap">
       <li><a href="/" <%= path === '/' ? 'aria-current=page' : '' %>>Trang chủ</a></li>
-      <% site.categories.forEach(c => { %>
+      <% const shownGroups = {}; site.categories.forEach(c => { %>
+      <% if (c.group) { if (shownGroups[c.group]) return; shownGroups[c.group] = 1; const gc = site.categories.filter(x => x.group === c.group); %>
+      <li class="has-sub">
+        <a href="/<%= c.group.toLowerCase() %>" <%= path === '/' + c.group.toLowerCase() ? 'aria-current=page' : '' %>><%= c.group %></a>
+        <ul class="sub">
+          <% gc.forEach(g => { %><li class="has-sub2"><a href="/danh-muc/<%= g.slug %>"><%= g.short %></a>
+            <ul class="sub2"><% g.subs.forEach(s => { %><li><a href="/danh-muc/<%= g.slug %>?sub=<%= encodeURIComponent(s) %>"><%= s %></a></li><% }) %></ul></li><% }) %>
+        </ul>
+      </li>
+      <% return; } %>
       <li class="has-sub">
         <a href="/danh-muc/<%= c.slug %>" <%= path === '/danh-muc/' + c.slug ? 'aria-current=page' : '' %>><%= c.name %></a>
         <% if (c.subs.length > 1) { %>

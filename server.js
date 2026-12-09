@@ -76,6 +76,11 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/whisky', (req, res) => {
+  const cats = site.categories.filter(c => c.group === 'Whisky').map(c => { const l = byCat(c.slug), real = x => !imgFor(x).startsWith('/anh/'); return { ...c, p: l.find(x => x.featured && real(x)) || l.find(real) || l[0], count: l.length }; });
+  res.render('whisky-hub', { cats, title: `Whisky nhập khẩu | ${site.name}`, description: 'Whisky Scotland, Mỹ và Nhật Bản nhập khẩu chính hãng.' });
+});
+
 app.get('/danh-muc/:slug', (req, res, next) => {
   const cat = catBySlug(req.params.slug);
   if (!cat) return next();
@@ -137,7 +142,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/lien-he', '/tin-tuc',
+  const urls = ['/', '/whisky', '/lien-he', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...products.map(p => '/san-pham/' + p.slug),
     ...site.news.map(n => '/tin-tuc/' + n.slug)];

@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / Whisky</nav>
+  <h1>Whisky</h1>
+  <p>Chọn xuất xứ, rồi chọn thương hiệu bạn quan tâm.</p>
+</div></section>
+<section class="sec wrap">
+  <div class="hub">
+    <% cats.forEach(c => { %>
+    <article class="hub__card">
+      <a class="hub__img" href="/danh-muc/<%= c.slug %>"><img src="<%= imgFor(c.p) %>" alt="" loading="lazy" width="300" height="360"></a>
+      <div>
+        <h2><a href="/danh-muc/<%= c.slug %>">Whisky <%= c.short %></a> <small><%= c.count %> sản phẩm</small></h2>
+        <p><%= c.desc %></p>
+        <ul class="chips"><% c.subs.forEach(s => { %><li><a class="chip" href="/danh-muc/<%= c.slug %>?sub=<%= encodeURIComponent(s) %>"><%= s %></a></li><% }) %></ul>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/foot') %>

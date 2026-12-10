@@ -586,3 +586,15 @@ html{overflow-anchor:none}
 }
 .card__limited,.pd__limited{margin:4px 0 0;font-size:13px;font-weight:600;color:#a3202f;font-style:italic}
 .pd__limited{font-size:15px;margin:2px 0 10px}
+
+/* Mỗi ô thương hiệu một nền riêng theo phong cách của dòng rượu */
+.tile{background-size:cover;background-position:center}
+.tile--chivas{background-image:url(/images/tiles/chivas.webp)}
+.tile--macallan{background-image:url(/images/tiles/macallan.webp)}
+.tile--hibiki{background-image:url(/images/tiles/hibiki.webp)}
+.tile--hennessy{background-image:url(/images/tiles/hennessy.webp)}
+.tile--jw{background-image:url(/images/tiles/jw.webp)}
+.tile--champagne{background-image:url(/images/tiles/champagne.webp)}
+.tile::after{background:linear-gradient(180deg,transparent 60%,rgba(10,4,8,.72))}
+.slider{touch-action:pan-y}
+.sl{transition:opacity .35s var(--ease),visibility .35s}

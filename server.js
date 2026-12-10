@@ -84,7 +84,7 @@ app.get('/', (req, res) => {
     tiles: [
       ['Chivas', 'whisky', 'Chivas Regal'], ['Macallan', 'whisky', 'Macallan'], ['Hibiki', 'whisky-nhat', 'Hibiki'],
       ['Hennessy', 'brandy', 'Hennessy'], ['Johnnie Walker', 'whisky', 'Johnnie Walker'], ['Pháp', 'vang-champagne', 'Vang Pháp']
-    ].map(([sub, cat, label]) => ({ sub, cat, label, p: products.find(x => x.sub === sub) })),
+    ].map(([sub, cat, label], i) => ({ key: ['chivas','macallan','hibiki','hennessy','jw','champagne'][i], sub, cat, label, p: products.find(x => x.sub === sub) })),
     cats: site.categories.map(c => { const l = byCat(c.slug), real = x => !imgFor(x).startsWith('/anh/'); return { ...c, p: l.find(x => x.featured && real(x)) || l.find(real) || l.find(x => x.featured) || l[0], count: l.length }; })
   });
 });

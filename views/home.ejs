@@ -111,7 +111,7 @@
 <section class="sec wrap">
   <div class="tiles">
     <% tiles.forEach(t => { %>
-    <a class="tile" href="/danh-muc/<%= t.cat %>?sub=<%= encodeURIComponent(t.sub) %>">
+    <a class="tile tile--<%= t.key %>" href="/danh-muc/<%= t.cat %>?sub=<%= encodeURIComponent(t.sub) %>">
       <img src="<%= imgFor(t.p) %>" alt="" loading="lazy" width="300" height="360">
       <span><%= t.label %></span>
     </a>

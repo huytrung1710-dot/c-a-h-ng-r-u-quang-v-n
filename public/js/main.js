@@ -99,5 +99,20 @@
   root.addEventListener('mouseenter', function () { paused = true; });
   root.addEventListener('mouseleave', function () { paused = false; });
   document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  /* Vuốt trái/phải trên điện thoại để chuyển poster */
+  var sx = 0, sy = 0, tracking = false;
+  root.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true; paused = true; }, { passive: true });
+  root.addEventListener('touchmove', function (e) {
+    if (!tracking) return; var t = e.touches[0];
+    if (Math.abs(t.clientX - sx) > Math.abs(t.clientY - sy) && Math.abs(t.clientX - sx) > 10 && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  function endTouch(e) {
+    if (!tracking) return; tracking = false;
+    var t = (e.changedTouches && e.changedTouches[0]) || null;
+    if (t) { var dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.2) { go(cur + (dx < 0 ? 1 : -1)); } }
+    paused = false; restart();
+  }
+  root.addEventListener('touchend', endTouch, { passive: true });
+  root.addEventListener('touchcancel', function () { tracking = false; paused = false; }, { passive: true });
   go(0); start();
 })();

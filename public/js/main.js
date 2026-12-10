@@ -72,3 +72,32 @@
   var hdr = document.getElementById('hdr');
   addEventListener('scroll', function () { hdr.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
 })();
+
+/* Banner poster tự chạy: 5 giây một poster */
+(function () {
+  var root = document.getElementById('slider');
+  if (!root) return;
+  var slides = [].slice.call(root.querySelectorAll('.sl'));
+  var dotsBox = root.querySelector('.slider__dots');
+  var cur = 0, timer = null, paused = false;
+  slides.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Poster ' + (i + 1));
+    b.addEventListener('click', function () { go(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = [].slice.call(dotsBox.children);
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+  }
+  function start() { if (timer || matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { if (!paused) go(cur + 1); }, 5000); }
+  function restart() { clearInterval(timer); timer = null; start(); }
+  root.querySelector('.slider__nav--prev').addEventListener('click', function () { go(cur - 1); restart(); });
+  root.querySelector('.slider__nav--next').addEventListener('click', function () { go(cur + 1); restart(); });
+  root.addEventListener('mouseenter', function () { paused = true; });
+  root.addEventListener('mouseleave', function () { paused = false; });
+  document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  go(0); start();
+})();

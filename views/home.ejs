@@ -1,21 +1,117 @@
 <%- include('partials/head') %>
-<section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <p class="hero__kicker">Showroom rượu ngoại nhập khẩu</p>
-      <h1>Rượu ngoại nhập khẩu, chọn đúng chai cho đúng dịp</h1>
-      <p class="hero__lead">Whisky, cognac, vodka, vang và champagne từ những nhà sản xuất uy tín. Tư vấn trực tiếp tại showroom.</p>
-      <div class="hero__cta">
-        <a class="btn btn--gold" href="/danh-muc/whisky">Xem rượu whisky</a>
-        <a class="btn btn--ghost" href="/lien-he">Nhận tư vấn</a>
+<section class="slider" id="slider" aria-roledescription="carousel" aria-label="Chương trình nổi bật">
+  <h1 class="sr">Rượu ngoại nhập khẩu chính hãng tại Nam Định - Rượu Quang Vân</h1>
+  <div class="slider__track">
+
+    <article class="sl sl--tet is-on" aria-roledescription="slide" aria-label="1 trên 5">
+      <div class="wrap sl__in">
+        <div class="sl__copy">
+          <p class="sl__kicker">Quà biếu sang trọng</p>
+          <h2>Hộp quà Tết 2027</h2>
+          <p>Whisky, vang và rượu ngoại đóng hộp quà, chọn sẵn cho biếu tặng đầu năm. Tư vấn và gói quà tại showroom.</p>
+          <a class="btn btn--gold" href="/danh-muc/qua-tang">Xem hộp quà Tết</a>
+        </div>
+        <div class="sl__art sl__art--row">
+          <img src="/images/products/chivas-regal-18-nam-gold-signature-hop-qua.webp" alt="Chivas Regal 18 Gold Signature hộp quà" loading="lazy" decoding="async">
+          <img src="/images/products/chivas-regal-18-nam-blue-signature-hop-qua.webp" alt="Chivas Regal 18 Blue Signature hộp quà" loading="lazy" decoding="async">
+          
+          <img src="/images/products/singleton-15-nam-hop-qua-tet.webp" alt="Singleton 15 hộp quà Tết" loading="lazy" decoding="async">
+          
+          
+          <img src="/images/products/hop-qua-tet-s10-hop-3-tang-do.webp" alt="Hộp quà Tết 3 tầng" loading="lazy" decoding="async">
+        </div>
       </div>
-    </div>
-    <div class="hero__art" aria-hidden="true">
-      <img class="hb hb--l" src="<%= imgFor(hero[0]) %>" alt="" width="300" height="360">
-      <img class="hb hb--c" src="<%= imgFor(hero[1]) %>" alt="" width="300" height="360" fetchpriority="high">
-      <img class="hb hb--r" src="<%= imgFor(hero[2]) %>" alt="" width="300" height="360">
-    </div>
+    </article>
+
+    <article class="sl sl--mac" aria-roledescription="slide" aria-label="2 trên 5">
+      <div class="wrap sl__in">
+        <div class="sl__copy">
+          <p class="sl__kicker">Single malt Scotland</p>
+          <h2>Bộ sưu tập lịch lãm Macallan</h2>
+          <p>Từ Double Cask 12 năm đến Harmony Collection và Oscuro, những chai single malt dành cho người sưu tầm.</p>
+          <a class="btn btn--gold" href="/danh-muc/whisky?sub=Macallan">Xem Macallan</a>
+        </div>
+        <div class="sl__art sl__art--row">
+          <img src="/images/products/macallan-12-nam-double-cask.webp" alt="Macallan 12 năm Double Cask" loading="lazy" decoding="async">
+          <img src="/images/products/macallan-harmony-collection-amber-meadow.webp" alt="Macallan Harmony Collection Amber Meadow" loading="lazy" decoding="async">
+          <img src="/images/products/macallan-harmony-collection-intense-arabica.webp" alt="Macallan Harmony Collection Intense Arabica" loading="lazy" decoding="async">
+          <img src="/images/products/macallan-oscuro.webp" alt="Macallan Oscuro" loading="lazy" decoding="async">
+          <img src="/images/products/the-macallan-estate.webp" alt="The Macallan Estate" loading="lazy" decoding="async">
+          
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="sl sl--beer" aria-roledescription="slide" aria-label="3 trên 5">
+      <div class="wrap sl__in">
+        <div class="sl__copy">
+          <p class="sl__kicker">Nhập khẩu chính hãng</p>
+          <h2>Bia nhập khẩu thượng hạng</h2>
+          <p>Bia Tiệp, Đức, Bỉ, Nhật dạng chai và lon, bán lẻ và theo thùng. Giá niêm yết rõ ràng.</p>
+          <a class="btn btn--gold" href="/danh-muc/bia-nhap-khau">Xem bia nhập khẩu</a>
+        </div>
+        <div class="sl__art sl__art--row sl__art--beer">
+          <img src="/images/products/bia-02.webp" alt="Bia Chimay Bleue" loading="lazy" decoding="async">
+          <img src="/images/products/bia-05.webp" alt="Bia Kristoffel Blond" loading="lazy" decoding="async">
+          <img src="/images/products/bia-06.webp" alt="Bia Pilsner Urquell" loading="lazy" decoding="async">
+          <img src="/images/products/bia-14.webp" alt="Bia Steiger Stein vàng lon 500ml" loading="lazy" decoding="async">
+          <img src="/images/products/bia-15.webp" alt="Bia Steiger Stein đen lon 500ml" loading="lazy" decoding="async">
+          <img src="/images/products/bia-16.webp" alt="Bia Steiger Stein đỏ lon 500ml" loading="lazy" decoding="async">
+          <img src="/images/products/bia-19.webp" alt="Bia Budweiser Budvar lon 500ml" loading="lazy" decoding="async">
+          <img src="/images/products/bia-13.webp" alt="Bia Budweiser Budvar lon 330ml" loading="lazy" decoding="async">
+          <img src="/images/products/bia-04.webp" alt="Bia Budweiser Budvar chai 330ml" loading="lazy" decoding="async">
+          <img src="/images/products/bia-07.webp" alt="Bia Warsteiner Premium" loading="lazy" decoding="async">
+          <img src="/images/products/bia-11.webp" alt="Bia Asahi Style Free" loading="lazy" decoding="async">
+          <img src="/images/products/bia-12.webp" alt="Bia Paderborner Export" loading="lazy" decoding="async">
+          <img src="/images/products/bia-03.webp" alt="Bia Corona Extra" loading="lazy" decoding="async">
+          <img src="/images/products/bia-01.webp" alt="Bia Heineken" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </article>
+
+    <article class="sl sl--jw" aria-roledescription="slide" aria-label="4 trên 5">
+      <div class="wrap sl__in">
+        <div class="sl__copy">
+          <svg class="striding" viewBox="0 0 64 100" aria-hidden="true"><g fill="#fff"><path d="M30 6c-6 0-10 2-12 5l-4 1v3h5c1 5 5 8 11 8 7 0 11-4 12-8h5v-3l-4-1c-2-3-6-5-13-5z" transform="translate(2 -2) scale(.92)"/><path d="M33 26c-5 0-9 3-10 8l-5 20c-1 3 1 5 3 5l7 1-5 17-10 18c-1 2 0 4 2 4h5c1 0 2-1 3-2l9-15 6 13 3 15c0 1 1 2 3 2h5c2 0 3-2 2-4l-5-18-5-14 4-14 7 8 9 14c1 2 3 2 5 1l3-2c1-1 1-3 0-4l-9-17-9-10 2-13c1-5-3-9-8-9h-6z" transform="translate(-6 0) scale(.95)"/></g></svg>
+          <p class="sl__kicker">Johnnie Walker · Keep Walking</p>
+          <h2>Đồng hành cùng Johnnie Walker</h2>
+          <p class="sl__quote">Keep Walking: luôn kiên định trên con đường bạn đã chọn.</p>
+          <a class="btn btn--gold" href="/danh-muc/whisky?sub=Johnnie%20Walker">Xem Johnnie Walker</a>
+        </div>
+        <div class="sl__art sl__art--row">
+          <img src="/images/products/johnnie-walker-red-label.webp" alt="Johnnie Walker Red Label" loading="lazy" decoding="async">
+          <img src="/images/products/johnnie-walker-black-label.webp" alt="Johnnie Walker Black Label" loading="lazy" decoding="async">
+          <img src="/images/products/johnnie-walker-double-black-label.webp" alt="Johnnie Walker Double Black Label" loading="lazy" decoding="async">
+          <img src="/images/products/johnnie-walker-green-label.webp" alt="Johnnie Walker Green Label" loading="lazy" decoding="async">
+          <img src="/images/products/johnnie-walker-gold-label-reserve.webp" alt="Johnnie Walker Gold Label Reserve" loading="lazy" decoding="async">
+          <img src="/images/products/johnnie-walker-blue-label.webp" alt="Johnnie Walker Blue Label" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </article>
+
+    <article class="sl sl--shop" aria-roledescription="slide" aria-label="5 trên 5">
+      <div class="wrap sl__in">
+        <div class="sl__copy">
+          <p class="sl__kicker">Since 2001 · Nam Định</p>
+          <h2>Rượu chuẩn, giá tốt tại Nam Định</h2>
+          <p>Showroom 59 Quang Trung. Whisky, cognac, vodka, vang, sake và bia nhập khẩu, tư vấn trực tiếp.</p>
+          <a class="btn btn--gold" href="/ruou-ngoai-nam-dinh">Xem đường đi đến shop</a>
+        </div>
+        <div class="sl__art sl__art--row">
+          <img src="/images/products/chivas-regal-18-nam-gold-signature.webp" alt="Chivas Regal 18 Gold Signature" loading="lazy" decoding="async">
+          <img src="/images/products/macallan-12-nam-double-cask.webp" alt="Macallan 12 năm Double Cask" loading="lazy" decoding="async">
+          <img src="/images/products/johnnie-walker-black-label.webp" alt="Johnnie Walker Black Label" loading="lazy" decoding="async">
+          <img src="/images/products/the-glenlivet-15-nam.webp" alt="The Glenlivet 15 năm" loading="lazy" decoding="async">
+          <img src="/images/products/hennessy-vsop.webp" alt="Hennessy VSOP" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </article>
+
   </div>
+  <button class="slider__nav slider__nav--prev" type="button" aria-label="Poster trước">‹</button>
+  <button class="slider__nav slider__nav--next" type="button" aria-label="Poster sau">›</button>
+  <div class="slider__dots" role="tablist" aria-label="Chọn poster"></div>
 </section>
 
 <section class="sec wrap">

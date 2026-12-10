@@ -55,7 +55,7 @@ app.use((req, res, next) => {
     title: `${site.name} | ${site.tagline}`,
     description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình.',
     canonical: site.siteUrl + req.path,
-    ogImage: site.siteUrl + '/images/logo.webp', robots: '', schema: [], brandOf, loaiFor: seo.loaiFor
+    ogImage: site.siteUrl + '/images/logo.webp', robots: '', schema: [], brandOf, loaiFor: seo.loaiFor, flavorFor: seo.flavorFor
   });
   next();
 });

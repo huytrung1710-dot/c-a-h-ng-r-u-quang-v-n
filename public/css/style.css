@@ -584,3 +584,5 @@ html{overflow-anchor:none}
   .msearch .search{display:flex;width:auto;margin:0 auto;max-width:calc(100% - 32px)}
   .hdr{box-shadow:0 4px 14px rgba(20,4,12,.3)}
 }
+.card__limited,.pd__limited{margin:4px 0 0;font-size:13px;font-weight:600;color:#a3202f;font-style:italic}
+.pd__limited{font-size:15px;margin:2px 0 10px}

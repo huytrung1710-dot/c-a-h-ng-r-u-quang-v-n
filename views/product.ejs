@@ -53,6 +53,7 @@
     <p class="beerqty">Thùng <%= p.qty %> <%= p.kind %></p>
     <p class="pd__desc"><%= p.seoText %></p>
     <% } else { %><p class="pd__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p><% } %>
+    <% if (p.limited) { %><p class="pd__limited"><%= p.limited %></p><% } %>
     <% if (!p.casePrice && p.bullets && p.bullets.length) { %><div class="pd__short"><p class="pd__lead"><%= p.lead %></p><ul><% p.bullets.forEach(b => { %><li><%= b %></li><% }) %></ul><% if (p.desc) { %><p><%= p.desc %></p><% } %></div>
     <% } else if (p.note && !p.casePrice) { %><section class="pd__wnote"><h2>Ghi chú</h2><p><%= p.note %></p></section>
     <% } else if (!p.casePrice) { %><p class="pd__desc"><%= p.desc || p.seoText %></p><% } %>

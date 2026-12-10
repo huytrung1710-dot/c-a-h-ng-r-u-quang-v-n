@@ -6,13 +6,13 @@ const P = (cat, sub, name, price, shape, o = {}) => ({
   volume: o.volume !== undefined ? o.volume : '700ml', abv: o.abv !== undefined ? o.abv : '40%', origin: o.origin !== undefined ? o.origin : 'Scotland',
   glass: o.glass || '#3a2412', liquid: o.liquid || '#c98a2b', box: o.box || '#6b1d2f',
   accent: o.accent || '#d8b36a', label: o.label || '#f3ead6',
-  featured: !!o.featured, desc: o.desc || '',
+  limited: o.limited || '', featured: !!o.featured, desc: o.desc || '',
   lead: o.lead || '', bullets: o.bullets || [], tags: o.tags || [], loai: o.loai || '', kind: o.kind || '', qty: o.qty || 0, casePrice: o.casePrice || null, stt: o.stt || 0, tag: o.tag || '', colour: o.colour || '', tasting: o.tasting || [], items: o.items || []
 });
 
 const list = [
   // Whisky - Macallan
-  P("whisky", "Macallan", "Macallan 12 Năm Double Cask", 2450000, "whisky", {
+  P("whisky", "Macallan", "Macallan 12 Năm Double Cask", 2350000, "whisky", {
     "box": "#8d2332",
     "liquid": "#c47a1c",
     "featured": true,
@@ -57,7 +57,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan 18 Năm Double Cask", 9200000, "whisky", {
+  P("whisky", "Macallan", "Macallan 18 Năm Double Cask", 8500000, "whisky", {
     "box": "#1c1416",
     "liquid": "#8f4a10",
     "featured": true,
@@ -72,7 +72,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan Classic Cut 2024", 4200000, "whisky", {
+  P("whisky", "Macallan", "Macallan Classic Cut 2024", 4300000, "whisky", {
     "box": "#b3202c",
     "liquid": "#d6a33a",
     "abv": "52,4%",
@@ -94,7 +94,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan Rare Cask 2022", 8000000, "whisky", {
+  P("whisky", "Macallan", "Macallan Rare Cask 2022", 8200000, "whisky", {
     "box": "#5a1a22",
     "liquid": "#9a5a14",
     "abv": "",
@@ -108,7 +108,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan Harmony Collection Amber Meadow", 3700000, "whisky", {
+  P("whisky", "Macallan", "Macallan Harmony Collection Amber Meadow", 4100000, "whisky", {
     "box": "#d9b48a",
     "liquid": "#e0a93a",
     "abv": "",
@@ -123,7 +123,7 @@ const list = [
       ]
     ]
   }),
-  P("whisky", "Macallan", "Macallan A Night on Earth The First Light", 4500000, "whisky", {
+  P("whisky", "Macallan", "Macallan A Night on Earth The First Light", 4200000, "whisky", {
     "box": "#b3202c",
     "liquid": "#d8a040",
     "abv": "",
@@ -139,13 +139,13 @@ const list = [
     ]
   }),
   // Chivas
-  P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 650000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
-  P('whisky', 'Chivas', 'Chivas Regal 18 Năm Gold Signature', 1400000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
-  P('whisky', 'Chivas', 'Chivas Regal 25 Năm', 5850000, 'whisky', { liquid: '#8f5413', box: '#16120f' }),
+  P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 630000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
+  P('whisky', 'Chivas', 'Chivas Regal 18 Năm Gold Signature', 1430000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),
+  P('whisky', 'Chivas', 'Chivas Regal 25 Năm', 6000000, 'whisky', { liquid: '#8f5413', box: '#16120f' }),
   // Hibiki
-  P('whisky-nhat', 'Hibiki', 'Hibiki Harmony', 2640000, 'whisky', { origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#cf9a3a', box: '#171717', accent: '#c9a45c', featured: true, desc: 'Blended Nhật Bản với 24 mặt cắt trên chai, tượng trưng cho 24 tiết khí.' }),
+  P('whisky-nhat', 'Hibiki', 'Hibiki Harmony', 2650000, 'whisky', { origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#cf9a3a', box: '#171717', accent: '#c9a45c', featured: true, desc: 'Blended Nhật Bản với 24 mặt cắt trên chai, tượng trưng cho 24 tiết khí.' }),
   // Johnnie Walker
-  P("whisky", "Johnnie Walker", "Johnnie Walker Black Label", 650000, "whisky", {
+  P("whisky", "Johnnie Walker", "Johnnie Walker Black Label", 680000, "whisky", {
     "glass": "#14100c",
     "liquid": "#9a5a14",
     "box": "#1a1a1a",
@@ -175,33 +175,33 @@ const list = [
       ]
     ]
   }),
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 3650000, 'whisky', { glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1090000, 'whisky', { liquid: '#d7a63a', box: '#7b5a14' }),
+  P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 3900000, 'whisky', { glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
+  P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1150000, 'whisky', { liquid: '#d7a63a', box: '#7b5a14' }),
   // Ballantine's
   P('whisky', 'Ballantine\'s', 'Ballantine\'s Finest', null, 'whisky', { liquid: '#b8741c', box: '#1d2a44', desc: 'Blended Scotch của Ballantine\'s, vị êm, dễ uống.' }),
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 17 Năm', 1750000, 'whisky', { liquid: '#b97a22', box: '#1d2a44' }),
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 21 Năm', 4100000, 'whisky', { liquid: '#a2661a', box: '#2a1a33' }),
-  P('whisky', "Macallan", "Macallan Harmony Collection Intense Arabica", 3950000, 'whisky', {"abv":"","box":"#3a2a22","liquid":"#9a5a14"}),
-  P('whisky', "Macallan", "Macallan Oscuro", 27000000, 'whisky', {"abv":"","box":"#14100f","liquid":"#6a300c"}),
-  P('whisky', "Chivas", "Chivas Regal 18 Năm Gold Signature (1000ml)", 2000000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#a96a1a","box":"#1b2340","accent":"#c9a45c"}),
-  P('whisky', "Chivas", "Chivas Regal 21 Năm", 2850000, 'whisky', {"abv":"","liquid":"#965a14","box":"#2a1a2e"}),
-  P('whisky', "Chivas", "Chivas Regal 21 Năm (1000ml)", 3800000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#965a14","box":"#2a1a2e"}),
+  P('whisky', "Macallan", "Macallan Harmony Collection Intense Arabica", 4500000, 'whisky', {"abv":"","box":"#3a2a22","liquid":"#9a5a14"}),
+  P('whisky', "Macallan", "Macallan Oscuro", 27000000, 'whisky', {"abv":"","limited":'Số lượng giới hạn - Liên hệ đặt trước',"box":"#14100f","liquid":"#6a300c"}),
+  P('whisky', "Chivas", "Chivas Regal 18 Năm Gold Signature (1000ml)", 2100000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#a96a1a","box":"#1b2340","accent":"#c9a45c"}),
+  P('whisky', "Chivas", "Chivas Regal 21 Năm", 2950000, 'whisky', {"abv":"","liquid":"#965a14","box":"#2a1a2e"}),
+  P('whisky', "Chivas", "Chivas Regal 21 Năm (1000ml)", 3950000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#965a14","box":"#2a1a2e"}),
   P('whisky', "Chivas", "Chivas Regal 32 Năm", 8500000, 'whisky', {"abv":"","liquid":"#8a4f12","box":"#1a1210"}),
-  P('whisky', "Chivas", "Chivas Regal 38 Năm", 17000000, 'whisky', {"abv":"","liquid":"#7a420f","box":"#120d0a"}),
+  P('whisky', "Chivas", "Chivas Regal 38 Năm", 17500000, 'whisky', {"abv":"","liquid":"#7a420f","box":"#120d0a"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label", 950000, 'whisky', {"abv":"","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
-  P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label (1000ml)", 990000, 'whisky', {"abv":"","volume":"1000ml","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label (1000ml)", 1100000, 'whisky', {"abv":"","volume":"1000ml","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker Gold Label Reserve (1000ml)", 1350000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d7a63a","box":"#7b5a14"}),
-  P('whisky', "Johnnie Walker", "Johnnie Walker Green Label", 990000, 'whisky', {"abv":"","glass":"#1d3a22","liquid":"#a8761c","box":"#1d4a2a"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Green Label", 1100000, 'whisky', {"abv":"","glass":"#1d3a22","liquid":"#a8761c","box":"#1d4a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet Triple Cask (1000ml)", 1150000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#7a5a1a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 12 Năm (1000ml)", 1500000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#1d4a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 15 Năm", 1700000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#3a1a2a"}),
-  P('whisky', "The Glenlivet", "The Glenlivet 15 Năm (1000ml)", 2100000, 'whisky', {"volume":"1000ml","abv":"40%","origin":"Scotland","liquid":"#c4862a","box":"#3a1a2a","lead":"Rượu The Glenlivet 15 Năm 1000ml","bullets":["Xuất xứ: Scotland","Dung tích: 1000ml","Nồng độ: 40% Vol","Single malt Speyside ủ tối thiểu 15 năm trong thùng sồi Pháp","Vị mật ong, trái cây chín, hạnh nhân và gia vị nhẹ"],"desc":"The Glenlivet 15 Năm là single malt êm, đậm đà, ủ trong thùng sồi Pháp, hợp thưởng thức và làm quà biếu.","tags":["the glenlivet","rượu the glenlivet 15 năm 1000ml","rượu ngoại cao cấp","single malt scotch whisky nhập khẩu","chính hãng","scotland"]}),
-  P('whisky', "The Glenlivet", "The Glenlivet 21 Năm", 6800000, 'whisky', {"abv":"","liquid":"#a8641a","box":"#1a1a2e"}),
-  P('whisky', "Singleton", "Singleton 12 Năm", 990000, 'whisky', {"abv":"","liquid":"#d6a03a","box":"#1a3a4a"}),
-  P('whisky', "Singleton", "Singleton 15 Năm", 1500000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#1a2a3a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet 15 Năm (1000ml)", 2150000, 'whisky', {"volume":"1000ml","abv":"40%","origin":"Scotland","liquid":"#c4862a","box":"#3a1a2a","lead":"Rượu The Glenlivet 15 Năm 1000ml","bullets":["Xuất xứ: Scotland","Dung tích: 1000ml","Nồng độ: 40% Vol","Single malt Speyside ủ tối thiểu 15 năm trong thùng sồi Pháp","Vị mật ong, trái cây chín, hạnh nhân và gia vị nhẹ"],"desc":"The Glenlivet 15 Năm là single malt êm, đậm đà, ủ trong thùng sồi Pháp, hợp thưởng thức và làm quà biếu.","tags":["the glenlivet","rượu the glenlivet 15 năm 1000ml","rượu ngoại cao cấp","single malt scotch whisky nhập khẩu","chính hãng","scotland"]}),
+  P('whisky', "The Glenlivet", "The Glenlivet 21 Năm", 6500000, 'whisky', {"abv":"","liquid":"#a8641a","box":"#1a1a2e"}),
+  P('whisky', "Singleton", "Singleton 12 Năm", 980000, 'whisky', {"abv":"","liquid":"#d6a03a","box":"#1a3a4a"}),
+  P('whisky', "Singleton", "Singleton 15 Năm", 1550000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#1a2a3a"}),
   // Brandy
-  P('brandy', 'Hennessy', 'Hennessy VSOP', 1694000, 'cognac', { origin: 'Pháp', liquid: '#a8561a', box: '#6b3a12', featured: true, desc: 'Cognac cân bằng, hương hoa quả khô, gỗ sồi và vani.' }),
-  P('brandy', 'Hennessy', 'Hennessy XO', 4700000, 'cognac', { origin: 'Pháp', liquid: '#8f4510', box: '#1c1210', featured: true }),
+  P('brandy', 'Hennessy', 'Hennessy VSOP', 1650000, 'cognac', { origin: 'Pháp', liquid: '#a8561a', box: '#6b3a12', featured: true, desc: 'Cognac cân bằng, hương hoa quả khô, gỗ sồi và vani.' }),
+  P('brandy', 'Hennessy', 'Hennessy XO', 4300000, 'cognac', { origin: 'Pháp', liquid: '#8f4510', box: '#1c1210', featured: true, limited: 'Số lượng giới hạn - Liên hệ đặt trước' }),
   // Vodka
   P('vodka', "Smirnoff", "Smirnoff No.21 Red Label", null, 'vodka', {"volume":"700ml","abv":"37,5%","origin":"Anh","glass":"#dfeaf2","liquid":"#eef4f8","box":"#cc1f26","lead":"Rượu Vodka Smirnoff No.21 Red Label 700ml","bullets":["Xuất xứ: Anh","Dung tích: 700ml","Nồng độ: 37,5% Vol","Vodka phổ thông nổi tiếng thế giới, chưng cất ba lần","Vị sạch, êm, dễ uống","Phù hợp uống lạnh hoặc pha cocktail"],"desc":"Smirnoff No.21 Red Label là dòng vodka bán chạy hàng đầu thế giới, vị trong và nhẹ, dễ pha chế.","tags":["smirnoff red label","smirnoff 700ml","rượu vodka smirnoff no.21 red label 700ml","rượu ngoại cao cấp","vodka cao cấp","vodka chính hãng","vodka nhập khẩu","vodka anh"]}),
   P('vodka', "Beluga", "Beluga Noble Russian Vodka", 900000, 'vodka', {"volume":"700ml","abv":"40%","origin":"Nga","glass":"#dfeaf2","liquid":"#eef4f8","box":"#9aa3ad","lead":"Rượu Vodka Beluga Noble Russian 700ml","bullets":["Xuất xứ: Nga","Dung tích: 700ml","Nồng độ: 40% Vol","Vodka cao cấp Nga, nấu từ lúa mạch và nước suối Siberia","Vị mềm mượt, hậu ngọt nhẹ","Thiết kế chai bạc sang trọng, hợp làm quà tặng"],"desc":"Beluga Noble là dòng vodka biểu tượng của Nga, được lọc qua than và ủ nghỉ 30 ngày để có vị êm.","tags":["beluga noble","vodka beluga","rượu vodka beluga noble russian vodka 700ml","rượu ngoại cao cấp","vodka cao cấp","vodka chính hãng","vodka nhập khẩu","vodka nga"]}),
@@ -284,15 +284,15 @@ const list = [
   P("whisky", "Glenfiddich", "Glenfiddich XX", 1900000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#a8561a","box":"#1a1a1a","lead":"Rượu Glenfiddich XX 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Single malt Speyside, ủ trong thùng sồi Mỹ và thùng rượu vang","Vị trái cây chín, vani và chút gia vị"],"desc":"Glenfiddich XX là single malt Speyside phiên bản đặc biệt, hộp tròn đen sang trọng."}),
   P("whisky", "Glenfiddich", "Glenfiddich IPA Experiment", 1800000, "whisky", {"volume":"700ml","abv":"43%","origin":"Scotland","liquid":"#a8561a","box":"#b8975a","lead":"Rượu Glenfiddich IPA Experiment 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 43% Vol","Ủ hoàn thiện trong thùng bia IPA","Hương hoa bia, cam chanh và mạch nha"],"desc":"Glenfiddich IPA Experiment là single malt thử nghiệm, kết hợp whisky và thùng bia IPA."}),
   P("whisky", "Macallan", "The Macallan Estate", 8945000, "whisky", {"volume":"700ml","abv":"43%","origin":"Scotland","liquid":"#a8561a","box":"#1a1a1a","lead":"Rượu The Macallan Estate 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 43% Vol","Single malt cao cấp từ vùng Speyside","Hộp đen sang trọng, hợp quà biếu"],"desc":"The Macallan Estate là single malt cao cấp, lấy cảm hứng từ khu đất Easter Elchies của nhà Macallan."}),
-  P("whisky", "Chivas", "Chivas Regal 18 Năm Gold Signature Hộp Quà", 1650000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#a96a1a","box":"#d7a63a","lead":"Rượu Chivas Regal 18 Năm Gold Signature Hộp Quà 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Chivas 18 Gold Signature, hộp quà kèm ly","Vị mật ong, sô-cô-la, hạnh nhân"],"desc":"Bộ quà Chivas Regal 18 Năm Gold Signature (hộp vàng) kèm ly, hợp quà biếu dịp Tết."}),
-  P("whisky", "Chivas", "Chivas Regal 18 Năm Blue Signature", 1700000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#1d2a6a","box":"#1b2340","lead":"Rượu Chivas Regal 18 Năm Blue Signature 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Phiên bản Blue Signature, chai xanh đậm đặc trưng","Vị êm, đậm, hậu dài"],"desc":"Chivas Regal 18 Năm Blue Signature là phiên bản chai xanh riêng biệt, khác với bản Gold Signature (chai trong, hộp vàng-xanh)."}),
-  P("whisky", "Chivas", "Chivas Regal 18 Năm Blue Signature Hộp Quà", 1900000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#1d2a6a","box":"#1b2340","lead":"Rượu Chivas Regal 18 Năm Blue Signature Hộp Quà 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Blue Signature, hộp quà kèm ly pha lê","Hợp quà biếu dịp Tết"],"desc":"Bộ quà Chivas Regal 18 Năm Blue Signature hộp xanh kèm ly, thích hợp làm quà."}),
-  P("whisky", "Chivas", "Chivas Regal 21 Năm Hộp Quà Tết", 3450000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#965a14","box":"#1b2a5a","lead":"Rượu Chivas Regal 21 Năm Hộp Quà Tết 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Phiên bản hộp quà Tết, họa tiết rực rỡ","Chai gốm xanh đậm sang trọng"],"desc":"Chivas Regal 21 Năm hộp quà Tết với chai gốm xanh và hộp họa tiết, hợp quà biếu cao cấp."}),
-  P("whisky", "Johnnie Walker", "Johnnie Walker Black Ruby", 700000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#a8561a","box":"#8a1a4a","lead":"Rượu Johnnie Walker Black Ruby 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Phiên bản Black Label vỏ hồng ruby","Vị khói nhẹ, trái cây đỏ"],"desc":"Johnnie Walker Black Ruby là phiên bản đặc biệt của Black Label, nhãn hồng ruby nổi bật."}),
-  P("whisky", "Singleton", "Singleton 12 Năm Hộp Quà Tết", 1150000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#d6a03a","box":"#1a7a8a","lead":"Rượu Singleton 12 Năm Hộp Quà Tết 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà Tết kèm ly","Vị táo, vani, mật ong"],"desc":"Singleton 12 Năm hộp quà Tết kèm ly, màu xanh ngọc nổi bật."}),
-  P("whisky", "Singleton", "Singleton 15 Năm Hộp Quà Tết", 1750000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#c4862a","box":"#1a7a8a","lead":"Rượu Singleton 15 Năm Hộp Quà Tết 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà Tết kèm 2 ly","Vị mượt, trái cây khô và sô-cô-la"],"desc":"Singleton 15 Năm hộp quà Tết kèm hai ly, hợp quà biếu."}),
+  P("whisky", "Chivas", "Chivas Regal 18 Năm Gold Signature Hộp Quà", 1700000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#a96a1a","box":"#d7a63a","lead":"Rượu Chivas Regal 18 Năm Gold Signature Hộp Quà 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Chivas 18 Gold Signature, hộp quà kèm ly","Vị mật ong, sô-cô-la, hạnh nhân"],"desc":"Bộ quà Chivas Regal 18 Năm Gold Signature (hộp vàng) kèm ly, hợp quà biếu dịp Tết."}),
+  P("whisky", "Chivas", "Chivas Regal 18 Năm Blue Signature", 1800000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#1d2a6a","box":"#1b2340","lead":"Rượu Chivas Regal 18 Năm Blue Signature 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Phiên bản Blue Signature, chai xanh đậm đặc trưng","Vị êm, đậm, hậu dài"],"desc":"Chivas Regal 18 Năm Blue Signature là phiên bản chai xanh riêng biệt, khác với bản Gold Signature (chai trong, hộp vàng-xanh)."}),
+  P("whisky", "Chivas", "Chivas Regal 18 Năm Blue Signature Hộp Quà", 2000000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#1d2a6a","box":"#1b2340","lead":"Rượu Chivas Regal 18 Năm Blue Signature Hộp Quà 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Blue Signature, hộp quà kèm ly pha lê","Hợp quà biếu dịp Tết"],"desc":"Bộ quà Chivas Regal 18 Năm Blue Signature hộp xanh kèm ly, thích hợp làm quà."}),
+  P("whisky", "Chivas", "Chivas Regal 21 Năm Hộp Quà Tết", 3550000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#965a14","box":"#1b2a5a","lead":"Rượu Chivas Regal 21 Năm Hộp Quà Tết 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Phiên bản hộp quà Tết, họa tiết rực rỡ","Chai gốm xanh đậm sang trọng"],"desc":"Chivas Regal 21 Năm hộp quà Tết với chai gốm xanh và hộp họa tiết, hợp quà biếu cao cấp."}),
+  P("whisky", "Johnnie Walker", "Johnnie Walker Black Ruby", 720000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#a8561a","box":"#8a1a4a","lead":"Rượu Johnnie Walker Black Ruby 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Phiên bản Black Label vỏ hồng ruby","Vị khói nhẹ, trái cây đỏ"],"desc":"Johnnie Walker Black Ruby là phiên bản đặc biệt của Black Label, nhãn hồng ruby nổi bật."}),
+  P("whisky", "Singleton", "Singleton 12 Năm Hộp Quà Tết", 1250000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#d6a03a","box":"#1a7a8a","lead":"Rượu Singleton 12 Năm Hộp Quà Tết 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà Tết kèm ly","Vị táo, vani, mật ong"],"desc":"Singleton 12 Năm hộp quà Tết kèm ly, màu xanh ngọc nổi bật."}),
+  P("whisky", "Singleton", "Singleton 15 Năm Hộp Quà Tết", 1850000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#c4862a","box":"#1a7a8a","lead":"Rượu Singleton 15 Năm Hộp Quà Tết 700ml","loai":"Single malt Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà Tết kèm 2 ly","Vị mượt, trái cây khô và sô-cô-la"],"desc":"Singleton 15 Năm hộp quà Tết kèm hai ly, hợp quà biếu."}),
   P("whisky", "Johnnie Walker", "Johnnie Walker Red Label Hộp Quà Chữ Nhật", 430000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#b8741c","box":"#c0202a","lead":"Rượu Johnnie Walker Red Label Hộp Quà Chữ Nhật 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà lớn hình chữ nhật","Vị trái cây và gia vị, hợp pha chế"],"desc":"Johnnie Walker Red Label hộp quà lớn hình chữ nhật, màu đỏ đặc trưng."}),
-  P("whisky", "Johnnie Walker", "Johnnie Walker Red Label Hộp Quà Chữ V", 400000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#b8741c","box":"#c0202a","lead":"Rượu Johnnie Walker Red Label Hộp Quà Chữ V 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà nhỏ mở ra hình chữ V","Vị trái cây và gia vị, hợp pha chế"],"desc":"Johnnie Walker Red Label hộp quà nhỏ, hộp mở ra hình chữ V độc đáo."}),
+  P("whisky", "Johnnie Walker", "Johnnie Walker Red Label Hộp Quà Chữ V", 410000, "whisky", {"volume":"700ml","abv":"40%","origin":"Scotland","liquid":"#b8741c","box":"#c0202a","lead":"Rượu Johnnie Walker Red Label Hộp Quà Chữ V 700ml","loai":"Blended Scotch whisky","bullets":["Xuất xứ: Scotland","Dung tích: 700ml","Nồng độ: 40% Vol","Hộp quà nhỏ mở ra hình chữ V","Vị trái cây và gia vị, hợp pha chế"],"desc":"Johnnie Walker Red Label hộp quà nhỏ, hộp mở ra hình chữ V độc đáo."}),
   P("whisky-nhat", "Nikka", "Black Nikka Clear", 300000, "whisky", {"volume":"700ml","abv":"37%","origin":"Nhật Bản","liquid":"#c98a2b","box":"#1a1a1a","lead":"Rượu Black Nikka Clear 700ml","loai":"Blended whisky","bullets":["Xuất xứ: Nhật Bản","Dung tích: 700ml","Nồng độ: 37% Vol","Blended whisky Nhật nhẹ, dễ uống","Hợp uống với đá hoặc pha soda"],"desc":"Black Nikka Clear là blended whisky Nhật vị nhẹ, giá dễ tiếp cận."}),
   P("whisky-nhat", "Nikka", "Black Nikka Special", 480000, "whisky", {"volume":"700ml","abv":"42%","origin":"Nhật Bản","liquid":"#b8741c","box":"#1a1a1a","lead":"Rượu Black Nikka Special 700ml","loai":"Blended whisky","bullets":["Xuất xứ: Nhật Bản","Dung tích: 700ml","Nồng độ: 42% Vol","Blended whisky Nhật nồng độ 42%","Vị đậm hơn bản Clear"],"desc":"Black Nikka Special là blended whisky Nhật, đậm đà hơn dòng Clear."}),
   P("whisky-nhat", "Nikka", "Nikka Gold & Gold Samurai", 2200000, "whisky", {"volume":"600ml","abv":"43%","origin":"Nhật Bản","liquid":"#b8741c","box":"#1a1a1a","lead":"Rượu Nikka Gold & Gold Samurai 600ml","loai":"Blended whisky","bullets":["Xuất xứ: Nhật Bản","Dung tích: 600ml","Nồng độ: 43% Vol","Chai hình mũ giáp Samurai độc đáo","Hợp trưng bày và biếu tặng"],"desc":"Nikka Gold & Gold Samurai là whisky Nhật đựng trong chai hình mũ giáp Samurai."}),
@@ -301,11 +301,11 @@ const list = [
   P("sake", "Sanran", "Sanran Daiginjo", 1050000, "wine", {"volume":"720ml","abv":"","origin":"Nhật Bản","liquid":"#eef4f8","box":"#b8975a","lead":"Rượu Sanran Daiginjo 720ml","loai":"Sake Daiginjo","bullets":["Xuất xứ: Nhật Bản","Dung tích: 720ml","Sake Daiginjo hộp vàng","Vị thanh, thơm nhẹ"],"desc":"Sanran Daiginjo là sake hộp vàng, vị thanh và thơm nhẹ."}),
   // Pha chế
   // Glenfiddich & Hennessy VS (giá để "Liên hệ", cập nhật khi có giá)
-  P('whisky', 'Glenfiddich', 'Glenfiddich 12 Năm', 1050000, 'whisky', { liquid: '#c98a2b', box: '#1f4a35' }),
-  P('whisky', 'Glenfiddich', 'Glenfiddich 15 Năm', 1550000, 'whisky', { liquid: '#b36a1c', box: '#5a1a2e' }),
-  P('whisky', 'Glenfiddich', 'Glenfiddich 18 Năm', 2550000, 'whisky', { liquid: '#a85a14', box: '#1d4a55' }),
-  P('whisky', 'Glenfiddich', 'Glenfiddich 21 Năm', 5100000, 'whisky', { liquid: '#a8561a', box: '#b8431f' }),
-  P('brandy', 'Hennessy', 'Hennessy VS', null, 'cognac', { origin: 'Pháp', liquid: '#b8641a', box: '#1a1a1a' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 12 Năm', 1150000, 'whisky', { liquid: '#c98a2b', box: '#1f4a35' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 15 Năm', 1600000, 'whisky', { liquid: '#b36a1c', box: '#5a1a2e' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 18 Năm', 2250000, 'whisky', { liquid: '#a85a14', box: '#1d4a55' }),
+  P('whisky', 'Glenfiddich', 'Glenfiddich 21 Năm', 5500000, 'whisky', { liquid: '#a8561a', box: '#b8431f' }),
+  P('brandy', 'Hennessy', 'Hennessy VS', 850000, 'cognac', { origin: 'Pháp', liquid: '#b8641a', box: '#1a1a1a' }),
   // Vang/Champagne
   P('vang-champagne', 'Pháp', 'Moët & Chandon Impérial Brut', 1550000, 'champagne', { origin: 'Pháp', abv: '12%', glass: '#233a24', liquid: '#e8d9a0', box: '#2a2a2a', featured: true, desc: 'Champagne rực rỡ, hương táo xanh và lê, hợp tiệc chúc mừng.' }),
   P('vang-champagne', 'Pháp', 'Veuve Clicquot Brut Yellow Label', 1750000, 'champagne', { origin: 'Pháp', abv: '12%', glass: '#2a3a1c', liquid: '#e8d28a', box: '#e0a014', accent: '#e0a014' }),

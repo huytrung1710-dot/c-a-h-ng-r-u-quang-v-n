@@ -3,7 +3,7 @@
     <span class="card__info" aria-hidden="true"><b><%= p.name %></b>
       <% if (p.volume) { %><span>- Dung tích: <%= p.volume %></span><% } %>
       <% if (p.abv) { %><span>- Nồng độ: <%= p.abv %></span><% } %>
-      <% if (loaiFor(p)) { %><span>- Phân loại: <%= loaiFor(p) %></span><% } %>
+      <% if (flavorFor(p)) { %><span>- Hương vị: <%= flavorFor(p) %></span><% } %>
       <% if (p.origin) { %><span>- Xuất xứ: <%= p.origin %></span><% } %>
       <% if (p.casePrice) { %><span>- Thùng: <%= p.qty %> <%= p.kind %></span><% } %></span>
   </a>
@@ -17,5 +17,6 @@
   <p class="card__meta"><%= [p.volume, p.abv, p.origin].filter(Boolean).join(' · ') %></p>
   <% if (p.note) { %><p class="card__note"><%= p.note %></p><% } %>
   <p class="card__price <%= p.price ? '' : 'card__price--ask' %>"><%= fmtPrice(p.price) %></p>
+  <% if (p.limited) { %><p class="card__limited"><%= p.limited %></p><% } %>
 <% } %>
 </article>

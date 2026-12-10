@@ -89,7 +89,7 @@ app.get('/', (req, res) => {
   });
 });
 
-const HUBS = { whisky: ['Whisky', 'Whisky Scotland, Mỹ và Nhật Bản nhập khẩu chính hãng.'], 'ruou-nhat': ['Rượu Nhật', 'Rượu mơ Nhật Choya, Hakutsuru và sake Dassai, Sanran nhập khẩu từ Nhật Bản.'] };
+const HUBS = { whisky: ['Whisky', 'Whisky Scotland, Mỹ và Nhật Bản nhập khẩu chính hãng.'], 'ruou-nhat': ['Rượu Nhật', 'Rượu mơ Nhật Choya, Hakutsuru và sake Sanran nhập khẩu từ Nhật Bản.'] };
 Object.keys(HUBS).forEach(hs => app.get('/' + hs, (req, res) => {
   const cats = site.categories.filter(c => c.groupSlug === hs).map(c => { const l = byCat(c.slug), real = x => !imgFor(x).startsWith('/anh/'); return { ...c, p: l.find(x => x.featured && real(x)) || l.find(real) || l[0], count: l.length }; });
   res.render('whisky-hub', { cats, hubName: HUBS[hs][0], title: `${HUBS[hs][0]} nhập khẩu chính hãng | ${site.name}`, description: HUBS[hs][1], schema: [seo.crumbs([['Trang chủ', '/'], [HUBS[hs][0], '/' + hs]])] });

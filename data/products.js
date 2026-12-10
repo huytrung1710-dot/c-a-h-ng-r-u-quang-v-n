@@ -348,7 +348,7 @@ const list = [
   P('vang-champagne', "Ý", "Viquadra", 680000, 'wine', {"volume":"750ml","abv":"14%","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Collefrisio B&B", 850000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Monde Dei Cocci", 980000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
-  P('vang-champagne', "Ý", "Tini", 250000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
+  P('vang-champagne', "Ý", "Tini", 500000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Caravaggio", 400000, 'wine', {"volume":"750ml","abv":"14%","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),
   P('vang-champagne', "Ý", "Pazzia IGP", 450000, 'wine', {"volume":"750ml","abv":"","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a","desc":"Primitivo Puglia IGP, vị mận chín và anh đào đen, thân vang đầy đặn."}),
   P('vang-champagne', "Ý", "Cantina Vierre", 500000, 'wine', {"volume":"750ml","abv":"14.5%","origin":"Ý","glass":"#1a1014","liquid":"#4a0f1f","box":"#5a1a2a"}),

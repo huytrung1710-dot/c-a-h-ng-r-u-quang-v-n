@@ -158,6 +158,7 @@ app.get('/tin-tuc/:slug', (req, res, next) => {
   res.render('article', { a, title: `${a.title} | ${site.name}`, description: a.excerpt });
 });
 
+app.get('/ve-cua-hang', (req, res) => res.render('about', { title: `Về cửa hàng chúng tôi | ${site.name}`, description: 'Rượu Quang Vân: cửa hàng rượu ngoại tại Nam Định từ năm 2001, hơn 70 mẫu whisky, hơn 70 mẫu vang, bia nhập khẩu và lẵng quà cao cấp.', schema: [seo.crumbs([['Trang chủ', '/'], ['Về cửa hàng chúng tôi', '/ve-cua-hang']])] }));
 app.get('/lien-he', (req, res) => res.render('contact', { title: `Liên hệ | ${site.name}`, sent: req.query.sent === '1', error: req.query.error === '1' }));
 const hits = new Map();
 app.post('/lien-he', (req, res) => {
@@ -177,7 +178,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', '/lien-he', '/tin-tuc',
+  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', '/lien-he', '/ve-cua-hang', '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...brands.map(b => '/thuong-hieu/' + b.slug),
     ...products.map(p => '/san-pham/' + p.slug),

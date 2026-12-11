@@ -598,3 +598,7 @@ html{overflow-anchor:none}
 .tile::after{background:linear-gradient(180deg,transparent 60%,rgba(10,4,8,.72))}
 .slider{touch-action:pan-y}
 .sl{transition:opacity .35s var(--ease),visibility .35s}
+.about h2{font-family:inherit;font-size:24px;margin:34px 0 10px;color:var(--gold,#c9a24b)}
+.about ul{max-width:64ch;line-height:1.8;font-size:18px;padding-left:20px}
+.about__lead{font-size:20px;font-style:italic}
+.about__cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}

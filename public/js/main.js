@@ -180,3 +180,20 @@
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   cards.forEach(function (c) { io.observe(c); });
 })();
+
+/* Phóng to ảnh sản phẩm theo con trỏ chuột (chỉ máy có chuột) */
+(function () {
+  var img = document.getElementById('pd-main');
+  if (!img || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var box = img.parentElement, Z = 2.6;
+  box.classList.add('zoomable');
+  function move(e) {
+    var r = box.getBoundingClientRect();
+    var x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
+    var y = Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100));
+    img.style.transformOrigin = x + '% ' + y + '%';
+  }
+  box.addEventListener('mouseenter', function (e) { move(e); box.classList.add('is-zoom'); img.style.transform = 'scale(' + Z + ')'; });
+  box.addEventListener('mousemove', move);
+  box.addEventListener('mouseleave', function () { box.classList.remove('is-zoom'); img.style.transform = ''; });
+})();

@@ -644,3 +644,9 @@ html{overflow-anchor:none}
 @keyframes rvIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 .rv .card:not(.in){opacity:0}
 .rv .card.in{animation:rvIn .5s cubic-bezier(.22,.8,.3,1) var(--d,0s) backwards}
+/* Zoom ảnh sản phẩm */
+.zoomable{overflow:hidden;cursor:zoom-in;position:relative}
+.zoomable img{transition:transform .25s var(--ease);will-change:transform;transform-origin:50% 50%}
+.zoomable.is-zoom img{filter:contrast(1.06) saturate(1.06);image-rendering:-webkit-optimize-contrast}
+.zoomable::after{content:"Rê chuột để phóng to";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:600 12px/1 var(--sans);color:var(--muted);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;pointer-events:none;transition:opacity .2s}
+.zoomable.is-zoom::after{opacity:0}

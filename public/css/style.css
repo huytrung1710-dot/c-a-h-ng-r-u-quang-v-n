@@ -641,7 +641,7 @@ html{overflow-anchor:none}
 .pol__cta{margin-top:30px;padding:16px 18px;background:var(--ivory);border-left:3px solid var(--gold);border-radius:6px}
 @media (max-width:860px){.pol{grid-template-columns:1fr}.pol__side{position:static}}
 /* Hiện dần khi cuộn */
-@keyframes rvIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rvIn{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
 .rv .card:not(.in){opacity:0}
 .rv .card.in{animation:rvIn .5s cubic-bezier(.22,.8,.3,1) var(--d,0s) backwards}
 /* Zoom ảnh sản phẩm */

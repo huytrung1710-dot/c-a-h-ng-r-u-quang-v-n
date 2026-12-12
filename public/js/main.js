@@ -162,3 +162,21 @@
     apply();
   });
 })();
+
+/* Hiệu ứng hiện dần các chai rượu khi cuộn xuống */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = document.querySelectorAll('.card');
+  if (!cards.length) return;
+  document.documentElement.classList.add('rv');
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--d', Math.min(n++, 5) * 0.06 + 's');
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  cards.forEach(function (c) { io.observe(c); });
+})();

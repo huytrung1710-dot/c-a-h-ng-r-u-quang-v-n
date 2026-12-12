@@ -5,7 +5,7 @@
   <p><%= cat.desc %></p>
 </div></section>
 <% if (groups && groups.length) { %>
-<section class="sec wrap">
+<section class="sec wrap" data-filter-scope>
   <div class="wine-layout">
     <aside class="wine-side" aria-label="Mục lục">
       <details class="wine-side__box" open>
@@ -16,6 +16,7 @@
         </ul>
         <% if (wine) { %><p>Xếp theo xuất xứ, rồi theo phân khúc giá từ thấp đến cao.</p><% } %>
       </details>
+      <%- include('partials/filters') %>
     </aside>
     <script>if (matchMedia('(max-width:860px)').matches) document.querySelector('.wine-side__box').removeAttribute('open');</script>
     <div class="wine-main">
@@ -41,7 +42,7 @@
   </div>
 </section>
 <% } else { %>
-<section class="sec wrap">
+<section class="sec wrap" data-filter-scope>
   <div class="toolbar">
     <div class="chips" aria-label="Lọc theo thương hiệu">
       <a class="chip" href="/danh-muc/<%= cat.slug %>" <%= !sub ? 'aria-current=true' : '' %>>Tất cả</a>
@@ -59,7 +60,11 @@
     </form>
   </div>
   <% if (items.length) { %>
-  <div class="grid grid--4"><% items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+  <div class="fl-layout">
+    <%- include('partials/filters') %>
+    <div class="fl-main"><div class="grid grid--4"><% items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+    <p class="empty" data-fl="empty" hidden>Không có sản phẩm phù hợp bộ lọc. Hãy thử chọn khoảng giá hoặc dung tích khác.</p></div>
+  </div>
   <% } else { %>
   <p class="empty">Chưa có sản phẩm trong mục này. <a href="/lien-he">Liên hệ</a> để được báo khi có hàng.</p>
   <% } %>

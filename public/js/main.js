@@ -116,3 +116,49 @@
   root.addEventListener('touchcancel', function () { tracking = false; paused = false; }, { passive: true });
   go(0); start();
 })();
+
+/* Bộ lọc giá và dung tích (lọc ngay trên trang, không tải lại) */
+(function () {
+  var scope = document.querySelector('[data-filter-scope]');
+  var box = scope && scope.querySelector('[data-filters]');
+  if (!box) return;
+  var cards = [].slice.call(scope.querySelectorAll('.card'));
+  var PR = [['Hiển thị tất cả', 0, Infinity], ['Dưới 300.000đ', 0, 3e5], ['300.000đ - 600.000đ', 3e5, 6e5], ['600.000đ - 1.000.000đ', 6e5, 1e6], ['1.000.000đ - 2.000.000đ', 1e6, 2e6], ['2.000.000đ - 3.000.000đ', 2e6, 3e6], ['3.000.000đ - 5.000.000đ', 3e6, 5e6], ['5.000.000đ - 10.000.000đ', 5e6, 1e7], ['Trên 10.000.000đ', 1e7, Infinity]];
+  var price = 0, vol = '';
+  var q = function (n) { return box.querySelector('[data-fl="' + n + '"]'); };
+  var volCount = {};
+  cards.forEach(function (c) { var v = c.getAttribute('data-vol'); if (v) volCount[v] = (volCount[v] || 0) + 1; });
+  var vols = Object.keys(volCount).sort(function (a, b) { return (parseFloat(a) || 0) - (parseFloat(b) || 0); });
+  function label(v) { var n = parseFloat(v); return n >= 1000 && /ml$/.test(v) ? v + ' (' + String(n / 1000).replace('.', ',') + 'L)' : v; }
+  function radio(name, val, text, n, checked) { return '<li><label><input type="radio" name="' + name + '" value="' + val + '"' + (checked ? ' checked' : '') + '><span>' + text + '</span>' + (n != null ? '<em>(' + n + ')</em>' : '') + '</label></li>'; }
+  q('price').innerHTML = PR.map(function (r, i) { return radio('fl-price', i, r[0], null, i === 0); }).join('');
+  q('vol').innerHTML = radio('fl-vol', '', 'Tất cả', null, true) + vols.map(function (v) { return radio('fl-vol', v, label(v), volCount[v], false); }).join('');
+  if (!vols.length) q('vol').closest('details').hidden = true;
+  if (matchMedia('(max-width:860px)').matches) box.querySelectorAll('details').forEach(function (d) { d.removeAttribute('open'); });
+  function apply() {
+    var r = PR[price], shown = 0;
+    cards.forEach(function (c) {
+      var p = +c.getAttribute('data-price'), ok = (price === 0 || (p > 0 && p >= r[1] && p < r[2])) && (!vol || c.getAttribute('data-vol') === vol);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    [].forEach.call(scope.querySelectorAll('.grid'), function (g) {
+      var any = !!g.querySelector('.card:not([hidden])'); g.hidden = !any;
+      var h = g.previousElementSibling; if (h && /allp__h|wine-tier/.test(h.className)) h.hidden = !any;
+    });
+    [].forEach.call(scope.querySelectorAll('.wine-group'), function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+    var on = price !== 0 || vol !== '';
+    q('count').innerHTML = on ? 'Tìm thấy <b>' + shown + '</b> sản phẩm' : '';
+    q('reset').hidden = !on;
+    var e = scope.querySelector('[data-fl="empty"]'); if (e) e.hidden = shown > 0;
+  }
+  box.addEventListener('change', function (e) {
+    if (e.target.name === 'fl-price') price = +e.target.value;
+    if (e.target.name === 'fl-vol') vol = e.target.value;
+    apply();
+  });
+  q('reset').addEventListener('click', function () {
+    price = 0; vol = '';
+    box.querySelectorAll('input').forEach(function (i) { i.checked = (i.name === 'fl-price' && i.value === '0') || (i.name === 'fl-vol' && i.value === ''); });
+    apply();
+  });
+})();

@@ -152,10 +152,16 @@
 
 <section class="sec wrap allp" id="tat-ca">
   <h2 class="sec__title"><span>Tất cả sản phẩm</span></h2>
-  <% allGroups.forEach(g => { %>
-  <h3 class="allp__h"><a href="/danh-muc/<%= g.slug %>"><%= g.name %></a> <small><%= g.items.length %> sản phẩm</small></h3>
-  <div class="grid grid--5"><% g.items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
-  <% }) %>
+  <div class="fl-layout" data-filter-scope>
+    <%- include('partials/filters') %>
+    <div class="fl-main">
+      <% allGroups.forEach(g => { %>
+      <h3 class="allp__h"><a href="/danh-muc/<%= g.slug %>"><%= g.name %></a> <small><%= g.items.length %> sản phẩm</small></h3>
+      <div class="grid grid--4"><% g.items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+      <% }) %>
+      <p class="empty" data-fl="empty" hidden>Không có sản phẩm phù hợp bộ lọc. Hãy thử chọn khoảng giá hoặc dung tích khác.</p>
+    </div>
+  </div>
 </section>
 
 <section class="sec wrap">

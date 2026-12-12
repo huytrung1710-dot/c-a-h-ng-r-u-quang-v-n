@@ -1,4 +1,4 @@
-<article class="card">
+<article class="card" data-price="<%= p.price || 0 %>" data-vol="<%= (p.volume || '').toLowerCase() %>">
   <a class="card__img" href="/san-pham/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= imgFor(p) %>" alt="<%= p.name %> <%= p.volume %>" loading="lazy" width="300" height="360">
     <span class="card__info" aria-hidden="true"><b><%= p.name %></b>
       <% if (p.volume) { %><span>- Dung tích: <%= p.volume %></span><% } %>

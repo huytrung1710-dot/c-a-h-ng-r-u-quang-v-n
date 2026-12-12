@@ -133,8 +133,8 @@ module.exports = [
    {
     "ul": [
      "Rượu Quang Vân cung cấp dịch vụ giao hàng trên toàn quốc.",
-     "Đối với các khu vực Hà Nội và TP. Hồ Chí Minh, hàng hóa được giao tận nơi cho khách hàng thông qua nhân viên giao nhận của cửa hàng hoặc các đơn vị vận chuyển chuyên nghiệp. Đơn hàng giá trị từ 1.000.000đ trở lên (ngoại trừ bia) được miễn phí giao hàng nội thành trong vòng 24h kể từ lúc đặt hàng. Đơn hàng cần gấp vui lòng thanh toán thêm phí vận chuyển hoả tốc.",
-     "Đối với các khu vực ngoài hai thành phố nêu trên, chúng tôi sẽ tiến hành gửi hàng cho quý khách thông qua các hình thức như gửi xe ô tô hoặc thông qua các đơn vị vận chuyển như: Giao hàng tiết kiệm, Viettel Post, DHL,… Đơn hàng có giá trị trên 5.000.000đ được miễn phí giao hàng. Chúng tôi hỗ trợ tối đa 50% chi phí giao hàng các trường hợp khác trong tình huống chi phí giao hàng tăng cao theo thời vụ hoặc phụ thuộc đơn vị vận chuyển. Thời gian nhận hàng trong vòng 2 đến 7 ngày tuỳ địa điểm nhận hàng. Đơn hàng hoả tốc vui lòng thanh toán thêm cước vận chuyển hoả tốc tuỳ đơn vị vận chuyển."
+     "Hà Nội và các tỉnh lân cận Hà Nội là khu vực nhận hàng nhanh nhất, thông thường sau 1 đến 2 ngày kể từ khi đơn hàng được xác nhận.",
+     "Hàng hóa được gửi cho quý khách thông qua các hình thức như gửi xe ô tô hoặc các đơn vị vận chuyển như: Giao hàng tiết kiệm, Viettel Post, DHL,… Đơn hàng có giá trị trên 5.000.000đ được miễn phí giao hàng. Chúng tôi hỗ trợ tối đa 50% chi phí giao hàng ở các trường hợp khác trong tình huống chi phí giao hàng tăng cao theo thời vụ hoặc phụ thuộc đơn vị vận chuyển. Với các khu vực khác, thời gian nhận hàng trong vòng 2 đến 7 ngày tùy địa điểm nhận hàng."
     ]
    },
    {

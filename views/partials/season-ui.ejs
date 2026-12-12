@@ -1,0 +1,36 @@
+<% if (season) { %>
+<div class="sea-fly" aria-hidden="true"><% if (season === 'xmas') { %>
+  <img src="/images/season/reindeer.svg" alt=""><img src="/images/season/reindeer.svg" alt=""><img src="/images/season/santa.svg" alt="" class="sea-fly__santa">
+<% } else { %>
+  <img src="/images/season/long-phung.svg" alt="" class="sea-fly__lp">
+<% } %></div>
+<% if (season === 'xmas') { %>
+<img class="sea-corner" src="/images/season/santa.svg" alt="" aria-hidden="true">
+<% } else { %>
+<img class="sea-corner sea-corner--tet" src="/images/season/kids.svg" alt="" aria-hidden="true">
+<img class="sea-branch" src="/images/season/hoa-dao.svg" alt="" aria-hidden="true">
+<img class="sea-branch sea-branch--r" src="/images/season/hoa-mai.svg" alt="" aria-hidden="true">
+<img class="sea-lantern" src="/images/season/lantern.svg" alt="" aria-hidden="true">
+<img class="sea-lantern sea-lantern--r" src="/images/season/lantern.svg" alt="" aria-hidden="true">
+<% } %>
+<canvas id="sea-fx" aria-hidden="true"></canvas>
+<div class="sea-pop" id="sea-pop" data-force="<%= seasonForce ? 1 : 0 %>" hidden role="dialog" aria-live="polite" aria-label="<%= season === 'xmas' ? 'Chúc mừng Giáng sinh' : 'Chúc mừng năm mới' %>">
+  <div class="sea-pop__card sea-pop__card--<%= season %>">
+    <button class="sea-pop__x" type="button" aria-label="Đóng">&times;</button>
+    <% if (season === 'xmas') { %>
+    <img class="sea-pop__img" src="/images/season/santa.svg" alt="">
+    <p class="sea-pop__kick">Rượu Quang Vân kính chúc</p>
+    <h2 class="sea-pop__title">Chúc Mừng Giáng Sinh</h2>
+    <p class="sea-pop__en">Merry Christmas!</p>
+    <p class="sea-pop__msg">Một mùa Noel an lành, ấm áp bên gia đình và những người thân yêu. Cảm ơn quý khách đã đồng hành cùng Quang Vân suốt 25 năm qua.</p>
+    <% } else { %>
+    <img class="sea-pop__img sea-pop__img--wide" src="/images/season/kids.svg" alt="">
+    <p class="sea-pop__kick">Rượu Quang Vân kính chúc</p>
+    <h2 class="sea-pop__title">Chúc Mừng Năm Mới</h2>
+    <p class="sea-pop__en">Xuân Đinh Mùi 2027</p>
+    <p class="sea-pop__msg">Vạn sự như ý, an khang thịnh vượng. Chúc quý khách và gia đình một năm mới tràn đầy niềm vui, sức khỏe và thành công.</p>
+    <% } %>
+    <div class="sea-pop__bar"><i></i></div>
+  </div>
+</div>
+<% } %>

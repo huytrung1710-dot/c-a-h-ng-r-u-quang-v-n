@@ -1,0 +1,82 @@
+/* Giao diện theo mùa: Giáng sinh (xmas) và Tết (tet). Chỉ được nạp khi đang trong mùa. */
+body.season-xmas{--wine:#a3101d;--wine-deep:#6e0a13;--wine-mid:#b8202d;--red:#c8102e;--gold:#d8b24f}
+body.season-xmas .topbar{background:#124d2a}
+body.season-xmas .ftr{background:#124d2a;border-top-color:#d8b24f}
+body.season-xmas .page-hd{background-image:linear-gradient(180deg,#a3101d,#7d0c17)}
+body.season-tet{--wine:#a50f1c;--wine-deep:#730912;--wine-mid:#c4182a;--red:#c8102e;--gold:#e8bd4a;--gold-lt:#ffe08a}
+body.season-tet .topbar{background:#5e0710}
+body.season-tet .ftr{background:#730912;border-top-color:#e8bd4a}
+body.season-tet::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;background:url(/images/season/long-phung.svg) right 4% bottom 6%/min(900px,90vw) no-repeat,url(/images/season/hoa-dao.svg) left -40px top 140px/340px no-repeat}
+
+/* Dây đèn Noel dưới header */
+body.season-xmas .hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;z-index:2;
+  background:
+   radial-gradient(circle at 12px 13px,#ff4040 0 5px,transparent 6px) 0 0/96px 22px repeat-x,
+   radial-gradient(circle at 36px 13px,#ffd23f 0 5px,transparent 6px) 0 0/96px 22px repeat-x,
+   radial-gradient(circle at 60px 13px,#3ddc84 0 5px,transparent 6px) 0 0/96px 22px repeat-x,
+   radial-gradient(circle at 84px 13px,#5aa9ff 0 5px,transparent 6px) 0 0/96px 22px repeat-x,
+   linear-gradient(#3a2a2a,#3a2a2a) 0 3px/100% 2px no-repeat;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.6));animation:seaBlink 1.4s ease-in-out infinite alternate}
+@keyframes seaBlink{from{opacity:.55}to{opacity:1}}
+body.season-tet .hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;background:repeating-linear-gradient(90deg,#e8bd4a 0 14px,#c8102e 14px 28px);opacity:.9}
+
+/* Canvas hiệu ứng */
+#sea-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+/* Xe tuần lộc / rồng phượng bay ngang màn hình */
+.sea-fly{position:fixed;top:230px;left:0;z-index:55;display:flex;align-items:flex-end;gap:4px;pointer-events:none;animation:seaFly 26s linear infinite;will-change:transform}
+.sea-fly img{height:54px;width:auto;transform:scaleX(-1)}
+.sea-fly .sea-fly__santa{height:74px;transform:none}
+.sea-fly .sea-fly__lp{height:90px;transform:none}
+@keyframes seaFly{0%{transform:translateX(105vw)}30%{transform:translateX(-60vw)}100%{transform:translateX(-60vw)}}
+
+/* Trang trí cố định hai bên (màn hình rộng) */
+.sea-corner,.sea-branch,.sea-lantern{display:none;pointer-events:none}
+@media (min-width:1500px){
+  .sea-corner{display:block;position:fixed;left:6px;bottom:0;width:104px;z-index:40;transform-origin:50% 100%;animation:seaWave 3s ease-in-out infinite}
+  .sea-corner--tet{width:150px}
+  .sea-branch{display:block;position:absolute;top:210px;left:0;width:230px;z-index:5;opacity:.95}
+  .sea-branch--r{left:auto;right:0;transform:scaleX(-1)}
+  .sea-lantern{display:block;position:absolute;top:196px;left:170px;width:46px;z-index:6;transform-origin:50% 0;animation:seaSwing 3.4s ease-in-out infinite alternate}
+  .sea-lantern--r{left:auto;right:170px;animation-delay:-1.7s}
+}
+@keyframes seaWave{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes seaSwing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+/* Cảnh trước footer */
+.sea-scene{position:relative;margin-top:64px;display:flex;justify-content:center;align-items:flex-end;gap:2.4vw;padding:0 16px;overflow:hidden;pointer-events:none}
+.sea-scene img{height:auto;flex:none}
+.sea-scene--xmas .s-tree{height:190px}.sea-scene--xmas .s-tree--sm{height:130px}
+.sea-scene--xmas .s-gifts{height:96px}.sea-scene--xmas .s-santa{height:190px}.sea-scene--xmas .s-deer{height:140px}
+.sea-scene--xmas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(ellipse 60px 22px at 50% 100%,#fff 98%,transparent) 0 0/120px 26px repeat-x;filter:drop-shadow(0 -2px 3px rgba(0,0,0,.08))}
+.sea-scene--tet .s-branch{height:190px;width:auto;flex:none}
+.sea-scene--tet .s-branch--r{}
+.sea-scene--tet .s-kids{height:210px}.sea-scene--tet .s-lp{height:150px;margin-bottom:6px}
+.sea-scene--tet .s-branch--r{transform:scaleX(-1)}
+body.season-xmas .sea-scene+.ftr,body.season-tet .sea-scene+.ftr{margin-top:0}
+@media (max-width:860px){.sea-scene{gap:0;margin-top:40px}.sea-scene--xmas .s-gifts,.sea-scene--xmas .s-deer,.sea-scene--xmas .s-tree--sm,.sea-scene--tet .s-lp{display:none}.sea-scene--xmas .s-tree{height:150px}.sea-scene--xmas .s-santa{height:150px}.sea-scene--tet .s-branch{height:130px}.sea-scene--tet .s-kids{height:160px}.sea-fly{top:200px}}
+
+/* Popup chúc mừng */
+.sea-pop{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(15,3,8,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .45s}
+.sea-pop.show{opacity:1}.sea-pop.hide{opacity:0}
+.sea-pop__card{position:relative;width:min(560px,100%);text-align:center;padding:30px 30px 34px;border-radius:22px;color:#fff;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18);transform:scale(.6) translateY(30px);opacity:0}
+.sea-pop.show .sea-pop__card{animation:seaPopIn .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes seaPopIn{to{transform:none;opacity:1}}
+.sea-pop__card--xmas{background:radial-gradient(circle at 50% 0,#d6232f,#8f0f1b 60%,#124d2a 140%)}
+.sea-pop__card--tet{background:radial-gradient(circle at 50% 0,#e0202f,#a50f1c 55%,#5e0710)}
+.sea-pop__card--tet::before{content:"";position:absolute;inset:10px;border:2px solid rgba(255,224,138,.75);border-radius:16px;pointer-events:none}
+.sea-pop__img{height:170px;width:auto;margin:-6px auto 6px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:seaBob 2.2s ease-in-out infinite}
+.sea-pop__img--wide{height:150px}
+@keyframes seaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sea-pop__kick{margin:0 0 6px;font:500 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#ffe9b0}
+.sea-pop__title{font:700 clamp(32px,7vw,48px)/1.1 var(--serif);margin:0 0 6px;background:linear-gradient(90deg,#fff3c4,#ffd45a,#fff3c4,#ffd45a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:seaShine 2.4s linear infinite;text-shadow:none}
+@keyframes seaShine{to{background-position:-300% 0}}
+.sea-pop__en{margin:0 0 14px;font:600 22px/1.2 var(--serif);font-style:italic;color:#fff}
+.sea-pop__msg{margin:0 auto;max-width:44ch;font-size:15.5px;line-height:1.65;color:#ffeef0}
+.sea-pop__x{position:absolute;top:10px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.sea-pop__x:hover{background:rgba(255,255,255,.32)}
+.sea-pop__bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.2)}
+.sea-pop__bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd45a,#fff3c4);transform-origin:0 50%}
+.sea-pop.show .sea-pop__bar i{animation:seaBar 7s linear forwards}
+@keyframes seaBar{to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.sea-fly,.sea-corner,.sea-lantern,.sea-pop__img,.hdr::after{animation:none!important}.sea-fly{display:none}}

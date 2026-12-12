@@ -53,7 +53,19 @@ const imgsFor = p => {
 };
 const imgFor = p => imgsFor(p)[0];
 
+// Giao diện theo mùa (giờ Việt Nam): Giáng sinh đến hết 25/12/2026, sau đó Tết đến hết 28/02/2027.
+const SEASONS = [['xmas', '2026-12-01', '2026-12-25'], ['tet', '2026-12-26', '2027-02-28']];
+const seasonOf = req => {
+  const q = req.query && req.query.season;
+  if (q === 'off') return { id: '', force: true };
+  if (q === 'xmas' || q === 'tet') return { id: q, force: true };
+  const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+  const s = SEASONS.find(([, a, b]) => d >= a && d <= b);
+  return { id: s ? s[0] : '', force: false };
+};
 app.use((req, res, next) => {
+  const se = seasonOf(req);
+  res.locals.season = se.id; res.locals.seasonForce = se.force;
   res.locals = Object.assign(res.locals, {
     site, fmtPrice, fmtVnd, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+<rect x="88" y="236" width="24" height="38" fill="#6b3f1d"/>
+<path d="M100 40 L160 120 L132 120 L176 180 L142 180 L192 244 L8 244 L58 180 L24 180 L68 120 L40 120 Z" fill="#1f7a3d"/>
+<path d="M100 40 L146 100 L132 120 L100 80 Z" fill="#26964b" opacity=".6"/>
+<polygon points="100,6 107,26 128,26 111,38 117,58 100,46 83,58 89,38 72,26 93,26" fill="#f4c542"/>
+<circle cx="78" cy="150" r="7" fill="#d62828"/><circle cx="124" cy="132" r="7" fill="#f4c542"/><circle cx="112" cy="196" r="8" fill="#d62828"/><circle cx="60" cy="214" r="7" fill="#f4c542"/><circle cx="150" cy="222" r="7" fill="#5aa9ff"/><circle cx="86" cy="100" r="6" fill="#5aa9ff"/>
+<path d="M50 200 Q100 170 150 205" fill="none" stroke="#f4c542" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+</svg>

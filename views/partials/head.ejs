@@ -23,8 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=<%= assetV %>">
+<% if (season) { %><link rel="stylesheet" href="/css/season.css?v=<%= assetV %>"><% } %>
 </head>
-<body>
+<body class="<%= season ? 'season-' + season : '' %>">
 <a class="skip" href="#main">Bỏ qua điều hướng</a>
 <div class="agegate" id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title" hidden>
   <div class="agegate__box">

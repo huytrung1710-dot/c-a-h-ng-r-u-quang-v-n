@@ -6,6 +6,7 @@ const site = require('./data/site');
 const products = require('./data/products');
 const { bottleSvg } = require('./lib/bottle');
 const seo = require('./lib/seo');
+const policies = require('./data/policies');
 products.forEach(p => { if (!p.tags || !p.tags.length) p.tags = seo.tagsFor(p); p.seoText = seo.seoText(p); });
 const brands = seo.buildBrands(products);
 const brandBySlug = slug => brands.find(b => b.slug === slug);
@@ -27,6 +28,9 @@ app.use((req, res, next) => {
 });
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 
+const beerNav = (() => { const m = {}; products.filter(p => p.cat === 'bia-nhap-khau').forEach(p => { const k = p.origin || 'Quốc gia khác'; (m[k] = m[k] || new Set()).add(p.sub); }); return Object.keys(m).sort((a, b) => (a === 'Quốc gia khác') - (b === 'Quốc gia khác') || a.localeCompare(b, 'vi')).map(c => ({ country: c, brands: [...m[c]].sort((a, b) => a.localeCompare(b, 'vi')) })); })();
+app.locals.beerNav = beerNav;
+app.locals.policyList = policies.map(p => ({ slug: p.slug, title: p.title }));
 const ASSET_V = Date.now().toString(36);
 const fmtPrice = p => (p ? p.toLocaleString('vi-VN') + ' ₫' : 'Liên hệ');
 const fmtVnd = n => n.toLocaleString('vi-VN') + 'đ';
@@ -100,7 +104,8 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   if (!cat) return next();
   const sub = cat.subs.includes(req.query.sub) ? req.query.sub : null;
   const sort = ['asc', 'desc'].includes(req.query.sort) ? req.query.sort : '';
-  let items = byCat(cat.slug).filter(p => !sub || p.sub === sub);
+  const xx = cat.slug === 'bia-nhap-khau' && beerNav.some(b => b.country === req.query.xx) ? req.query.xx : '';
+  let items = byCat(cat.slug).filter(p => (!sub || p.sub === sub) && (!xx || (p.origin || 'Quốc gia khác') === xx));
   if (sort) items = [...items].sort((a, b) => (sort === 'asc' ? 1 : -1) * ((a.price || 0) - (b.price || 0)));
   const TIERS = [['Phổ thông', 0, 500000], ['Tầm trung', 500000, 1000000], ['Cao cấp', 1000000, 3000000], ['Thượng hạng', 3000000, Infinity]];
   const wine = cat.slug === 'vang-champagne', side = !!cat.side;
@@ -115,7 +120,7 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   const index = cat.subs.map(n => ({ name: n, count: all.filter(p => p.sub === n).length })).filter(g => g.count);
   const cs = seo.CAT_SEO[cat.slug] || [`${cat.name} nhập khẩu`, cat.desc];
   const bk = sub && brands.find(b => b.name === sub && b.cat === cat.slug);
-  res.render('category', { cat, wine, sub, sort, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
+  res.render('category', { cat, wine, sub, sort, xx, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
 });
 
 app.get('/ruou-ngoai-nam-dinh', (req, res) => {
@@ -159,6 +164,12 @@ app.get('/tin-tuc/:slug', (req, res, next) => {
 });
 
 app.get('/ve-cua-hang', (req, res) => res.render('about', { title: `Về cửa hàng chúng tôi | ${site.name}`, description: 'Rượu Quang Vân: cửa hàng rượu ngoại tại Nam Định từ năm 2001, hơn 70 mẫu whisky, hơn 70 mẫu vang, bia nhập khẩu và lẵng quà cao cấp.', schema: [seo.crumbs([['Trang chủ', '/'], ['Về cửa hàng chúng tôi', '/ve-cua-hang']])] }));
+app.get('/chinh-sach', (req, res) => res.redirect(301, '/chinh-sach/' + policies[0].slug));
+app.get('/chinh-sach/:slug', (req, res, next) => {
+  const a = policies.find(p => p.slug === req.params.slug);
+  if (!a) return next();
+  res.render('policy', { a, list: policies, title: `${a.title} | ${site.name}`, description: `${a.title} tại ${site.name}, Nam Định.`, schema: [seo.crumbs([['Trang chủ', '/'], ['Chính sách mua hàng', '/chinh-sach'], [a.title, '/chinh-sach/' + a.slug]])] });
+});
 app.get('/lien-he', (req, res) => res.render('contact', { title: `Liên hệ | ${site.name}`, sent: req.query.sent === '1', error: req.query.error === '1' }));
 const hits = new Map();
 app.post('/lien-he', (req, res) => {
@@ -178,7 +189,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', '/lien-he', '/ve-cua-hang', '/tin-tuc',
+  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', '/lien-he', '/ve-cua-hang', ...policies.map(p => '/chinh-sach/' + p.slug), '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...brands.map(b => '/thuong-hieu/' + b.slug),
     ...products.map(p => '/san-pham/' + p.slug),

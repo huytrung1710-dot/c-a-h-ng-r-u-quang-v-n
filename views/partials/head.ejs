@@ -86,7 +86,12 @@
       <% return; } %>
       <li class="has-sub">
         <a href="/danh-muc/<%= c.slug %>" <%= path === '/danh-muc/' + c.slug ? 'aria-current=page' : '' %>><%= c.name %></a>
-        <% if (c.subs.length > 1) { %>
+        <% if (c.slug === 'bia-nhap-khau') { %>
+        <ul class="sub">
+          <% beerNav.forEach(b => { %><li class="has-sub2"><a href="/danh-muc/bia-nhap-khau?xx=<%= encodeURIComponent(b.country) %>"><%= b.country %></a>
+            <ul class="sub2"><% b.brands.forEach(br => { %><li><a href="/danh-muc/bia-nhap-khau?sub=<%= encodeURIComponent(br) %>"><%= br %></a></li><% }) %></ul></li><% }) %>
+        </ul>
+        <% } else if (c.subs.length > 1) { %>
         <ul class="sub">
           <% c.subs.forEach(s => { %><li><a href="/danh-muc/<%= c.slug %>?sub=<%= encodeURIComponent(s) %>"><%= s %></a></li><% }) %>
         </ul>
@@ -94,6 +99,7 @@
       </li>
       <% }) %>
       <li><a href="/ve-cua-hang">Về chúng tôi</a></li>
+      <li><a href="/chinh-sach">Chính sách</a></li>
       <li><a href="/tin-tuc">Tin tức</a></li>
       <li><a href="/lien-he">Liên hệ</a></li>
     </ul>

@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap"><nav class="crumbs"><a href="/">Trang chủ</a> / <a href="/chinh-sach">Chính sách mua hàng</a></nav><h1><%= a.title %></h1></div></section>
+<section class="sec wrap pol">
+  <aside class="pol__side" aria-label="Các chính sách">
+    <h2>Chính sách mua hàng</h2>
+    <ul><% list.forEach(x => { %><li><a href="/chinh-sach/<%= x.slug %>" <%= x.slug === a.slug ? 'aria-current=page' : '' %>><%= x.title %></a></li><% }) %></ul>
+  </aside>
+  <article class="prose pol__body">
+    <% a.blocks.forEach(b => { if (b.h) { %><h2><%= b.h %></h2><% } else if (b.ul) { %><ul><% b.ul.forEach(li => { %><li><%= li %></li><% }) %></ul><% } else { %><p<%= /^(Bước \d+:|Lưu ý)/.test(b.p) ? ' class=pol__step' : '' %>><%= b.p %></p><% } }) %>
+    <p class="pol__cta">Cần hỗ trợ thêm? Gọi <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> hoặc nhắn <a href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Zalo</a> để được tư vấn.</p>
+  </article>
+</section>
+<%- include('partials/foot') %>

@@ -1,7 +1,7 @@
 <%- include('partials/head') %>
 <section class="page-hd"><div class="wrap">
   <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <% if (sub) { %><a href="/danh-muc/<%= cat.slug %>"><%= cat.name %></a> / <%= sub %><% } else { %><%= cat.name %><% } %></nav>
-  <h1><%= wine ? (sub ? (sub === 'Vang ngọt' ? sub : 'Vang ' + sub) : 'Rượu vang') : (sub || cat.name) %></h1>
+  <h1><%= wine ? (sub ? (sub === 'Vang ngọt' ? sub : 'Vang ' + sub) : 'Rượu vang') : (sub || (xx ? cat.name + ' ' + xx : cat.name)) %></h1>
   <p><%= cat.desc %></p>
 </div></section>
 <% if (groups && groups.length) { %>

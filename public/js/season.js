@@ -86,7 +86,7 @@
   pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   var gate = document.getElementById('agegate'), verified = false;
-  try { verified = localStorage.getItem('qv-18') === '1'; } catch (e) {}
+  try { verified = sessionStorage.getItem('qv-18') === '1'; } catch (e) {}
   if (gate && (!gate.hidden || !verified)) {
     var wait = function () { if (gate.hidden && document.body.className.indexOf('lock') < 0) { setTimeout(start, 500); } else setTimeout(wait, 300); }; wait();
   } else setTimeout(start, 600);

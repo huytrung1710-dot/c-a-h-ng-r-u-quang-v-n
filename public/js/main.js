@@ -2,11 +2,11 @@
   // Cổng xác nhận 18+
   var gate = document.getElementById('agegate');
   try {
-    if (gate && localStorage.getItem('qv-18') !== '1') {
+    if (gate && sessionStorage.getItem('qv-18') !== '1') {
       gate.hidden = false; document.body.classList.add('lock');
       document.getElementById('ag-yes').focus();
       document.getElementById('ag-yes').addEventListener('click', function () {
-        localStorage.setItem('qv-18', '1'); gate.hidden = true; document.body.classList.remove('lock');
+        sessionStorage.setItem('qv-18', '1'); gate.hidden = true; document.body.classList.remove('lock');
       });
     }
   } catch (e) { if (gate) gate.hidden = true; }

@@ -135,6 +135,11 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   res.render('category', { cat, wine, sub, sort, xx, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
 });
 
+const guides = require('./data/guides');
+guides.forEach(g => app.get('/' + g.slug, (req, res) => {
+  const brandLinks = (g.brands || []).map(n => brands.find(b => b.name === n)).filter(Boolean);
+  res.render('guide', { g, brandLinks, title: g.title, description: g.description, schema: [seo.storeLd(), seo.faqLd(g.faq), seo.crumbs([['Trang chủ', '/'], ['Rượu ngoại Nam Định', '/ruou-ngoai-nam-dinh'], [g.h1, '/' + g.slug]])] });
+}));
 app.get('/ruou-ngoai-nam-dinh', (req, res) => {
   const faq = [
     ['Mua rượu ngoại ở đâu tại Nam Định?', `${site.name} (${site.gbpName} trên Google Maps) có showroom tại ${site.address}, mở cửa ${site.hours}. Gọi ${site.phone} để được tư vấn.`],
@@ -201,7 +206,7 @@ app.post('/lien-he', (req, res) => {
 
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', '/lien-he', '/ve-cua-hang', ...policies.map(p => '/chinh-sach/' + p.slug), '/tin-tuc',
+  const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', ...guides.map(g => '/' + g.slug), '/lien-he', '/ve-cua-hang', ...policies.map(p => '/chinh-sach/' + p.slug), '/tin-tuc',
     ...site.categories.map(c => '/danh-muc/' + c.slug),
     ...brands.map(b => '/thuong-hieu/' + b.slug),
     ...products.map(p => '/san-pham/' + p.slug),

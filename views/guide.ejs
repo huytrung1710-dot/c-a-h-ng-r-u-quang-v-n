@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap wrap--narrow"><nav class="crumbs"><a href="/">Trang chủ</a> / <a href="/ruou-ngoai-nam-dinh">Rượu ngoại Nam Định</a> / <%= g.h1 %></nav><h1><%= g.h1 %></h1><p>Rượu Quang Vân · 59 Quang Trung, Nam Định</p></div></section>
+<article class="sec wrap wrap--narrow prose about">
+  <p class="about__lead"><%= g.lead %></p>
+  <% g.sections.forEach(s => { %>
+    <h2><%= s.h %></h2>
+    <% (s.p || []).forEach(t => { %><p><%= t %></p><% }) %>
+    <% if (s.list) { %><ul><% s.list.forEach(t => { %><li><%= t %></li><% }) %></ul><% } %>
+  <% }) %>
+  <% if (brandLinks.length) { %><h2>Thương hiệu được quan tâm</h2><ul class="chips brandlinks"><% brandLinks.forEach(b => { %><li><a class="chip" href="/thuong-hieu/<%= b.slug %>"><%= b.label %></a></li><% }) %></ul><% } %>
+  <p>Xem thêm: <% g.links.forEach((l, i) => { %><a href="<%= l[1] %>"<%- /^http/.test(l[1]) ? ' target="_blank" rel="noopener"' : '' %>><%= l[0] %></a><%= i < g.links.length - 1 ? ' · ' : '' %><% }) %></p>
+  <h2>Câu hỏi thường gặp</h2>
+  <div class="faq"><% g.faq.forEach(f => { %><details><summary><%= f[0] %></summary><p><%= f[1] %></p></details><% }) %></div>
+  <p class="about__cta"><a class="btn btn--gold" href="/lien-he">Gửi yêu cầu tư vấn</a> <a class="btn" href="tel:<%= site.phoneRaw %>">Gọi <%= site.phone %></a></p>
+</article>
+<%- include('partials/foot') %>

@@ -14,6 +14,7 @@
 <img class="sea-lantern sea-lantern--r" src="/images/season/lantern.svg" alt="" aria-hidden="true">
 <% } %>
 <canvas id="sea-fx" aria-hidden="true"></canvas>
+<% if (season === 'tet') { %>
 <div class="sea-pop" id="sea-pop" data-force="<%= seasonForce ? 1 : 0 %>" hidden role="dialog" aria-live="polite" aria-label="<%= season === 'xmas' ? 'Chúc mừng Giáng sinh' : 'Chúc mừng năm mới' %>">
   <div class="sea-pop__card sea-pop__card--<%= season %>">
     <button class="sea-pop__x" type="button" aria-label="Đóng">&times;</button>
@@ -33,4 +34,5 @@
     <div class="sea-pop__bar"><i></i></div>
   </div>
 </div>
+<% } %>
 <% } %>

@@ -204,6 +204,7 @@ app.post('/lien-he', (req, res) => {
   res.redirect('/lien-he?sent=1');
 });
 
+require('./lib/chatbot').mount(app, express);
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /tim-kiem\nSitemap: ${site.siteUrl}/sitemap.xml\n`));
 app.get('/sitemap.xml', (req, res) => {
   const urls = ['/', '/whisky', '/ruou-nhat', '/ruou-ngoai-nam-dinh', ...guides.map(g => '/' + g.slug), '/lien-he', '/ve-cua-hang', ...policies.map(p => '/chinh-sach/' + p.slug), '/tin-tuc',

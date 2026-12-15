@@ -76,7 +76,7 @@ const realImgsFor = p => {
 const fmtCard = n => n ? n.toLocaleString('en-US') + 'đ' : 'Liên hệ';
 
 // Giao diện theo mùa (giờ Việt Nam): Giáng sinh đến hết 25/12/2026, sau đó Tết đến hết 28/02/2027.
-const SEASONS = [['xmas', '2026-12-01', '2026-12-25'], ['tet', '2026-12-26', '2027-02-28']];
+const SEASONS = [['tet', '2026-12-26', '2027-02-28']];
 const seasonOf = req => {
   const q = req.query && req.query.season;
   if (q === 'off') return { id: '', force: true };

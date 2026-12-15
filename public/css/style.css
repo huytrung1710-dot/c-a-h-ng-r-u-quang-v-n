@@ -666,10 +666,12 @@ html{overflow-anchor:none}
 @media (max-width:560px){.card__name{font-size:14.5px;line-height:21px;min-height:42px;margin:10px 10px 0}.card__meta{margin:4px 10px 0}.card__price{margin:6px 10px 12px;font-size:15px}.card__img{padding:10px 8px}.card .beerprice,.card .beerqty{margin-left:10px;margin-right:10px}}
 @media (min-width:1180px){.wine-layout .grid--3{grid-template-columns:repeat(4,1fr);gap:22px}}
 
-/* Trang có cột lọc: kéo rộng ra, cột lọc sát lề trái, cách xa ảnh sản phẩm */
-.wrap:has(>.fl-layout),.wrap:has(>.wine-layout),.wrap:has(.fl-layout),.wrap:has(.wine-layout){width:min(100% - 48px,1760px)}
-.fl-layout{gap:44px}.wine-layout{gap:44px}
-@media (min-width:1500px){.fl-main .grid--4{grid-template-columns:repeat(5,1fr)}.wine-layout .grid--3{grid-template-columns:repeat(5,1fr)}}
+/* Nội dung chính chừa lề phải cho cột nút liên hệ nổi, để không che ảnh rượu */
+@media (min-width:1000px){
+  main .wrap{width:min(100% - 230px,1400px);margin-left:max(24px,calc((100% - 1400px)/2 - 40px))}
+  .fl-layout,.wine-layout{gap:32px}
+}
+@media (min-width:1640px){.fl-main .grid--4{grid-template-columns:repeat(5,1fr)}.wine-layout .grid--3{grid-template-columns:repeat(5,1fr)}}
 
 /* ===== Bài mô tả chi tiết sản phẩm ===== */
 .pdx__body{max-width:860px;margin:0 auto;font-size:16.5px;line-height:1.75;color:var(--ink)}

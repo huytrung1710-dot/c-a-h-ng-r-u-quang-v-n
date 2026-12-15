@@ -144,6 +144,7 @@ const list = [
   P('whisky', 'Chivas', 'Chivas Regal 25 Năm', 6000000, 'whisky', { liquid: '#8f5413', box: '#16120f' }),
   // Hibiki
   P('whisky-nhat', 'Hibiki', 'Hibiki Harmony', 2650000, 'whisky', { origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#cf9a3a', box: '#171717', accent: '#c9a45c', featured: true, desc: 'Blended Nhật Bản với 24 mặt cắt trên chai, tượng trưng cho 24 tiết khí.' }),
+  P('whisky-nhat', 'Hibiki', 'Hibiki 21 Năm', 16000000, 'whisky', { volume: '700ml', abv: '43%', origin: 'Nhật Bản', glass: '#b9c9a8', liquid: '#9a5a1a', box: '#3a1a22', accent: '#c9a45c', limited: 'Số lượng giới hạn - Liên hệ đặt trước', desc: 'Whisky pha trộn Nhật Bản ủ 21 năm của Suntory, chai 24 mặt cắt, hộp đỏ sẫm chữ Hán khắc nổi.' }),
   // Johnnie Walker
   P("whisky", "Johnnie Walker", "Johnnie Walker Black Label", 680000, "whisky", {
     "glass": "#14100c",

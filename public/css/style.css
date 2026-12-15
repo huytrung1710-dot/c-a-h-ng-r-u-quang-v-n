@@ -646,3 +646,22 @@ html{overflow-anchor:none}
 .zoomable.is-zoom img{filter:contrast(1.06) saturate(1.06);image-rendering:-webkit-optimize-contrast}
 .zoomable::after{content:"Rê chuột để phóng to";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:600 12px/1 var(--sans);color:var(--muted);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;pointer-events:none;transition:opacity .2s}
 .zoomable.is-zoom::after{opacity:0}
+
+/* ===== Thẻ sản phẩm kiểu mới: ảnh cắt sát, tên đen, giá đỏ, rê chuột thì nâng lên ===== */
+.card{background:#fff;border:0;border-radius:8px;padding:0;text-align:left;overflow:hidden;box-shadow:0 1px 2px rgba(20,30,60,.06);transition:transform .28s var(--ease),box-shadow .28s var(--ease);will-change:transform}
+.card:hover,.card:focus-within{transform:translateY(-6px) scale(1.03);box-shadow:0 16px 34px rgba(20,24,50,.16);border-color:transparent;z-index:2}
+.card__img{aspect-ratio:4/5;margin:0;padding:14px 12px;border-bottom:1px solid #eef0f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card__img img{width:auto;height:100%;max-width:100%;object-fit:contain;transition:transform .35s var(--ease)}
+.card:hover .card__img img{transform:scale(1.03)}
+.card__name{font:500 16px/24px 'Playfair Display',var(--serif);color:#2b2b36;margin:14px 16px 0;min-height:48px}
+.card__name a{color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.card:hover .card__name a,.card__name a:hover{color:#c1121f}
+.card__meta{font-size:12.5px;line-height:1.3;color:#7a7f8c;margin:6px 16px 0}
+.card__price{margin:8px 16px 16px;font:700 16px/1.2 var(--sans);color:#c1121f}
+.card__price--ask{color:#c1121f}
+.card__limited{margin:-8px 16px 14px}
+.card .beerprice,.card .beerqty,.card .card__note{margin-left:16px;margin-right:16px}
+.card .beerqty{margin-bottom:14px}
+@media (hover:none){.card:hover{transform:none;box-shadow:0 1px 2px rgba(20,30,60,.06)}.card:hover .card__img img{transform:none}}
+@media (max-width:560px){.card__name{font-size:14.5px;line-height:21px;min-height:42px;margin:10px 10px 0}.card__meta{margin:4px 10px 0}.card__price{margin:6px 10px 12px;font-size:15px}.card__img{padding:10px 8px}.card .beerprice,.card .beerqty{margin-left:10px;margin-right:10px}}
+@media (min-width:1180px){.wine-layout .grid--3{grid-template-columns:repeat(4,1fr);gap:22px}}

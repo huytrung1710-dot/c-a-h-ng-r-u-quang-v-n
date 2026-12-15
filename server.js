@@ -52,6 +52,18 @@ const imgsFor = p => {
   return out.length ? out : [`/anh/${p.slug}.svg?v=${ASSET_V}`];
 };
 const imgFor = p => imgsFor(p)[0];
+// Ảnh thẻ sản phẩm: bản đã cắt sát chai (public/images/products/card/<key>.webp); không có thì dùng ảnh gốc.
+const cardImgFor = p => {
+  if (p) {
+    const key = p.stt ? 'bia-' + String(p.stt).padStart(2, '0') : p.slug;
+    try {
+      const mtime = Math.floor(fs.statSync(path.join(__dirname, 'public', 'images', 'products', 'card', key + '.webp')).mtimeMs);
+      return `/images/products/card/${key}.webp?v=${mtime}`;
+    } catch (e) {}
+  }
+  return imgFor(p);
+};
+const fmtCard = n => n ? n.toLocaleString('en-US') + 'đ' : 'Liên hệ';
 
 // Giao diện theo mùa (giờ Việt Nam): Giáng sinh đến hết 25/12/2026, sau đó Tết đến hết 28/02/2027.
 const SEASONS = [['xmas', '2026-12-01', '2026-12-25'], ['tet', '2026-12-26', '2027-02-28']];
@@ -67,7 +79,7 @@ app.use((req, res, next) => {
   const se = seasonOf(req);
   res.locals.season = se.id; res.locals.seasonForce = se.force;
   res.locals = Object.assign(res.locals, {
-    site, fmtPrice, fmtVnd, imgFor, imgsFor, products, assetV: ASSET_V, path: req.path,
+    site, fmtPrice, fmtVnd, imgFor, imgsFor, cardImgFor, fmtCard, products, assetV: ASSET_V, path: req.path,
     title: `${site.name} | ${site.tagline}`,
     description: 'Rượu Quang Vân: showroom rượu ngoại nhập khẩu. Whisky, cognac, vodka, vang và champagne, tư vấn tận tình.',
     canonical: site.siteUrl + req.path,

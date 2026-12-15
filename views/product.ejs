@@ -81,6 +81,7 @@
   </div>
 </section>
 <% } %>
+<% if (article) { %><%- include('partials/article', { p, article, realImgs, galleryImgs }) %><% } %>
 <% if (related.length) { %>
 <section class="sec wrap">
   <h2 class="sec__title"><span>Sản phẩm cùng loại</span></h2>

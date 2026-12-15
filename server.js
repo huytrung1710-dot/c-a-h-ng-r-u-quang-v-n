@@ -63,6 +63,16 @@ const cardImgFor = p => {
   }
   return imgFor(p);
 };
+const articles = require('./data/articles');
+// Ảnh chụp thật tại cửa hàng: public/images/products/real/<slug>-1.webp, -2.webp ...
+const realImgsFor = p => {
+  const out = [];
+  for (let i = 1; i <= 8; i++) {
+    const name = p.slug + '-' + i + '.webp';
+    try { const m = Math.floor(fs.statSync(path.join(__dirname, 'public', 'images', 'products', 'real', name)).mtimeMs); out.push('/images/products/real/' + name + '?v=' + m); } catch (e) { break; }
+  }
+  return out;
+};
 const fmtCard = n => n ? n.toLocaleString('en-US') + 'đ' : 'Liên hệ';
 
 // Giao diện theo mùa (giờ Việt Nam): Giáng sinh đến hết 25/12/2026, sau đó Tết đến hết 28/02/2027.
@@ -175,7 +185,7 @@ app.get('/san-pham/:slug', (req, res, next) => {
   if (!p) return next();
   const related = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 5);
   const ps = seo.productSeo(p), pc = catBySlug(p.cat), pb = brandOf(p);
-  res.render('product', { p, related, cat: pc, brand: pb, title: ps.title, description: ps.description, ogImage: seo.abs(imgFor(p).split('?')[0]), schema: [seo.productLd(p, imgFor(p).split('?')[0], pc), seo.crumbs([['Trang chủ', '/'], [pc.name, '/danh-muc/' + pc.slug], ...(pb ? [[pb.label, '/thuong-hieu/' + pb.slug]] : []), [p.name, '/san-pham/' + p.slug]])] });
+  res.render('product', { p, related, article: articles[p.slug] || null, realImgs: realImgsFor(p), galleryImgs: imgsFor(p).slice(1), cat: pc, brand: pb, title: ps.title, description: ps.description, ogImage: seo.abs(imgFor(p).split('?')[0]), schema: [seo.productLd(p, imgFor(p).split('?')[0], pc), seo.crumbs([['Trang chủ', '/'], [pc.name, '/danh-muc/' + pc.slug], ...(pb ? [[pb.label, '/thuong-hieu/' + pb.slug]] : []), [p.name, '/san-pham/' + p.slug]])] });
 });
 
 app.get('/tim-kiem', (req, res) => {

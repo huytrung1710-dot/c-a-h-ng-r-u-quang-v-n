@@ -665,3 +665,25 @@ html{overflow-anchor:none}
 @media (hover:none){.card:hover{transform:none;box-shadow:0 1px 2px rgba(20,30,60,.06)}.card:hover .card__img img{transform:none}}
 @media (max-width:560px){.card__name{font-size:14.5px;line-height:21px;min-height:42px;margin:10px 10px 0}.card__meta{margin:4px 10px 0}.card__price{margin:6px 10px 12px;font-size:15px}.card__img{padding:10px 8px}.card .beerprice,.card .beerqty{margin-left:10px;margin-right:10px}}
 @media (min-width:1180px){.wine-layout .grid--3{grid-template-columns:repeat(4,1fr);gap:22px}}
+
+/* Trang có cột lọc: kéo rộng ra, cột lọc sát lề trái, cách xa ảnh sản phẩm */
+.wrap:has(>.fl-layout),.wrap:has(>.wine-layout),.wrap:has(.fl-layout),.wrap:has(.wine-layout){width:min(100% - 48px,1760px)}
+.fl-layout{gap:44px}.wine-layout{gap:44px}
+@media (min-width:1500px){.fl-main .grid--4{grid-template-columns:repeat(5,1fr)}.wine-layout .grid--3{grid-template-columns:repeat(5,1fr)}}
+
+/* ===== Bài mô tả chi tiết sản phẩm ===== */
+.pdx__body{max-width:860px;margin:0 auto;font-size:16.5px;line-height:1.75;color:var(--ink)}
+.pdx__lead{font-size:18px;line-height:1.75;color:var(--ink);border-left:3px solid var(--gold);padding-left:16px;margin:0 0 8px}
+.pdx__body h3{font:600 26px/1.25 var(--serif);color:var(--red);margin:34px 0 10px}
+.pdx__body p{margin:0 0 12px}
+.pdx__body ul{margin:0 0 12px;padding-left:22px}.pdx__body li{margin:0 0 6px}
+.pdx__fig{margin:20px 0 6px;text-align:center}
+.pdx__fig img{max-width:min(100%,520px);max-height:620px;width:auto;height:auto;border-radius:10px;box-shadow:0 6px 22px rgba(20,24,50,.12)}
+.pdx__fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.pdx__fig--real figcaption{color:var(--gold-dk);font-weight:500}
+.pdx__faq dt{font-weight:600;margin-top:14px}.pdx__faq dd{margin:4px 0 0}
+.pdx__limited{color:#a3202f;font-style:italic;font-weight:600}
+.pdx__cta{margin-top:36px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.pdx__cta h3{margin-top:0}
+.pdx__warn{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+@media (max-width:640px){.pdx__body{font-size:16px}.pdx__body h3{font-size:22px}}

@@ -1,0 +1,32 @@
+<%
+  // Xen kẽ ảnh: ảnh chụp thật trước, rồi tới ảnh sản phẩm; mỗi ảnh đặt sau một mục của bài.
+  const pics = [];
+  const R = realImgs.slice(), G = galleryImgs.slice();
+  while (R.length || G.length) { if (R.length) pics.push({ src: R.shift(), real: true }); if (G.length) pics.push({ src: G.shift(), real: false }); }
+%>
+<section class="sec wrap pdx" aria-labelledby="pdx-h">
+  <h2 id="pdx-h" class="sec__title"><span>Thông tin sản phẩm <%= p.name %></span></h2>
+  <article class="pdx__body">
+    <p class="pdx__lead"><%= article.lead %></p>
+    <% article.sections.forEach((sec, i) => { %>
+      <h3><%= sec.h %></h3>
+      <% (sec.p || []).forEach(t => { %><p><%= t %></p><% }) %>
+      <% if (sec.ul) { %><ul><% sec.ul.forEach(li => { %><li><%= li %></li><% }) %></ul><% } %>
+      <% if (pics[i]) { %><figure class="pdx__fig<%= pics[i].real ? ' pdx__fig--real' : '' %>"><img src="<%= pics[i].src %>" alt="<%= p.name %><%= pics[i].real ? ' - ảnh chụp thực tế tại Rượu Quang Vân' : '' %>" loading="lazy"><figcaption><%= pics[i].real ? 'Ảnh chụp thực tế tại cửa hàng Rượu Quang Vân' : p.name %></figcaption></figure><% } %>
+    <% }) %>
+    <h3><%= p.name %> giá bao nhiêu?</h3>
+    <p>Giá <%= p.name %> tại Rượu Quang Vân hiện là <strong><%= fmtVnd(p.price) %></strong>. Giá có thể thay đổi theo từng thời điểm, bạn liên hệ <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> để biết giá mới nhất và nhận ưu đãi tốt hơn.</p>
+    <% if (p.limited) { %><p class="pdx__limited"><%= p.limited %></p><% } %>
+    <% if (article.faq && article.faq.length) { %>
+      <h3>Câu hỏi thường gặp</h3>
+      <dl class="pdx__faq"><% article.faq.forEach(q => { %><dt><%= q[0] %></dt><dd><%= q[1] %></dd><% }) %></dl>
+    <% } %>
+    <div class="pdx__cta">
+      <h3>Mua <%= p.name %> tại Rượu Quang Vân</h3>
+      <p>Cửa hàng: <%= site.address %>. Mở cửa <%= site.hours %>.</p>
+      <p>Hotline / Zalo: <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a> · <a href="tel:<%= site.phone2Raw %>"><%= site.phone2 %></a></p>
+      <p><a class="btn btn--gold" href="https://zalo.me/<%= site.zalo %>" target="_blank" rel="noopener">Nhắn Zalo để được tư vấn</a></p>
+      <p class="pdx__warn">Sản phẩm không dành cho người dưới 18 tuổi và phụ nữ đang mang thai. Uống có trách nhiệm, đã uống rượu bia thì không lái xe.</p>
+    </div>
+  </article>
+</section>

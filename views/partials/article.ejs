@@ -6,7 +6,7 @@
 %>
 <section class="sec wrap pdx" aria-labelledby="pdx-h">
   <h2 id="pdx-h" class="sec__title"><span>Thông tin sản phẩm <%= p.name %></span></h2>
-  <article class="pdx__body">
+  <article class="pdx__body" id="pdx-body">
     <p class="pdx__lead"><%= article.lead %></p>
     <% article.sections.forEach((sec, i) => { %>
       <h3><%= sec.h %></h3>
@@ -29,4 +29,5 @@
       <p class="pdx__warn">Sản phẩm không dành cho người dưới 18 tuổi và phụ nữ đang mang thai. Uống có trách nhiệm, đã uống rượu bia thì không lái xe.</p>
     </div>
   </article>
+  <button type="button" class="pdx__toggle" id="pdx-toggle" hidden aria-expanded="false" aria-controls="pdx-body">Xem thêm</button>
 </section>

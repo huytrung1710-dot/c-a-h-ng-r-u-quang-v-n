@@ -179,3 +179,17 @@
   box.addEventListener('mousemove', move);
   box.addEventListener('mouseleave', function () { box.classList.remove('is-zoom'); img.style.transform = ''; });
 })();
+
+/* Mô tả sản phẩm: thu gọn, bấm Xem thêm / Thu gọn */
+(function () {
+  var body = document.getElementById('pdx-body'), btn = document.getElementById('pdx-toggle');
+  if (!body || !btn) return;
+  if (body.scrollHeight < 300) return;
+  body.classList.add('is-collapsed'); btn.hidden = false;
+  btn.addEventListener('click', function () {
+    var open = body.classList.toggle('is-collapsed') === false;
+    btn.textContent = open ? 'Thu gọn' : 'Xem thêm';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) body.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();

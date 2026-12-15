@@ -183,7 +183,14 @@ app.get('/thuong-hieu/:slug', (req, res, next) => {
 app.get('/san-pham/:slug', (req, res, next) => {
   const p = products.find(x => x.slug === req.params.slug);
   if (!p) return next();
-  const related = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 5);
+  // Sản phẩm tương tự: ưu tiên cùng thương hiệu, sau đó cùng loại (whisky gồm cả Nhật, Mỹ), mỗi nhóm xếp theo giá gần nhất
+  const famOf = c => (/^whisky/.test(c) ? 'whisky' : c);
+  const dist = x => (p.price && x.price ? Math.abs(x.price - p.price) : Number.MAX_SAFE_INTEGER);
+  const sameFam = products.filter(x => x.id !== p.id && famOf(x.cat) === famOf(p.cat));
+  const byPrice = (a, b) => dist(a) - dist(b);
+  const sameBrand = sameFam.filter(x => x.sub === p.sub).sort(byPrice);
+  const others = sameFam.filter(x => x.sub !== p.sub).sort(byPrice);
+  const related = sameBrand.concat(others).slice(0, 5);
   const ps = seo.productSeo(p), pc = catBySlug(p.cat), pb = brandOf(p);
   res.render('product', { p, related, article: articles[p.slug] || null, realImgs: realImgsFor(p), galleryImgs: imgsFor(p).slice(1), cat: pc, brand: pb, title: ps.title, description: ps.description, ogImage: seo.abs(imgFor(p).split('?')[0]), schema: [seo.productLd(p, imgFor(p).split('?')[0], pc), seo.crumbs([['Trang chủ', '/'], [pc.name, '/danh-muc/' + pc.slug], ...(pb ? [[pb.label, '/thuong-hieu/' + pb.slug]] : []), [p.name, '/san-pham/' + p.slug]])] });
 });

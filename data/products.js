@@ -138,6 +138,21 @@ const list = [
       ]
     ]
   }),
+  P("whisky", "Macallan", "Macallan A Night on Earth The Finale", 4300000, "whisky", {
+    "box": "#b3202c",
+    "liquid": "#c9801f",
+    "abv": "43%",
+    "volume": "700ml",
+    "tag": "Gia vị đậm, vani béo, cam rực rỡ",
+    "desc": "Chương cuối (The Finale) của series A Night on Earth, hợp tác cùng họa sĩ Hill Spriggins. Hộp và nhãn mang tranh sơn dầu rực rỡ về một đêm hội, bên trong là single malt Highland vị gia vị đậm, vani béo và cam tươi. Phiên bản hàng UK, chai 700ml, nồng độ 43%.",
+    "colour": "Hổ phách đậm",
+    "tasting": [
+      [
+        "Hương vị chính",
+        "Gia vị đậm, vani béo ngậy và vị cam rực rỡ."
+      ]
+    ]
+  }),
   // Chivas
   P('whisky', 'Chivas', 'Chivas Regal 12 Năm', 630000, 'whisky', { glass: '#2c2417', liquid: '#c98a2b', box: '#5b3a12', featured: true, desc: 'Blended Scotch mượt mà, hương mật ong và táo chín.' }),
   P('whisky', 'Chivas', 'Chivas Regal 18 Năm Gold Signature', 1430000, 'whisky', { liquid: '#a96a1a', box: '#1b2340', accent: '#c9a45c' }),

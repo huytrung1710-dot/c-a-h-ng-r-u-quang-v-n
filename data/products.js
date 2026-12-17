@@ -204,6 +204,16 @@ const list = [
   P('whisky', "Chivas", "Chivas Regal 21 Năm (1000ml)", 3950000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#965a14","box":"#2a1a2e"}),
   P('whisky', "Chivas", "Chivas Regal 32 Năm", 8500000, 'whisky', {"abv":"","liquid":"#8a4f12","box":"#1a1210"}),
   P('whisky', "Chivas", "Chivas Regal 38 Năm", 17500000, 'whisky', {"abv":"","liquid":"#7a420f","box":"#120d0a"}),
+  P("whisky", "Chivas", "Chivas Royal Salute 62 Gun Salute (1000ml)", 74000000, "whisky", {
+    "volume": "1000ml",
+    "abv": "",
+    "origin": "Scotland",
+    "liquid": "#8a4f12",
+    "box": "#14213f",
+    "accent": "#c9a45c",
+    "tag": "Chai pha lê xanh, hộp gỗ xanh navy",
+    "desc": "Royal Salute 62 Gun Salute là dòng blended Scotch cao cấp của Chivas, đựng trong chai pha lê xanh cobalt, nắp pha lê cắt mặt và đai vàng chạm hoa văn. Bộ sản phẩm đi kèm hộp gỗ xanh navy và cuốn sổ nhỏ in logo. Chai dung tích 1000ml, thích hợp sưu tầm và biếu tặng đối tác quan trọng."
+  }),
   P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label", 950000, 'whisky', {"abv":"","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label (1000ml)", 1100000, 'whisky', {"abv":"","volume":"1000ml","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker Gold Label Reserve (1000ml)", 1350000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d7a63a","box":"#7b5a14"}),

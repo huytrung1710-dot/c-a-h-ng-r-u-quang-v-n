@@ -717,3 +717,8 @@ html{overflow-anchor:none}
 .pdx__body.is-collapsed:after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(250,246,238,0),var(--ivory) 85%);pointer-events:none}
 .pdx__toggle{display:block;margin:12px auto 0;padding:9px 26px;border:1px solid var(--gold-dk);background:#fff;color:var(--wine);font:600 14.5px/1 var(--sans);border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
 .pdx__toggle:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+/* Mục lục trang Whisky / Rượu Nhật: loại rượu và thương hiệu bên trong */
+.wine-side__cat{font-weight:700!important;color:var(--wine)!important;border-top:1px solid var(--line)}
+.wine-side__box .wine-side__subs{padding:0 0 4px}
+.wine-side__box .wine-side__subs li a{padding:8px 18px 8px 32px;font-size:14px;font-weight:400}

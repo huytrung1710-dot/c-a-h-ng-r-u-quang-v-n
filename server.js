@@ -129,8 +129,15 @@ app.get('/', (req, res) => {
 
 const HUBS = { whisky: ['Whisky', 'Whisky Scotland, Mỹ và Nhật Bản nhập khẩu chính hãng.'], 'ruou-nhat': ['Rượu Nhật', 'Rượu mơ Nhật Choya, Hakutsuru và sake Sanran nhập khẩu từ Nhật Bản.'] };
 Object.keys(HUBS).forEach(hs => app.get('/' + hs, (req, res) => {
-  const cats = site.categories.filter(c => c.groupSlug === hs).map(c => { const l = byCat(c.slug), real = x => !imgFor(x).startsWith('/anh/'); return { ...c, p: l.find(x => x.featured && real(x)) || l.find(real) || l[0], count: l.length }; });
-  res.render('whisky-hub', { cats, hubName: HUBS[hs][0], title: `${HUBS[hs][0]} nhập khẩu chính hãng | ${site.name}`, description: HUBS[hs][1], schema: [seo.crumbs([['Trang chủ', '/'], [HUBS[hs][0], '/' + hs]])] });
+  const hubCats = site.categories.filter(c => c.groupSlug === hs).sort((a, b) => (a.slug === 'whisky-my') - (b.slug === 'whisky-my'));
+  const cur = hubCats.find(c => c.slug === req.query.cat) || null;
+  const sub = cur && cur.subs.includes(req.query.sub) ? req.query.sub : null;
+  const sort = ['asc', 'desc'].includes(req.query.sort) ? req.query.sort : '';
+  const all = hubCats.flatMap(c => byCat(c.slug));
+  let items = all.filter(p => (!cur || p.cat === cur.slug) && (!sub || p.sub === sub));
+  items = [...items].sort((a, b) => (!a.price - !b.price) || (sort === 'desc' ? -1 : 1) * ((a.price || 0) - (b.price || 0)));
+  const index = hubCats.map(c => { const l = byCat(c.slug); return { slug: c.slug, name: c.name, count: l.length, subs: c.subs.map(n => ({ name: n, count: l.filter(p => p.sub === n).length })).filter(x => x.count) }; }).filter(g => g.count);
+  res.render('hub-list', { hubSlug: hs, hubName: HUBS[hs][0], hubDesc: HUBS[hs][1], cur, sub, sort, items, index, total: all.length, title: `${sub || (cur ? cur.name : HUBS[hs][0])} nhập khẩu chính hãng | ${site.name}`, description: HUBS[hs][1], schema: [seo.crumbs([['Trang chủ', '/'], [HUBS[hs][0], '/' + hs]])] });
 }));
 
 app.get('/danh-muc/:slug', (req, res, next) => {

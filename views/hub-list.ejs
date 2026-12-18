@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<section class="page-hd"><div class="wrap">
+  <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <% if (cur || sub) { %><a href="/<%= hubSlug %>"><%= hubName %></a> / <%= sub || cur.name %><% } else { %><%= hubName %><% } %></nav>
+  <h1><%= sub || (cur ? cur.name : hubName) %></h1>
+  <p><%= hubDesc %></p>
+</div></section>
+<section class="sec wrap" data-filter-scope>
+  <div class="wine-layout">
+    <aside class="wine-side" aria-label="Mục lục">
+      <details class="wine-side__box" open>
+        <summary>Mục lục <%= hubName.toLowerCase() %></summary>
+        <ul>
+          <li><a href="/<%= hubSlug %><%= sort ? '?sort=' + sort : '' %>" <%= !cur ? 'aria-current=page' : '' %>>Tất cả <span><%= total %></span></a></li>
+          <% index.forEach(g => { %>
+          <li><a class="wine-side__cat" href="?cat=<%= g.slug %><%= sort ? '&sort=' + sort : '' %>" <%= cur && cur.slug === g.slug && !sub ? 'aria-current=page' : '' %>><%= g.name %> <span><%= g.count %></span></a>
+            <ul class="wine-side__subs"><% g.subs.forEach(s => { %><li><a href="?cat=<%= g.slug %>&sub=<%= encodeURIComponent(s.name) %><%= sort ? '&sort=' + sort : '' %>" <%= sub === s.name && cur && cur.slug === g.slug ? 'aria-current=page' : '' %>><%= s.name %> <span><%= s.count %></span></a></li><% }) %></ul>
+          </li>
+          <% }) %>
+        </ul>
+      </details>
+      <%- include('partials/filters') %>
+    </aside>
+    <script>if (matchMedia('(max-width:860px)').matches) document.querySelector('.wine-side__box').removeAttribute('open');</script>
+    <div class="wine-main">
+      <div class="toolbar">
+        <p class="toolbar__count"><%= sub || (cur ? cur.name : 'Tất cả ' + hubName.toLowerCase()) %> · <b><%= items.length %></b> chai</p>
+        <form method="get" class="sort">
+          <% if (cur) { %><input type="hidden" name="cat" value="<%= cur.slug %>"><% } %>
+          <% if (sub) { %><input type="hidden" name="sub" value="<%= sub %>"><% } %>
+          <label for="sort">Sắp xếp</label>
+          <select id="sort" name="sort" onchange="this.form.submit()">
+            <option value="" <%= sort !== 'desc' ? 'selected' : '' %>>Giá từ thấp đến cao</option>
+            <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Giá từ cao đến thấp</option>
+          </select>
+          <noscript><button class="btn btn--small">Áp dụng</button></noscript>
+        </form>
+      </div>
+      <section class="wine-group"><div class="grid grid--3"><% items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div></section>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

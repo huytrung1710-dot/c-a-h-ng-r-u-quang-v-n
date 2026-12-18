@@ -99,7 +99,7 @@ p{margin:0 0 1em}
 /* Ô thương hiệu */
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .tile{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,#6a1a43,var(--wine-deep));isolation:isolate}
-.tile img{position:absolute;right:-12%;bottom:-4%;width:92%;transition:transform .5s var(--ease);filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+.tile img{position:absolute;left:8%;right:8%;top:7%;bottom:17%;width:84%;height:76%;object-fit:contain;object-position:center bottom;transition:transform .5s var(--ease);filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,4,12,.78));z-index:1}
 .tile span{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;font:600 20px/1.15 var(--serif);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .tile:hover{color:#fff}

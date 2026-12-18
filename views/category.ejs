@@ -14,7 +14,6 @@
           <li><a href="/danh-muc/<%= cat.slug %><%= sort ? '?sort=' + sort : '' %>" <%= !sub ? 'aria-current=page' : '' %>>Tất cả <span><%= total %></span></a></li>
           <% index.forEach(g => { %><li><a href="?sub=<%= encodeURIComponent(g.name) %><%= sort ? '&sort=' + sort : '' %>" <%= sub === g.name ? 'aria-current=page' : '' %>><%= !wine || g.name === 'Vang ngọt' ? g.name : 'Vang ' + g.name %> <span><%= g.count %></span></a></li><% }) %>
         </ul>
-        <% if (wine) { %><p>Xếp theo xuất xứ, rồi theo phân khúc giá từ thấp đến cao.</p><% } %>
       </details>
       <%- include('partials/filters') %>
     </aside>
@@ -33,7 +32,7 @@
         </form>
       </div>
       <% groups.forEach(g => { %>
-      <section class="wine-group" id="<%= g.id %>"><h2><%= !wine || g.name === 'Vang ngọt' ? g.name : 'Vang ' + g.name %> <small><%= g.count %> chai</small></h2>
+      <section class="wine-group" id="<%= g.id %>"><% if (g.name) { %><h2><%= !wine || g.name === 'Vang ngọt' ? g.name : 'Vang ' + g.name %> <small><%= g.count %> chai</small></h2><% } %>
         <% g.tiers.forEach(t => { %><% if (t.label) { %><h3 class="wine-tier"><%= t.label %> <small><%= t.hi === Infinity ? 'từ ' + t.lo.toLocaleString('vi-VN') + ' ₫' : (t.lo ? t.lo.toLocaleString('vi-VN') + ' – ' : 'dưới ') + t.hi.toLocaleString('vi-VN') + ' ₫' %></small></h3><% } %>
         <div class="grid grid--3"><% t.items.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div><% }) %>
       </section><% }) %>
@@ -51,9 +50,8 @@
       <% if (sub) { %><input type="hidden" name="sub" value="<%= sub %>"><% } %>
       <label for="sort">Sắp xếp</label>
       <select id="sort" name="sort" onchange="this.form.submit()">
-        <option value="">Mặc định</option>
-        <option value="asc" <%= sort === 'asc' ? 'selected' : '' %>>Giá tăng dần</option>
-        <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Giá giảm dần</option>
+        <option value="" <%= sort !== 'desc' ? 'selected' : '' %>>Giá từ thấp đến cao</option>
+        <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Giá từ cao đến thấp</option>
       </select>
       <noscript><button class="btn btn--small">Áp dụng</button></noscript>
     </form>

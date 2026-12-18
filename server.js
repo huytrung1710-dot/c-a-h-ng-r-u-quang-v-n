@@ -141,14 +141,13 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   const xx = cat.slug === 'bia-nhap-khau' && beerNav.some(b => b.country === req.query.xx) ? req.query.xx : '';
   let items = byCat(cat.slug).filter(p => (!sub || p.sub === sub) && (!xx || (p.origin || 'Quốc gia khác') === xx));
   if (sort) items = [...items].sort((a, b) => (sort === 'asc' ? 1 : -1) * ((a.price || 0) - (b.price || 0)));
-  const TIERS = [['Phổ thông', 0, 500000], ['Tầm trung', 500000, 1000000], ['Cao cấp', 1000000, 3000000], ['Thượng hạng', 3000000, Infinity]];
   const wine = cat.slug === 'vang-champagne', side = !!cat.side;
   const groups = side ? cat.subs.filter(s => !sub || s === sub).map(s => {
     const list = items.filter(p => p.sub === s);
     return { name: s, id: 'th-' + s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-'), tiers: [{ label: '', items: list }], count: list.length };
   }).filter(g => g.count) : wine ? cat.subs.filter(s => !sub || s === sub).map(s => {
     const list = items.filter(p => p.sub === s).sort((a, b) => (sort === 'desc' ? -1 : 1) * ((a.price || 0) - (b.price || 0)));
-    return { name: s, id: 'xuat-xu-' + s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/s+/g, '-'), tiers: TIERS.map(([label, lo, hi]) => ({ label, lo, hi, items: list.filter(p => (p.price || 0) >= lo && (p.price || 0) < hi) })).filter(t => t.items.length), count: list.length };
+    return { name: s, id: 'xuat-xu-' + s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/s+/g, '-'), tiers: [{ label: '', items: list }], count: list.length };
   }).filter(g => g.count) : null;
   const all = byCat(cat.slug);
   const index = cat.subs.map(n => ({ name: n, count: all.filter(p => p.sub === n).length })).filter(g => g.count);

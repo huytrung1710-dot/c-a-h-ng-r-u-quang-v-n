@@ -26,9 +26,8 @@
           <% if (sub) { %><input type="hidden" name="sub" value="<%= sub %>"><% } %>
           <label for="sort">Sắp xếp</label>
           <select id="sort" name="sort" onchange="this.form.submit()">
-            <option value="">Mặc định</option>
-            <option value="asc" <%= sort === 'asc' ? 'selected' : '' %>>Giá tăng dần</option>
-            <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Giá giảm dần</option>
+            <option value="" <%= sort !== 'desc' ? 'selected' : '' %>>Giá từ thấp đến cao</option>
+            <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Giá từ cao đến thấp</option>
           </select>
           <noscript><button class="btn btn--small">Áp dụng</button></noscript>
         </form>

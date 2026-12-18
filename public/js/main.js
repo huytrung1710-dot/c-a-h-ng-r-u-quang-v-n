@@ -1,12 +1,15 @@
 (function () {
   // Cổng xác nhận 18+
   var gate = document.getElementById('agegate');
+  // Nhớ lâu dài (1 năm) trên trình duyệt này: localStorage + cookie dự phòng, nên mở tab mới hay đổi trang đều không hỏi lại
+  var ageOk = function () { try { if (localStorage.getItem('qv-18') === '1') return true; } catch (e) {} return /(?:^|; )qv18=1/.test(document.cookie); };
+  var ageSave = function () { try { localStorage.setItem('qv-18', '1'); } catch (e) {} document.cookie = 'qv18=1; max-age=31536000; path=/; SameSite=Lax'; };
   try {
-    if (gate && sessionStorage.getItem('qv-18') !== '1') {
+    if (gate && !ageOk()) {
       gate.hidden = false; document.body.classList.add('lock');
       document.getElementById('ag-yes').focus();
       document.getElementById('ag-yes').addEventListener('click', function () {
-        sessionStorage.setItem('qv-18', '1'); gate.hidden = true; document.body.classList.remove('lock');
+        ageSave(); gate.hidden = true; document.body.classList.remove('lock');
       });
     }
   } catch (e) { if (gate) gate.hidden = true; }

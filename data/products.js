@@ -409,8 +409,22 @@ const slugify = s => s.toLowerCase()
 // Tên chuẩn, độ cồn và ghi chú các chai vang lấy từ bảng "Danh mục Rượu Vang - Quang Vân".
 // slug (đường dẫn + tên file ảnh) luôn tính từ tên gốc trong danh sách trên, nên đổi tên hiển thị không làm hỏng ảnh/đường dẫn.
 const notes = require('./wine-notes.json');
+// Mã hộp quà vuông A1..A10 xếp theo giá thấp → cao. Chỉ đổi tên hiển thị; đường dẫn và ảnh vẫn theo tên gốc (S01..S10).
+const giftBoxNames = {
+  'hop-qua-tet-s01-vang-sierra-chata': 'Hộp quà Tết A1 Vang Sierra Chata',
+  'hop-qua-tet-s02-vang-julio-lopez': 'Hộp quà Tết A2 Năm Mới Rực Rỡ',
+  'hop-qua-tet-s03-vang-corrios': 'Hộp quà Tết A3 Én Báo Xuân',
+  'hop-qua-tet-s04-vang-y-1989': 'Hộp quà Tết A4 Phúc Lộc Xuân',
+  'hop-qua-tet-s05-vang-y-1989-hop-cong': 'Hộp quà Tết A5 Tết Việt',
+  'hop-qua-tet-s06-vang-chateau-les-martineaux': 'Hộp quà Tết A6 Kim Hoa Xuân',
+  'hop-qua-tet-s07-vang-caravaggio': 'Hộp quà Tết A7 Hạc Báo Xuân',
+  'hop-qua-tet-s08-vang-cantina': 'Hộp quà Tết A8 Hội Xuân',
+  'hop-qua-tet-s09-vang-collefrisio-viquadra': 'Hộp quà Tết A9 Xuân Lam Ngọc',
+  'hop-qua-tet-s10-hop-3-tang-do': 'Hộp quà Tết A10 Hộp 3 Tầng Đỏ',
+};
+
 module.exports = list.map((p, i) => {
   const slug = slugify(p.name), n = notes[slug];
-  return { id: i + 1, slug, ...p, ...(n ? { name: n.name, abv: n.abv || p.abv, note: n.note, desc: n.note } : {}) };
+  return { id: i + 1, slug, ...p, ...(n ? { name: n.name, abv: n.abv || p.abv, note: n.note, desc: n.note } : {}), ...(giftBoxNames[slug] ? { name: giftBoxNames[slug] } : {}) };
 });
 module.exports.slugify = slugify;

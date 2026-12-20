@@ -80,5 +80,75 @@ module.exports = {
       ['Singleton 12 có phải whisky khói than bùn không?', 'Không. Singleton thuộc phong cách Speyside, thiên về trái cây và mật ong, không có vị khói đậm.'],
       ['Mua Singleton 12 ở đâu tại Nam Định?', 'Bạn có thể đến Rượu Quang Vân, 59 Quang Trung, hoặc nhắn Zalo để được tư vấn. Ảnh chụp trong bài là ảnh thật tại cửa hàng.']
     ]
-  }
+  },
+  'hennessy-vsop': {
+    lead: 'Hennessy VSOP là dòng Cognac tiêu biểu của nhà Hennessy, nổi tiếng với hương vị mềm mại, cân bằng và dễ làm quen. Chai 700ml, nồng độ 40%, mang hương trái cây chín, vani và gỗ sồi, hợp cho cả người mới uống Cognac lẫn người muốn một chai biếu có thương hiệu rõ ràng.',
+    sections: [
+      { h: 'Dấu ấn hoàng gia của Hennessy VSOP', p: [
+        'Câu chuyện của Hennessy VSOP bắt đầu từ năm 1817. Theo nhà Hennessy, ông James Hennessy khi ấy đã pha trộn một dòng Cognac riêng theo yêu cầu của Thái tử nhiếp chính nước Anh, người sau này trở thành Vua George IV. Yêu cầu của hoàng gia là một loại Cognac "Very Superior Old Pale", tức rất thượng hạng và lâu năm. Từ đó cái tên VSOP ra đời và dần trở thành một hạng Cognac được cả thế giới dùng.',
+        'Ngày nay, mỗi chai VSOP là sự phối trộn của nhiều loại eaux-de-vie (rượu tâm) chưng cất từ nho vùng Cognac của Pháp, ủ trong thùng gỗ sồi Pháp. Số lượng rượu tâm và độ tuổi cụ thể mỗi nguồn nói một khác, nên cửa hàng chỉ nêu điều chắc chắn: rượu được phối trộn từ nhiều mẻ có tuổi khác nhau để giữ hương vị ổn định qua từng năm.'
+      ]},
+      { h: 'Hương vị Hennessy VSOP', p: [
+        'Rượu có màu vàng hổ phách ấm. Theo mô tả của nhà sản xuất, hương thơm gợi nhớ mơ ngọt, còn vị rượu nghiêng về vani mềm và gỗ sồi dịu. Khi thưởng thức, bạn có thể thấy:'
+      ], ul: [
+        'Hương thơm: trái cây chín như mơ, đào, thêm chút hoa và gia vị ngọt.',
+        'Vị: tròn, mượt, nổi vani, caramel nhẹ và gỗ sồi, không gắt.',
+        'Hậu vị: vừa phải, ấm và dịu, còn lại chút gỗ và gia vị ngọt.'
+      ]},
+      { h: 'Diện mạo chai và hộp quà', p: [
+        'Chai Hennessy VSOP có dáng chai bầu tròn quen thuộc của hãng, thân thủy tinh dày, in nổi họa tiết chùm nho. Nhãn xoan ghi rõ tên dòng rượu "V.S.O.P", cổ chai bọc nhũ vàng. Phiên bản 700ml thường đi kèm hộp quà màu đỏ viền vàng, rất hợp để biếu tặng.',
+        'Khi chọn mua, bạn nên cầm thử chai để thấy độ nặng của thủy tinh và nét nổi của họa tiết, đó là những chi tiết hàng giả khó làm đúng.'
+      ]},
+      { h: 'Cách thưởng thức Hennessy VSOP', p: [
+        'VSOP linh hoạt hơn nhiều dòng Cognac cao tuổi, bạn có thể thử:'
+      ], ul: [
+        'Uống nguyên chất trong ly tulip hoặc snifter để cảm nhận hương trái cây và vani.',
+        'Thêm một viên đá lớn cho vị mát và dịu hơn.',
+        'Pha cùng nước tonic hoặc soda lạnh, thêm lát chanh cho một ly giải khát nhẹ.',
+        'Dùng cùng sô-cô-la đen, hạt khô hoặc trái cây sấy.'
+      ]},
+      { h: 'Hennessy VSOP hợp với dịp nào', p: [
+        'Đây là chai quen thuộc cho bữa tiệc gia đình, quà biếu Tết hay quà tặng bạn bè, đồng nghiệp. Giá dễ tiếp cận hơn XO nhưng vẫn mang tên một thương hiệu Cognac nổi tiếng, nên người nhận dễ nhận ra giá trị của món quà.'
+      ]}
+    ],
+    faq: [
+      ['Hennessy VSOP khác Hennessy VS chỗ nào?', 'VSOP được phối từ những eaux-de-vie ủ lâu hơn VS nên vị mượt, tròn và có thêm nốt vani, gỗ sồi. VS trẻ và đậm vị gỗ hơn, giá cũng thấp hơn.'],
+      ['Rượu mở nắp rồi bảo quản thế nào?', 'Đậy kín nắp, để chai thẳng đứng ở nơi mát, tránh ánh nắng trực tiếp. Rượu mạnh như Cognac giữ được hương vị khá lâu sau khi mở, nhưng nên dùng hết trong vài tháng để vị còn trọn.'],
+      ['Mua Hennessy VSOP tại Nam Định ở đâu?', 'Bạn có thể ghé cửa hàng Rượu Quang Vân tại 59 Quang Trung, phường Nam Định để xem chai thật, hoặc nhắn Zalo để được tư vấn và giao tận nơi.']
+    ]
+  },
+  'hennessy-vs': {
+    lead: 'Hennessy VS (Very Special) là dòng Cognac cơ bản của nhà Hennessy, thường được dùng để pha chế và uống cùng bạn bè nhờ vị đậm, ấm và giá dễ tiếp cận. Chai 700ml, nồng độ 40%, hợp cho người muốn thử một chai Cognac chính hãng không quá đắt.',
+    sections: [
+      { h: 'Hennessy VS là gì?', p: [
+        'Nhà Hennessy do ông Richard Hennessy, người gốc Ireland, sáng lập tại vùng Cognac của Pháp vào năm 1765. Trên chai của hãng vẫn in dòng "Maison fondée en 1765" (nhà được thành lập năm 1765).',
+        '"VS" là viết tắt của "Very Special". Theo quy định của vùng Cognac, rượu mang nhãn VS có độ tuổi tối thiểu 2 năm trong thùng gỗ sồi. Mỗi chai Hennessy VS là sự phối trộn của nhiều loại eaux-de-vie (rượu tâm) có tuổi khác nhau để giữ hương vị ổn định.'
+      ]},
+      { h: 'Hương vị Hennessy VS', p: [
+        'Rượu có màu vàng hổ phách. Vị rượu trẻ, rõ gỗ sồi, đậm hơn so với VSOP, và có thể cảm nhận:'
+      ], ul: [
+        'Hương thơm: gỗ sồi, hạt khô và nho tươi.',
+        'Vị: đậm, ấm, hơi cay nhẹ như tiêu đen.',
+        'Hậu vị: vừa phải, ấm nơi cổ họng.'
+      ]},
+      { h: 'Diện mạo chai', p: [
+        'Chai Hennessy VS giữ dáng bầu tròn, thân thủy tinh dày, in nổi họa tiết chùm nho giống các dòng cao hơn của hãng. Nhãn xoan ghi tên dòng rượu và dòng chữ "Cognac". Bạn nên cầm thử chai để thấy độ nặng của thủy tinh và nét nổi của họa tiết.'
+      ]},
+      { h: 'Cách thưởng thức Hennessy VS', p: [
+        'Nhờ vị đậm, Hennessy VS hợp với nhiều cách uống:'
+      ], ul: [
+        'Uống cùng đá viên, thêm vài giọt nước cho vị dịu lại.',
+        'Pha với soda, tonic hoặc nước chanh để có ly giải khát nhẹ.',
+        'Làm nền cho cocktail Cognac quen thuộc như Sidecar hay Hennessy Sunrise.'
+      ]},
+      { h: 'Hennessy VS hợp với ai', p: [
+        'Dòng VS hợp với người mới làm quen Cognac, tụ tập bạn bè hoặc muốn có chai Hennessy chính hãng với chi phí vừa phải. Nếu cần quà biếu trang trọng hơn, bạn nên cân nhắc VSOP hoặc XO.'
+      ]}
+    ],
+    faq: [
+      ['Hennessy VS và VSOP khác nhau thế nào?', 'VS trẻ hơn, vị đậm và rõ gỗ sồi. VSOP ủ lâu hơn nên mượt, tròn và có thêm nốt vani, giá cao hơn.'],
+      ['Hennessy VS uống thế nào là ngon?', 'Bạn có thể uống với đá, pha soda hoặc tonic, hoặc dùng làm nền cho cocktail. Nếu uống nguyên chất, nên rót ít và nhấp từng ngụm nhỏ.'],
+      ['Mua Hennessy VS tại Nam Định ở đâu?', 'Bạn có thể ghé cửa hàng Rượu Quang Vân tại 59 Quang Trung, phường Nam Định để xem chai thật, hoặc nhắn Zalo để được tư vấn và giao tận nơi.']
+    ]
+  },
 };

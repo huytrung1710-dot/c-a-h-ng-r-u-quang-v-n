@@ -16,6 +16,8 @@ module.exports = {
   address: '59 Quang Trung, phường Nam Định, tỉnh Ninh Bình',
   hours: '7:00 – 21:30, tất cả các ngày trong tuần',
   siteUrl: process.env.SITE_URL || 'https://ruouquangvan.com',
+  // Mã đo lường Google Analytics 4 (dạng G-XXXXXXXXXX). Để trống thì không nạp mã theo dõi.
+  gaId: process.env.GA_ID || '',
   gbpName: 'Shop Rượu Ngoại Quang Vân',
   gbpUrl: 'https://maps.app.goo.gl/TeGkyAZ1Dy4xj5EdA',
   gbpReview: 'https://search.google.com/local/writereview?placeid=ChIJfSLTHE_nNTERjjEpdTdEIQI',

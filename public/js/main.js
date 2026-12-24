@@ -196,3 +196,11 @@
     if (!open) body.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
+
+/* Đo lượt bấm liên hệ (chỉ chạy khi đã nạp Google Analytics) */
+document.addEventListener('click', function (e) {
+  if (typeof window.gtag !== 'function') return;
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  var h = a.getAttribute('href') || '', m = h.indexOf('tel:') === 0 ? 'goi_dien' : /zalo\.me/.test(h) ? 'zalo' : /m\.me|messenger/.test(h) ? 'messenger' : /maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(h) ? 'google_maps' : /facebook\.com/.test(h) ? 'facebook' : '';
+  if (m) window.gtag('event', 'lien_he', { phuong_thuc: m, vi_tri: location.pathname });
+});

@@ -24,7 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css?v=<%= assetV %>">
 <% if (season) { %><link rel="stylesheet" href="/css/season.css?v=<%= assetV %>"><% } %>
-</head>
+<% if (site.gaId && /^G-[A-Z0-9]{6,}$/.test(site.gaId)) { %><script async src="https://www.googletagmanager.com/gtag/js?id=<%= site.gaId %>"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= site.gaId %>');</script>
+<% } %></head>
 <body class="<%= season ? 'season-' + season : '' %>">
 <a class="skip" href="#main">Bỏ qua điều hướng</a>
 <div class="agegate" id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title" hidden>

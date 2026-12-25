@@ -43,7 +43,7 @@ module.exports = {
     { slug: 'ruou-pha-che', name: 'Rượu pha chế', desc: 'Liqueur, rum, gin và aperitif cho quầy bar.',
       subs: ['Bacardi', 'Kahlúa', 'Gordon\'s', 'Baileys', 'Jose Cuervo', 'Bombay Sapphire', 'Jägermeister', 'Cointreau'] },
     { slug: 'vang-champagne', name: 'Vang / Champagne', desc: 'Vang đỏ, vang trắng và champagne nhập khẩu.',
-      subs: ['Chile', 'Pháp', 'Ý', 'Úc', 'Vang ngọt'] },
+      subs: ['Chile', 'Pháp', 'Ý', 'Úc', 'trắng', 'Vang ngọt'] },
     { slug: 'qua-tang', name: 'Quà tặng', desc: 'Hộp quà rượu sang trọng cho dịp lễ, Tết, đối tác.',
       subs: ['Hộp quà Tết 2027'] }
   ],

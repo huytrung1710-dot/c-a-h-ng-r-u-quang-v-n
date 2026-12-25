@@ -154,7 +154,7 @@ app.get('/danh-muc/:slug', (req, res, next) => {
   const index = cat.subs.map(n => ({ name: n, count: all.filter(p => p.sub === n).length })).filter(g => g.count);
   const cs = seo.CAT_SEO[cat.slug] || [`${cat.name} nhập khẩu`, cat.desc];
   const bk = sub && brands.find(b => b.name === sub && b.cat === cat.slug);
-  res.render('category', { cat, wine, sub, sort, xx, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
+  res.render('category', { cat, wine, sub, sort, xx, items, groups, index, total: all.length, title: sub ? (bk ? bk.title : `${sub === 'trắng' ? 'Vang trắng' : sub} - ${cat.name} nhập khẩu | ${site.name}`) : `${cs[0]} | ${site.name}`, description: sub && bk ? bk.description : cs[1], schema: [seo.crumbs([['Trang chủ', '/'], [cat.name, '/danh-muc/' + cat.slug]])] });
 });
 
 const guides = require('./data/guides');

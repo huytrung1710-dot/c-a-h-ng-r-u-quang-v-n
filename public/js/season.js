@@ -3,7 +3,8 @@
   var m = document.body.className.match(/season-(\w+)/); if (!m) return;
   var S = m[1], cv = document.getElementById('sea-fx'); if (!cv) return;
   var ctx = cv.getContext('2d'), W, H, dpr;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Đã tắt hiệu ứng rơi (cánh hoa, pháo giấy, pháo hoa) theo yêu cầu: giữ popup chúc mừng và trang trí tĩnh. */
+  var reduce = true;
   function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
   var R = Math.random, ambient = [], conf = [], sparks = [], rockets = [];

@@ -96,7 +96,7 @@
         </ul>
         <% } else if (c.subs.length > 1) { %>
         <ul class="sub">
-          <% c.subs.forEach(s => { %><li><a href="/danh-muc/<%= c.slug %>?sub=<%= encodeURIComponent(s) %>"><%= s %></a></li><% }) %>
+          <% c.subs.forEach(s => { %><li><a href="/danh-muc/<%= c.slug %>?sub=<%= encodeURIComponent(s) %>"><%= c.slug === 'vang-champagne' && s !== 'Vang ngọt' ? 'Vang ' + s : s %></a></li><% }) %>
         </ul>
         <% } %>
       </li>

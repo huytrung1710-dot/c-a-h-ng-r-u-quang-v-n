@@ -211,6 +211,11 @@ app.get('/tin-tuc/:slug', (req, res, next) => {
 
 app.get('/ve-cua-hang', (req, res) => res.render('about', { title: `Về cửa hàng chúng tôi | ${site.name}`, description: 'Rượu Quang Vân: cửa hàng rượu ngoại tại Nam Định từ năm 2001, hơn 70 mẫu whisky, hơn 70 mẫu vang, bia nhập khẩu và lẵng quà cao cấp.', schema: [seo.crumbs([['Trang chủ', '/'], ['Về cửa hàng chúng tôi', '/ve-cua-hang']])] }));
 app.get('/chinh-sach', (req, res) => res.redirect(301, '/chinh-sach/' + policies[0].slug));
+// Link ngắn nội bộ tới trang thống kê bán hàng (Google Apps Script). Không đưa vào menu, sitemap hay robots; chặn Google lập chỉ mục.
+app.get('/thongke', (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.redirect(302, 'https://script.google.com/macros/s/AKfycbwkG3I38FhdgRlUzPW9IglxUZTRTJcZQBt_9pbJLIsxBzfPQZ0VznGMiuCAjRImIakl/exec');
+});
 app.get('/chinh-sach/:slug', (req, res, next) => {
   const a = policies.find(p => p.slug === req.params.slug);
   if (!a) return next();

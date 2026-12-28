@@ -180,6 +180,12 @@ app.get('/thuong-hieu/:slug', (req, res, next) => {
   res.render('brand', { b, others, cat: catBySlug(b.cat), title: b.title, description: b.description, schema: [seo.crumbs([['Trang chủ', '/'], [catBySlug(b.cat).name, '/danh-muc/' + b.cat], [b.label, '/thuong-hieu/' + b.slug]])] });
 });
 
+// Đường dẫn cũ của sản phẩm đã đổi tên: chuyển vĩnh viễn (301) sang trang mới để không mất link
+const OLD_SLUGS = { 'russian-standard-original': 'russian-standard-gold' };
+app.get('/san-pham/:slug', (req, res, next) => {
+  if (OLD_SLUGS[req.params.slug]) return res.redirect(301, '/san-pham/' + OLD_SLUGS[req.params.slug]);
+  next();
+});
 app.get('/san-pham/:slug', (req, res, next) => {
   const p = products.find(x => x.slug === req.params.slug);
   if (!p) return next();

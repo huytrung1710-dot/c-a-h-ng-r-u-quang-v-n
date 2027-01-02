@@ -34,6 +34,7 @@ module.exports = {
 "Ballantine's Finest":'ruou-ballantines-finest',
 "Ballantine's 17 Năm":'ruou-ballantines-17-nam',
 "Ballantine's 21 Năm":'ruou-ballantines-21-nam',
+'The Glenlivet 12 Năm':'ruou-glenlivet-12-nam',
 'The Glenlivet 12 Năm (1000ml)':'ruou-glenlivet-12-nam',
 'The Glenlivet 15 Năm':'ruou-glenlivet-15-nam',
 'The Glenlivet 15 Năm (1000ml)':'ruou-glenlivet-15-nam',

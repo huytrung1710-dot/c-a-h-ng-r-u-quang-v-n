@@ -222,6 +222,7 @@ const list = [
   P('whisky', "Johnnie Walker", "Johnnie Walker Platinum Label 18 Năm", 1600000, 'whisky', {"volume":"750ml","abv":"40%","liquid":"#c47a1c","box":"#6b6b68"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker XR 21 Năm", 2750000, 'whisky', {"volume":"700ml","abv":"40%","liquid":"#b5651d","box":"#c9a45c"}),
   P('whisky', "The Glenlivet", "The Glenlivet Triple Cask (1000ml)", 1150000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#7a5a1a"}),
+  P('whisky', "The Glenlivet", "The Glenlivet 12 Năm", 1200000, 'whisky', {"abv":"40%","volume":"700ml","origin":"Scotland","liquid":"#d9a33a","box":"#1d4a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 12 Năm (1000ml)", 1500000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#1d4a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 15 Năm", 1700000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#3a1a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 15 Năm (1000ml)", 2150000, 'whisky', {"volume":"1000ml","abv":"40%","origin":"Scotland","liquid":"#c4862a","box":"#3a1a2a","lead":"Rượu The Glenlivet 15 Năm 1000ml","bullets":["Xuất xứ: Scotland","Dung tích: 1000ml","Nồng độ: 40% Vol","Single malt Speyside ủ tối thiểu 15 năm trong thùng sồi Pháp","Vị mật ong, trái cây chín, hạnh nhân và gia vị nhẹ"],"desc":"The Glenlivet 15 Năm là single malt êm, đậm đà, ủ trong thùng sồi Pháp, hợp thưởng thức và làm quà biếu.","tags":["the glenlivet","rượu the glenlivet 15 năm 1000ml","rượu ngoại cao cấp","single malt scotch whisky nhập khẩu","chính hãng","scotland"]}),

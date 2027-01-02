@@ -8,6 +8,13 @@
   <h2 id="pdx-h" class="sec__title"><span>Thông tin sản phẩm <%= p.name %></span></h2>
   <article class="pdx__body" id="pdx-body">
     <p class="pdx__lead"><%= article.lead %></p>
+    <%
+      const specRows = [['Tên sản phẩm', p.name], ['Xuất xứ', p.origin && !/cập nhật/i.test(p.origin) ? p.origin : ''], ['Nồng độ', p.abv], ['Dung tích', p.volume], ['Màu sắc', p.colour]].filter(r => r[1]);
+    %>
+    <% if (specRows.length > 2) { %>
+    <h3>Bảng thông số <%= p.name %></h3>
+    <table class="pdx__specs"><tbody><% specRows.forEach(r => { %><tr><th scope="row"><%= r[0] %></th><td><%= r[1] %></td></tr><% }) %></tbody></table>
+    <% } %>
     <% article.sections.forEach((sec, i) => { %>
       <h3><%= sec.h %></h3>
       <% (sec.p || []).forEach(t => { %><p><%= t %></p><% }) %>

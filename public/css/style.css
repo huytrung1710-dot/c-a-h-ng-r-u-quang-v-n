@@ -730,3 +730,7 @@ html{overflow-anchor:none}
 .sl__link img{object-fit:cover;object-position:center}
 .slider__track{height:auto;aspect-ratio:4/1;max-height:440px;min-height:150px}
 @media (max-width:640px){.slider__track{aspect-ratio:3/2;max-height:none;min-height:0}.slider__dots{bottom:6px}}
+
+.pdx__specs{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:.95rem}
+.pdx__specs th,.pdx__specs td{padding:9px 12px;border:1px solid rgba(0,0,0,.12);text-align:left;vertical-align:top}
+.pdx__specs th{width:34%;background:rgba(0,0,0,.04);font-weight:600}

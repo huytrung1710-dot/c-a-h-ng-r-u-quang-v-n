@@ -7,5 +7,5 @@ const map = require('./map');
 const products = require('../products');
 const list = Array.isArray(products) ? products : (products.products || []);
 const out = {};
-list.forEach(p => { const k = map[p.name]; if (k && families[k]) out[p.slug] = families[k]; });
+list.forEach(p => { const k = map[p.name]; if (families[p.slug]) out[p.slug] = families[p.slug]; else if (k && families[k]) out[p.slug] = families[k]; });
 module.exports = out;

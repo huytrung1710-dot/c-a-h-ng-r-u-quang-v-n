@@ -63,7 +63,7 @@ const cardImgFor = p => {
   }
   return imgFor(p);
 };
-const articles = require('./data/articles');
+const articles = Object.assign({}, require('./data/articles-more'), require('./data/articles'));
 // Ảnh chụp thật tại cửa hàng: public/images/products/real/<slug>-1.webp, -2.webp ...
 const realImgsFor = p => {
   const out = [];

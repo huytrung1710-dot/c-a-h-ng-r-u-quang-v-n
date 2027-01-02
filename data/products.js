@@ -192,8 +192,8 @@ const list = [
       ]
     ]
   }),
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 3900000, 'whisky', { glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
-  P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1150000, 'whisky', { liquid: '#d7a63a', box: '#7b5a14' }),
+  P('whisky', 'Johnnie Walker', 'Johnnie Walker Blue Label', 3900000, 'whisky', { volume: '750ml', glass: '#1c2a52', liquid: '#b88a2c', box: '#16224a', featured: true }),
+  P('whisky', 'Johnnie Walker', 'Johnnie Walker Gold Label Reserve', 1150000, 'whisky', { volume: '750ml', liquid: '#d7a63a', box: '#7b5a14' }),
   // Ballantine's
   P('whisky', 'Ballantine\'s', 'Ballantine\'s Finest', 360000, 'whisky', { liquid: '#b8741c', box: '#1d2a44', desc: 'Blended Scotch của Ballantine\'s, vị êm, dễ uống.' }),
   P('whisky', 'Ballantine\'s', 'Ballantine\'s 17 Năm', 1750000, 'whisky', { liquid: '#b97a22', box: '#1d2a44' }),

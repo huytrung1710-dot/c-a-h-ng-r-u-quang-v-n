@@ -24,6 +24,8 @@ module.exports = {
 'Johnnie Walker Red Label':'ruou-johnnie-walker-red-label',
 'Johnnie Walker Blue Label':'ruou-johnnie-walker-blue',
 'Johnnie Walker Gold Label Reserve':'ruou-johnnie-walker-gold-reserve',
+'Johnnie Walker Platinum Label 18 Năm':'ruou-johnnie-walker-platinum-18',
+'Johnnie Walker XR 21 Năm':'ruou-johnnie-walker-xr-21',
 'Johnnie Walker Gold Label Reserve (1000ml)':'ruou-johnnie-walker-gold-reserve',
 'Johnnie Walker Double Black Label':'ruou-johnnie-walker-double-black',
 'Johnnie Walker Double Black Label (1000ml)':'ruou-johnnie-walker-double-black',

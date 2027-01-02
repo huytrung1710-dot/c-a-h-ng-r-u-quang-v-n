@@ -219,6 +219,8 @@ const list = [
   P('whisky', "Johnnie Walker", "Johnnie Walker Double Black Label (1000ml)", 1100000, 'whisky', {"abv":"40%","volume":"1000ml","glass":"#14100c","liquid":"#7a420f","box":"#1a1a1a","label":"#222","accent":"#c9a45c"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker Gold Label Reserve (1000ml)", 1350000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d7a63a","box":"#7b5a14"}),
   P('whisky', "Johnnie Walker", "Johnnie Walker Green Label", 1100000, 'whisky', {"abv":"43%","glass":"#1d3a22","liquid":"#a8761c","box":"#1d4a2a"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker Platinum Label 18 Năm", 1600000, 'whisky', {"volume":"750ml","abv":"40%","liquid":"#c47a1c","box":"#6b6b68"}),
+  P('whisky', "Johnnie Walker", "Johnnie Walker XR 21 Năm", 2750000, 'whisky', {"volume":"700ml","abv":"40%","liquid":"#b5651d","box":"#c9a45c"}),
   P('whisky', "The Glenlivet", "The Glenlivet Triple Cask (1000ml)", 1150000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#7a5a1a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 12 Năm (1000ml)", 1500000, 'whisky', {"abv":"","volume":"1000ml","liquid":"#d9a33a","box":"#1d4a2a"}),
   P('whisky', "The Glenlivet", "The Glenlivet 15 Năm", 1700000, 'whisky', {"abv":"","liquid":"#c4862a","box":"#3a1a2a"}),

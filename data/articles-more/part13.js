@@ -100,7 +100,7 @@ module.exports = {
  ["Hương thơm: trái cây đỏ, gia vị, gỗ.", "Vị: cân bằng, tannin mềm.", "Hậu vị: vừa phải."], [red],
  [["Beau Jardin nghĩa là gì?", "Nghĩa là “khu vườn đẹp” trong tiếng Pháp."], ["Rượu khác vang Merlot thế nào?", "Rượu thiên về Cabernet nên chắc và thơm gia vị hơn."]]),
 "chateau-les-martineaux": mk(
- "Château Les Martineaux Bordeaux là vang đỏ AOC Bordeaux của nhà Louis Eschenauer (thương hiệu từ năm 1821). Chai 750ml, 13,5%, nhãn chữ thư pháp cổ điển, hương mâm xôi, anh đào và gỗ sồi.",
+ "Château Les Martineaux Bordeaux là vang đỏ AOC Bordeaux của nhà Louis Eschenauer (thương hiệu từ năm 1821). Chai 750ml, 13%, nhãn chữ thư pháp cổ điển, hương mâm xôi, anh đào và gỗ sồi.",
  ["Louis Eschenauer là thương hiệu vang lâu đời của Bordeaux. Les Martineaux là dòng Bordeaux dễ uống với hương trái cây đỏ rõ.", "Nhãn chữ thư pháp cổ điển làm chai rất đẹp."],
  ["Hương thơm: mâm xôi, anh đào, gỗ sồi.", "Vị: mềm, tròn, cân bằng.", "Hậu vị: vừa phải."], [red],
  [["Rượu hợp dịp nào?", "Hợp bữa ăn gia đình và tiệc bạn bè."], ["Rượu có cần để thở không?", "Bạn nên để 15 đến 20 phút để hương mở ra."]]),

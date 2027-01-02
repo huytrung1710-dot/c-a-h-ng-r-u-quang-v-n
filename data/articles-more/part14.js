@@ -52,7 +52,7 @@ module.exports = {
  ["Hương thơm: anh đào đen, gia vị nhẹ.", "Vị: mượt, cân bằng, dễ uống.", "Hậu vị: vừa phải."], [red],
  [["Rượu có dễ uống không?", "Có, vị mượt và cấu trúc cân bằng."], ["Rượu hợp món gì?", "Hợp mì Ý, thịt nướng và pizza."]]),
 "campo-appio": mk(
- "Cantine San Pancrazio Campo Appio Negroamaro là vang đỏ Salento IGT từ gốc nho cổ 30 đến 50 năm tuổi. Chai 750ml, 14%, theo nhà sản xuất đạt huy chương vàng Mundus Vini và Selezione del Sindaco.",
+ "Cantine San Pancrazio Campo Appio Negroamaro là vang đỏ Salento IGT từ gốc nho cổ 30 đến 50 năm tuổi. Chai 750ml, 14,5%, theo nhà sản xuất đạt huy chương vàng Mundus Vini và Selezione del Sindaco.",
  ["Negroamaro là giống nho bản địa nổi tiếng của Salento, miền nam nước Ý. Gốc nho cổ cho rượu đậm và nhiều hương.", "Cantine San Pancrazio là nhà vang của vùng."],
  ["Hương thơm: mận, anh đào đen, gia vị.", "Vị: đậm, mềm, tannin tròn.", "Hậu vị: dài vừa phải."], [red],
  [["Negroamaro nghĩa là gì?", "Nghĩa là “đen và đắng”, ám chỉ màu đậm của nho."], ["Rượu hợp món gì?", "Hợp thịt nướng, thịt cừu và phô mai."]]),

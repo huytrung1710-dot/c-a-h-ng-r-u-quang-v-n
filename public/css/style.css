@@ -683,6 +683,7 @@ html{overflow-anchor:none}
 .pdx__fig img{max-width:min(100%,520px);max-height:620px;width:auto;height:auto;border-radius:10px;box-shadow:0 6px 22px rgba(20,24,50,.12)}
 .pdx__fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
 .pdx__fig--real figcaption{color:var(--gold-dk);font-weight:500}
+.pdx__fig--real img{display:block;margin:0 auto;max-width:min(100%,520px);max-height:780px}
 .pdx__faq dt{font-weight:600;margin-top:14px}.pdx__faq dd{margin:4px 0 0}
 .pdx__limited{color:#a3202f;font-style:italic;font-weight:600}
 .pdx__cta{margin-top:36px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:10px}

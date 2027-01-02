@@ -2,7 +2,8 @@
   // Xen kẽ ảnh: ảnh chụp thật trước, rồi tới ảnh sản phẩm; mỗi ảnh đặt sau một mục của bài.
   const pics = [];
   const R = realImgs.slice(), G = galleryImgs.slice();
-  while (R.length || G.length) { if (R.length) pics.push({ src: R.shift(), real: true }); if (G.length) pics.push({ src: G.shift(), real: false }); }
+  // Đã có ảnh chụp thật thì chỉ dùng ảnh thật (gắn sẵn logo, SĐT, địa chỉ); chưa có thì mới dùng ảnh sản phẩm.
+  if (R.length) R.forEach(src => pics.push({ src, real: true })); else G.forEach(src => pics.push({ src, real: false }));
 %>
 <section class="sec wrap pdx" aria-labelledby="pdx-h">
   <h2 id="pdx-h" class="sec__title"><span>Thông tin sản phẩm <%= p.name %></span></h2>
